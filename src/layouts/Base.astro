@@ -1,6 +1,9 @@
 ---
 import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource-variable/inter';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/vt323/400.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
@@ -31,8 +34,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#f3f1ea" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0d0f11" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ebe6d9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#090c0a" media="(prefers-color-scheme: dark)" />
     <script is:inline>
       (() => {
         const saved = localStorage.getItem('theme');

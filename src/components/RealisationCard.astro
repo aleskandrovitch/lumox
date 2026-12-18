@@ -4,8 +4,9 @@ interface Props {
   slug: string;
   data: import('../data/contenus').Realisation;
   index: number;
+  pdfs?: number;
 }
-const { slug, data, index } = Astro.props;
+const { slug, data, index, pdfs = 0 } = Astro.props;
 ---
 
 <a class="card rcard" href={url(`realisations/${slug}`)}>
@@ -20,7 +21,10 @@ const { slug, data, index } = Astro.props;
       {data.competences.map((c) => <li class="tag accent">{c}</li>)}
       {data.outils.slice(0, 3).map((o) => <li class="tag">{o}</li>)}
     </ul>
-    {data.exemple && <span class="badge-exemple">● exemple</span>}
+    <span class="flags">
+      {pdfs > 0 && <span class="pdf mono">PDF×{pdfs}</span>}
+      {data.exemple && <span class="badge-exemple">● exemple</span>}
+    </span>
   </div>
 </a>
 
@@ -38,6 +42,24 @@ const { slug, data, index } = Astro.props;
   }
   .idx {
     color: var(--accent);
+    font-family: var(--font-crt);
+    font-size: 1.2rem;
+    line-height: 1;
+    text-shadow: var(--glow);
+  }
+  .flags {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+  }
+  .pdf {
+    font-size: 0.68rem;
+    color: var(--accent);
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    padding: 0.1rem 0.4rem;
+    white-space: nowrap;
   }
   h3 {
     margin-bottom: 0.5rem;

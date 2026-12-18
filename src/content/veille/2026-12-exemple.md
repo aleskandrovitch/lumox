@@ -1,9 +1,9 @@
 ---
-titre: "[Exemple] Ce que change la directive NIS 2 pour les PME"
+titre: "[Exemple] Hameçonnage généré par IA : pourquoi les filtres classiques ne suffisent plus"
 date: "2026-12-01"
 source: "[Nom de la source]"
 lien: "#"
-tags: ["réglementation", "cybersécurité"]
+tags: ["IA", "hameçonnage", "messagerie"]
 exemple: true
 ---
 

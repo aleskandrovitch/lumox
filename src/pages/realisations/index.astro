@@ -19,7 +19,7 @@ const groupes = ['Formation', 'Stage', 'Personnel']
     lead="Projets menés en formation et en milieu professionnel, chacun documenté : contexte, objectifs, mise en œuvre, tests et documentation."
   >
     <div class="actions head-actions">
-      <a class="btn" href={url(documents.tableauSynthese)}>Tableau de synthèse <span class="arrow">↓</span></a>
+      <a class="btn" href={url('synthese')}>Tableau de synthèse <span class="arrow">→</span></a>
       <a class="btn ghost" href={url('competences')}>Voir la matrice des compétences</a>
     </div>
   </PageHead>
@@ -34,7 +34,7 @@ const groupes = ['Formation', 'Stage', 'Personnel']
           </div>
           <div class="grid grid-3">
             {g.items.map((r) => (
-              <RealisationCard slug={r.slug} data={r.frontmatter} index={realisations.indexOf(r)} />
+              <RealisationCard slug={r.slug} data={r.frontmatter} index={realisations.indexOf(r)} pdfs={r.documents.length} />
             ))}
           </div>
         </div>

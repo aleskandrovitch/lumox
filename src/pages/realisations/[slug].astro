@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import { getRealisations } from '../../data/contenus';
 import { blocs } from '../../data/competences';
 import { url } from '../../data/url';
+import PdfViewer from '../../components/PdfViewer.astro';
+import Win from '../../components/Win.astro';
 
 export function getStaticPaths() {
   const toutes = getRealisations();
@@ -28,9 +30,18 @@ const comps = blocs.filter((b) => d.competences.includes(b.code));
     </div>
   </header>
 
+  {
+    r.documents.length > 0 && (
+      <section class="wrap docs" id="comptes-rendus">
+        <p class="eyebrow">comptes rendus</p>
+        <PdfViewer documents={r.documents} titre="COMPTES RENDUS" />
+      </section>
+    )
+  }
+
   <div class="wrap body">
     <aside class="meta">
-      <div class="card">
+      <Win title={`R${String(index + 1).padStart(2, '0')}.INF`}>
         <dl class="kv">
           <dt>contexte</dt><dd>{d.contexte}</dd>
           <dt>période</dt><dd>{d.periode}</dd>
@@ -43,7 +54,17 @@ const comps = blocs.filter((b) => d.competences.includes(b.code));
         </ul>
         <p class="mono label">outils</p>
         <ul class="tags">{d.outils.map((o) => <li class="tag">{o}</li>)}</ul>
-      </div>
+        {r.documents.length > 0 && (
+          <>
+            <p class="mono label">documents</p>
+            <ul class="docs-list">
+              {r.documents.map((doc) => (
+                <li><a href={doc.url} target="_blank" rel="noopener"><span class="mono">PDF</span> {doc.titre}</a></li>
+              ))}
+            </ul>
+          </>
+        )}
+      </Win>
     </aside>
 
     <article class="prose">
@@ -72,9 +93,35 @@ const comps = blocs.filter((b) => d.competences.includes(b.code));
     padding-block: 3rem;
     align-items: start;
   }
-  .meta .card {
+  .meta :global(.win) {
     position: sticky;
     top: 90px;
+  }
+  .docs {
+    padding-top: 3rem;
+  }
+  .docs .eyebrow {
+    margin-bottom: 1rem;
+  }
+  .docs-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.9rem;
+  }
+  .docs-list li + li {
+    margin-top: 0.4rem;
+  }
+  .docs-list a {
+    text-decoration: none;
+  }
+  .docs-list .mono {
+    font-size: 0.65rem;
+    color: var(--accent);
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    padding: 0 0.25rem;
+    margin-right: 0.3rem;
   }
   .label {
     color: var(--muted);
@@ -123,7 +170,7 @@ const comps = blocs.filter((b) => d.competences.includes(b.code));
     .pager {
       grid-template-columns: 1fr;
     }
-    .meta .card {
+    .meta :global(.win) {
       position: static;
     }
   }

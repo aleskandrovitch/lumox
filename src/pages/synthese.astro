@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import PdfViewer from '../components/PdfViewer.astro';
+import { documents } from '../data/profil';
+import { url } from '../data/url';
+---
+
+<Base title="Tableau de synthèse" description="Tableau de synthèse des réalisations professionnelles — BTS SIO.">
+  <PageHead
+    eyebrow="~/synthese"
+    title="Tableau de synthèse"
+    lead="Le document officiel de l’épreuve : il recense mes réalisations professionnelles et les compétences du bloc 1 qu’elles mobilisent."
+  >
+    <div class="actions head">
+      <a class="btn ghost" href={url('competences')}>Version interactive (matrice) <span class="arrow">→</span></a>
+    </div>
+  </PageHead>
+  <section class="wrap viewer">
+    <PdfViewer
+      titre="SYNTHESE"
+      documents={[{ titre: 'Tableau de synthèse', fichier: 'tableau-de-synthese.pdf', url: url(documents.tableauSynthese) }]}
+    />
+  </section>
+</Base>
+
+<style>
+  .head {
+    margin-top: 2rem;
+  }
+  .viewer {
+    padding-block: 3rem;
+  }
+</style>

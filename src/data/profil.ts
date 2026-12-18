@@ -4,7 +4,7 @@
 // ─────────────────────────────────────────────────────────────
 
 export const profil = {
-  prenom: 'Alex',
+  prenom: 'Alexandre',
   nom: '[Nom]',
   titre: 'Étudiant BTS SIO — option SISR',
   accroche:

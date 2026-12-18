@@ -7,4 +7,10 @@ export default defineConfig({
   site: 'https://aleskandrovitch.github.io',
   base: '/lumox',
   trailingSlash: 'ignore',
+  vite: {
+    build: {
+      // Les PDF sont toujours servis comme fichiers (jamais intégrés en base64).
+      assetsInlineLimit: (fichier) => (fichier.endsWith('.pdf') ? false : undefined),
+    },
+  },
 });

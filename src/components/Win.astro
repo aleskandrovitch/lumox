@@ -1,0 +1,20 @@
+---
+// Fenêtre à barre de titre (style interface rétro)
+interface Props {
+  title: string;
+  meta?: string;
+  class?: string;
+  as?: string;
+  [key: string]: unknown;
+}
+const { title, meta, class: cls, as: Tag = 'div', ...rest } = Astro.props;
+---
+
+<Tag class:list={['card', 'win', cls]} {...rest}>
+  <div class="win-bar" aria-hidden="true">
+    <span>{title}</span>
+    {meta && <span>{meta}</span>}
+    <span class="sq"></span>
+  </div>
+  <div class="win-body"><slot /></div>
+</Tag>

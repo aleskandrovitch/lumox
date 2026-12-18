@@ -1,14 +1,28 @@
 ---
-import { profil, documents } from '../data/profil';
+import { profil, documents, navigation } from '../data/profil';
 import { url } from '../data/url';
 const annee = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
+  <nav class="fkeys wrap" aria-label="Raccourcis">
+    {
+      navigation.map((n, i) => (
+        <a href={url(n.href)}>
+          <kbd>F{i + 1}</kbd>
+          <span>{n.label}</span>
+        </a>
+      ))
+    }
+    <a href={url('synthese')}>
+      <kbd>F8</kbd>
+      <span>Synthèse</span>
+    </a>
+  </nav>
   <div class="wrap foot">
     <p class="mono muted">© {annee} {profil.prenom} · Portfolio BTS SIO SISR</p>
+    <p class="crt muted ready">READY.<span class="cursor" aria-hidden="true"></span></p>
     <ul class="mono">
-      <li><a href={url(documents.tableauSynthese)}>Tableau de synthèse</a></li>
       <li><a href={profil.github} rel="me noopener">GitHub</a></li>
       <li><a href={url('contact')}>Contact</a></li>
     </ul>
@@ -18,8 +32,43 @@ const annee = new Date().getFullYear();
 <style>
   .site-footer {
     border-top: 1px solid var(--line);
-    padding-block: 2rem;
+    padding-block: 1.5rem 2rem;
     margin-top: 2rem;
+  }
+  .fkeys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.1rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px dashed var(--line);
+  }
+  .fkeys a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-decoration: none;
+    color: var(--muted);
+  }
+  kbd {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.05rem 0.3rem;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 3px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .fkeys a:hover {
+    color: var(--accent);
+  }
+  .fkeys a:hover kbd {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
   }
   .foot {
     display: flex;
@@ -31,6 +80,13 @@ const annee = new Date().getFullYear();
   .foot p {
     margin: 0;
   }
+  .ready {
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+  .ready .cursor {
+    height: 0.8em;
+  }
   ul {
     display: flex;
     gap: 1.25rem;
@@ -38,11 +94,11 @@ const annee = new Date().getFullYear();
     margin: 0;
     padding: 0;
   }
-  a {
+  ul a {
     text-decoration: none;
     color: var(--muted);
   }
-  a:hover {
+  ul a:hover {
     color: var(--accent);
   }
 </style>
