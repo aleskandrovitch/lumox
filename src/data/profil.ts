@@ -6,11 +6,11 @@
 export const profil = {
   prenom: 'Alexandre',
   nom: '[Nom]',
-  titre: 'Étudiant BTS SIO — option SISR',
+  titre: 'Alternant BTS SIO — option SISR',
   accroche:
     "Administration systèmes & réseaux, infrastructure et cybersécurité. Je conçois, je déploie et je documente des services informatiques fiables.",
   localisation: '[Ville, France]',
-  disponibilite: 'En recherche d’alternance / de poste pour 2027 [à confirmer]',
+  disponibilite: 'En alternance chez [entreprise]',
   email: '[prenom.nom@exemple.fr]',
   linkedin: '[https://www.linkedin.com/in/votre-profil]',
   github: 'https://github.com/aleskandrovitch',
@@ -30,7 +30,7 @@ export const navigation = [
   { href: 'parcours', label: 'Parcours', cmd: 'parcours' },
   { href: 'competences', label: 'Compétences', cmd: 'competences' },
   { href: 'realisations', label: 'Réalisations', cmd: 'realisations' },
-  { href: 'stages', label: 'Stages', cmd: 'stages' },
+  { href: 'alternance', label: 'Alternance', cmd: 'alternance' },
   { href: 'veille', label: 'Veille', cmd: 'veille' },
   { href: 'contact', label: 'CV & contact', cmd: 'contact' },
 ];

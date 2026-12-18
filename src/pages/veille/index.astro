@@ -14,25 +14,63 @@ const types = [...new Set(articles.map((a) => a.frontmatter.type))];
 <Base title="Veille technologique" description="Sujet, méthode et fiches de ma veille technologique : IA et cybersécurité.">
   <PageHead eyebrow="~/veille" title="Veille technologique" lead={veille.sujet} />
 
-  <section class="section">
-    <div class="wrap grid grid-2">
+  <section class="section intro-sec">
+    <div class="wrap intro">
       <Win title="PROBLEMATIQUE.TXT">
         <p class="big">{veille.problematique}</p>
+        <details class="why">
+          <summary class="mono">pourquoi ce sujet ?</summary>
+          <p>{veille.pourquoi}</p>
+        </details>
       </Win>
-      <Win title="POURQUOI.TXT">
-        <p>{veille.pourquoi}</p>
-      </Win>
+      <div class="method-cta">
+        <p class="mono muted">
+          <span class="crt glow">{String(articles.length).padStart(3, '0')}</span> fiche(s) publiée(s)
+        </p>
+        <button type="button" class="btn ghost" data-open-method>Méthode utilisée <span class="arrow">↗</span></button>
+        <p class="muted small">Collecte, curation, publication : comment je sélectionne les informations.</p>
+      </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="fiches">
     <div class="wrap">
       <div class="section-title">
         <span class="num">01</span>
-        <h2>Méthode : l’entonnoir</h2>
-        <p>Beaucoup d’informations en entrée, peu en sortie : seules les plus pertinentes sont publiées.</p>
+        <h2>Fiches publiées</h2>
+        <p>
+          Du plus récent au plus ancien. Une info de plus de {ageObsolescenceMois} mois est signalée « à revérifier ».
+        </p>
       </div>
 
+      <div class="filters" role="toolbar" aria-label="Filtrer les fiches" data-filters>
+        <span class="mono muted">filtrer :</span>
+        <button type="button" class="tag active" data-filter="">tout</button>
+        {types.map((t) => <button type="button" class="tag" data-filter={`type:${t}`}>{t.toLowerCase()}</button>)}
+        {tags.map((t) => <button type="button" class="tag" data-filter={t}>#{t}</button>)}
+      </div>
+
+      <div class="grid grid-2 feed">
+        {
+          articles.map((a) => (
+            <div data-type={a.frontmatter.type}>
+              <VeilleCard slug={a.slug} d={a.frontmatter} />
+            </div>
+          ))
+        }
+      </div>
+      <p class="mono muted empty" hidden>Aucune fiche pour ce filtre.</p>
+    </div>
+  </section>
+  <dialog class="method-dialog" aria-labelledby="method-title">
+    <div class="card win dlg">
+      <div class="win-bar">
+        <span>METHODE.EXE</span>
+        <button type="button" class="close mono" data-close-method aria-label="Fermer">[x] fermer</button>
+      </div>
+      <div class="win-body">
+        <h2 id="method-title">Méthode : l’entonnoir</h2>
+        <p class="muted">Beaucoup d’informations en entrée, peu en sortie : seules les plus pertinentes sont publiées.</p>
       <div class="method">
         <ol class="funnel">
           <li class="stage s1">
@@ -89,41 +127,21 @@ const types = [...new Set(articles.map((a) => a.frontmatter.type))];
           <li><a class="tag link" href={s.url} rel="noopener">{s.nom} ↗</a></li>
         ))}
       </ul>
+      </div>
     </div>
-  </section>
+  </dialog>
 
-  <section class="section" id="fiches">
-    <div class="wrap">
-      <div class="section-title">
-        <span class="num">02</span>
-        <h2>Fiches publiées</h2>
-        <p>
-          Du plus récent au plus ancien. Une info de plus de {ageObsolescenceMois} mois est signalée « à revérifier ».
-        </p>
-      </div>
-
-      <div class="filters" role="toolbar" aria-label="Filtrer les fiches" data-filters>
-        <span class="mono muted">filtrer :</span>
-        <button type="button" class="tag active" data-filter="">tout</button>
-        {types.map((t) => <button type="button" class="tag" data-filter={`type:${t}`}>{t.toLowerCase()}</button>)}
-        {tags.map((t) => <button type="button" class="tag" data-filter={t}>#{t}</button>)}
-      </div>
-
-      <div class="grid grid-2 feed">
-        {
-          articles.map((a) => (
-            <div data-type={a.frontmatter.type}>
-              <VeilleCard slug={a.slug} d={a.frontmatter} />
-            </div>
-          ))
-        }
-      </div>
-      <p class="mono muted empty" hidden>Aucune fiche pour ce filtre.</p>
-    </div>
-  </section>
 </Base>
 
 <script>
+  const dlg = document.querySelector<HTMLDialogElement>('.method-dialog');
+  document.querySelector('[data-open-method]')?.addEventListener('click', () => dlg?.showModal());
+  document.querySelector('[data-close-method]')?.addEventListener('click', () => dlg?.close());
+  dlg?.addEventListener('click', (e) => {
+    if (e.target === dlg) dlg.close();
+  });
+  if (location.hash === '#methode') dlg?.showModal();
+
   const bar = document.querySelector<HTMLElement>('[data-filters]');
   const items = [...document.querySelectorAll<HTMLElement>('.feed > div')];
   const empty = document.querySelector<HTMLElement>('.empty');
@@ -146,6 +164,80 @@ const types = [...new Set(articles.map((a) => a.frontmatter.type))];
 </script>
 
 <style>
+  .intro-sec {
+    padding-bottom: 3rem;
+  }
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr 18rem;
+    gap: 2rem;
+    align-items: center;
+  }
+  .why {
+    margin-top: 1rem;
+  }
+  .why summary {
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+  .why summary:hover {
+    color: var(--accent);
+  }
+  .why p {
+    margin: 0.75rem 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .method-cta .crt {
+    font-size: 1.6rem;
+    vertical-align: -0.1em;
+    margin-right: 0.3rem;
+  }
+  .method-cta .btn {
+    margin: 0.5rem 0 0.75rem;
+  }
+  .small {
+    font-size: 0.88rem;
+    margin: 0;
+  }
+  .method-dialog {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    width: min(1100px, calc(100vw - 2rem));
+    max-height: calc(100vh - 2rem);
+    color: var(--ink);
+  }
+  .method-dialog::backdrop {
+    background: color-mix(in srgb, var(--bg) 70%, transparent);
+    backdrop-filter: blur(4px);
+  }
+  .dlg {
+    box-shadow: var(--shadow);
+    border-color: var(--ink);
+  }
+  .dlg .win-body {
+    max-height: calc(100vh - 5rem);
+    overflow-y: auto;
+  }
+  .dlg h2 {
+    margin-bottom: 0.4rem;
+  }
+  .dlg .method {
+    margin-top: 1.75rem;
+  }
+  .close {
+    border: 0;
+    background: var(--surface-2);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 0.72rem;
+    padding: 0.1rem 0.4rem;
+  }
+  .close:hover {
+    color: var(--accent);
+  }
   .big {
     font-family: var(--font-display);
     font-size: 1.35rem;
@@ -242,7 +334,7 @@ const types = [...new Set(articles.map((a) => a.frontmatter.type))];
   }
   .grille {
     position: sticky;
-    top: 90px;
+    top: 0;
   }
   .root {
     margin: 0 0 0.75rem;
@@ -314,6 +406,11 @@ const types = [...new Set(articles.map((a) => a.frontmatter.type))];
   }
   .feed > div[hidden] {
     display: none;
+  }
+  @media (max-width: 760px) {
+    .intro {
+      grid-template-columns: 1fr;
+    }
   }
   @media (max-width: 960px) {
     .method {

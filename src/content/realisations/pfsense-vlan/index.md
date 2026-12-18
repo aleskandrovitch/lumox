@@ -1,7 +1,7 @@
 ---
 titre: "Segmentation réseau par VLAN et filtrage avec pfSense"
 resume: "Découpage du réseau en VLAN par service, routage inter-VLAN et règles de pare-feu."
-contexte: "Stage"
+contexte: "Alternance"
 periode: "[Février 2027]"
 competences: ["C1.3", "C1.4", "C4.1", "C4.2", "C5.1", "C5.2"]
 outils: ["pfSense", "Cisco Catalyst", "VLAN 802.1Q", "Proxmox"]

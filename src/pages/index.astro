@@ -11,9 +11,9 @@ const realisations = getRealisations().slice(0, 3);
 
 const acces = [
   { href: 'synthese', titre: 'Tableau de synthèse', texte: 'Le document officiel qui relie chaque réalisation aux compétences.', cmd: 'synthese/' },
-  { href: 'realisations', titre: 'Réalisations professionnelles', texte: 'Les projets menés en formation et en stage, documentés.', cmd: 'realisations/' },
+  { href: 'realisations', titre: 'Réalisations professionnelles', texte: 'Les projets menés en formation et en entreprise, documentés.', cmd: 'realisations/' },
   { href: 'veille', titre: 'Veille technologique', texte: 'Mon sujet de veille, ma méthode et mes synthèses.', cmd: 'veille/' },
-  { href: 'stages', titre: 'Stages', texte: 'Les organisations, les missions, les outils.', cmd: 'stages/' },
+  { href: 'alternance', titre: 'Alternance', texte: 'L’entreprise, son système d’information, mes missions.', cmd: 'alternance/' },
 ];
 ---
 
@@ -58,11 +58,11 @@ const acces = [
           <span class="led" aria-hidden="true"></span> status: <strong class="glow">en ligne</strong>
         </div>
         <dl class="kv">
-          <dt>formation</dt><dd>BTS SIO — SISR</dd>
+          <dt>formation</dt><dd>BTS SIO — SISR, en alternance</dd>
           <dt>promotion</dt><dd>{profil.promotion}</dd>
           <dt>établissement</dt><dd>{profil.ecole}</dd>
           <dt>localisation</dt><dd>{profil.localisation}</dd>
-          <dt>recherche</dt><dd>{profil.disponibilite}</dd>
+          <dt>statut</dt><dd>{profil.disponibilite}</dd>
         </dl>
         <a class="mono status-link" href={url('contact')}>$ contact --cv <span aria-hidden="true">↗</span></a>
       </Win>

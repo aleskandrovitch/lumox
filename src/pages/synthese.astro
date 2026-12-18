@@ -10,8 +10,13 @@ import { url } from '../data/url';
   <PageHead
     eyebrow="~/synthese"
     title="Tableau de synthèse"
-    lead="Le document officiel de l’épreuve : il recense mes réalisations professionnelles et les compétences du bloc 1 qu’elles mobilisent."
+    lead="Le document officiel que je remets au jury de l’épreuve E5 : la liste de mes réalisations professionnelles et, pour chacune, les compétences du bloc 1 qu’elle mobilise."
   >
+    <ul class="why mono">
+      <li><span>&gt;</span> sert de « sommaire » au jury pour choisir quelle réalisation me faire présenter ;</li>
+      <li><span>&gt;</span> prouve que l’ensemble des compétences du bloc 1 est couvert ;</li>
+      <li><span>&gt;</span> renvoie vers ce portfolio, où chaque réalisation est documentée.</li>
+    </ul>
     <div class="actions head">
       <a class="btn ghost" href={url('competences')}>Version interactive (matrice) <span class="arrow">→</span></a>
     </div>
@@ -25,6 +30,20 @@ import { url } from '../data/url';
 </Base>
 
 <style>
+  .why {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+    max-width: 70ch;
+  }
+  .why li + li {
+    margin-top: 0.3rem;
+  }
+  .why span {
+    color: var(--accent);
+  }
   .head {
     margin-top: 2rem;
   }

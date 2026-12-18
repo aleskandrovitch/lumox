@@ -5,17 +5,18 @@ const annee = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <nav class="fkeys wrap" aria-label="Raccourcis">
+  <nav class="fkeys wrap" aria-label="Raccourcis clavier">
+    <span class="mono muted hint">raccourcis clavier :</span>
     {
       navigation.map((n, i) => (
-        <a href={url(n.href)}>
-          <kbd>F{i + 1}</kbd>
+        <a href={url(n.href)} data-key={i + 1} aria-keyshortcuts={String(i + 1)}>
+          <kbd>{i + 1}</kbd>
           <span>{n.label}</span>
         </a>
       ))
     }
-    <a href={url('synthese')}>
-      <kbd>F8</kbd>
+    <a href={url('synthese')} data-key="8" aria-keyshortcuts="8">
+      <kbd>8</kbd>
       <span>Synthèse</span>
     </a>
   </nav>
@@ -29,7 +30,26 @@ const annee = new Date().getFullYear();
   </div>
 </footer>
 
+<script>
+  // Touches 1 à 8 : navigation rapide (désactivée pendant la saisie)
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    const t = e.target as HTMLElement;
+    if (t.closest('input, textarea, select, [contenteditable]')) return;
+    if (document.querySelector('dialog[open]')) return;
+    const lien = document.querySelector<HTMLAnchorElement>(`.fkeys a[data-key="${e.key}"]`);
+    if (lien) {
+      e.preventDefault();
+      lien.click();
+    }
+  });
+</script>
+
 <style>
+  .hint {
+    font-size: 0.72rem;
+    align-self: center;
+  }
   .site-footer {
     border-top: 1px solid var(--line);
     padding-block: 1.5rem 2rem;
@@ -55,6 +75,8 @@ const annee = new Date().getFullYear();
   kbd {
     font-family: var(--font-mono);
     font-size: 0.68rem;
+    min-width: 1.3rem;
+    text-align: center;
     padding: 0.05rem 0.3rem;
     border: 1px solid var(--line);
     border-bottom-width: 2px;

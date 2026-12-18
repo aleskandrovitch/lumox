@@ -3,7 +3,7 @@ import type { MarkdownInstance } from 'astro';
 export interface Realisation {
   titre: string;
   resume: string;
-  contexte: 'Formation' | 'Stage' | 'Personnel';
+  contexte: 'Formation' | 'Alternance' | 'Personnel';
   periode: string;
   competences: string[]; // ex. ["C1.1", "C1.5", "C5"]
   outils: string[];

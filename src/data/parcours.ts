@@ -9,17 +9,10 @@ export const parcours = [
     type: 'formation',
   },
   {
-    periode: '[2026]',
-    titre: 'Stage de 2e année',
-    lieu: '[Entreprise]',
-    texte: '[Missions principales du stage.]',
-    type: 'experience',
-  },
-  {
-    periode: '[2026]',
-    titre: 'Stage de 1re année',
-    lieu: '[Entreprise]',
-    texte: '[Missions principales du stage.]',
+    periode: '[2025] – [2027]',
+    titre: 'Alternance — [intitulé du poste]',
+    lieu: '[Entreprise, ville]',
+    texte: '[Missions principales en entreprise.]',
     type: 'experience',
   },
   {

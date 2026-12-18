@@ -5,14 +5,24 @@ import RealisationCard from '../../components/RealisationCard.astro';
 import { getRealisations } from '../../data/contenus';
 import { documents } from '../../data/profil';
 import { url } from '../../data/url';
+import { blocs, toutesSousCompetences, couvre } from '../../data/competences';
 
 const realisations = getRealisations();
-const groupes = ['Formation', 'Stage', 'Personnel']
+// Pour chaque réalisation : la liste des codes couverts (blocs + sous-compétences), pour le filtre
+const codesDe = (c: string[]) =>
+  [...blocs.map((b) => b.code), ...toutesSousCompetences.map((x) => x.code)]
+    .filter((code) => couvre(c, code))
+    .map((code) => code.replace('.', '-'));
+const libelles = Object.fromEntries([
+  ...blocs.map((b) => [b.code, b.titre]),
+  ...toutesSousCompetences.map((x) => [x.code.replace('.', '-'), x.texte]),
+]);
+const groupes = ['Alternance', 'Formation', 'Personnel']
   .map((ctx) => ({ ctx, items: realisations.filter((r) => r.frontmatter.contexte === ctx) }))
   .filter((g) => g.items.length);
 ---
 
-<Base title="Réalisations" description="Réalisations professionnelles en formation et en stage.">
+<Base title="Réalisations" description="Réalisations professionnelles en formation et en alternance.">
   <PageHead
     eyebrow="~/realisations"
     title="Réalisations professionnelles"
@@ -24,26 +34,135 @@ const groupes = ['Formation', 'Stage', 'Personnel']
     </div>
   </PageHead>
 
+  <div class="wrap filterbar" data-filterbar>
+    <span class="mono muted">compétence :</span>
+    <button type="button" class="tag active" data-f="">toutes</button>
+    {blocs.map((b) => <button type="button" class="tag" data-f={b.code} title={b.titre}>{b.code}</button>)}
+    <p class="mono current" hidden>
+      filtre <strong data-code></strong> — <span data-lib></span>
+      <button type="button" class="clear" data-f="">[x] effacer</button>
+    </p>
+  </div>
+  <script is:inline type="application/json" id="libelles" set:html={JSON.stringify(libelles)} />
+
   {
     groupes.map((g, gi) => (
-      <section class="section">
+      <section class="section" data-groupe>
         <div class="wrap">
           <div class="section-title">
             <span class="num">{String(gi + 1).padStart(2, '0')}</span>
-            <h2>En {g.ctx.toLowerCase()}</h2>
+            <h2>{g.ctx === 'Personnel' ? 'Projets personnels' : `En ${g.ctx.toLowerCase()}`}</h2>
           </div>
           <div class="grid grid-3">
             {g.items.map((r) => (
-              <RealisationCard slug={r.slug} data={r.frontmatter} index={realisations.indexOf(r)} pdfs={r.documents.length} />
+              <div class="item" data-codes={codesDe(r.frontmatter.competences).join(' ')}>
+                <RealisationCard slug={r.slug} data={r.frontmatter} index={realisations.indexOf(r)} pdfs={r.documents.length} />
+              </div>
             ))}
           </div>
         </div>
       </section>
     ))
   }
+  <p class="wrap mono muted aucune" hidden>Aucune réalisation ne mobilise encore cette compétence.</p>
 </Base>
 
+<script>
+  const libelles: Record<string, string> = JSON.parse(document.getElementById('libelles')!.textContent!);
+  const bar = document.querySelector<HTMLElement>('[data-filterbar]')!;
+  const current = bar.querySelector<HTMLElement>('.current')!;
+  const aucune = document.querySelector<HTMLElement>('.aucune')!;
+
+  function appliquer(code: string) {
+    let total = 0;
+    document.querySelectorAll<HTMLElement>('[data-groupe]').forEach((sec) => {
+      let n = 0;
+      sec.querySelectorAll<HTMLElement>('.item').forEach((it) => {
+        const ok = !code || it.dataset.codes!.split(' ').includes(code);
+        it.hidden = !ok;
+        if (ok) n++;
+      });
+      sec.hidden = n === 0;
+      total += n;
+    });
+    aucune.hidden = total > 0;
+    const bloc = code.split('-')[0];
+    bar.querySelectorAll<HTMLButtonElement>('button.tag').forEach((b) => b.classList.toggle('active', b.dataset.f === bloc));
+    current.hidden = !code;
+    if (code) {
+      current.querySelector('[data-code]')!.textContent = code.replace('-', '.');
+      current.querySelector('[data-lib]')!.textContent = libelles[code] ?? '';
+    }
+  }
+
+  bar.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-f]');
+    if (!b) return;
+    const f = b.dataset.f!;
+    history.replaceState(null, '', f ? `#${f}` : location.pathname);
+    appliquer(f);
+  });
+
+  const depuisHash = () => {
+    const h = decodeURIComponent(location.hash.slice(1));
+    appliquer(h in libelles ? h : '');
+  };
+  addEventListener('hashchange', depuisHash);
+  depuisHash();
+</script>
+
 <style>
+  .filterbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    padding-top: 2rem;
+  }
+  .filterbar button.tag {
+    cursor: pointer;
+    font: inherit;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .filterbar button.tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .filterbar button.tag.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .current {
+    flex-basis: 100%;
+    margin: 0.6rem 0 0;
+    padding: 0.6rem 0.8rem;
+    border-left: 2px solid var(--accent);
+    background: var(--accent-soft);
+    font-size: 0.8rem;
+  }
+  .current strong {
+    color: var(--accent);
+  }
+  .clear {
+    margin-left: 0.5rem;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .clear:hover {
+    color: var(--accent);
+  }
+  .item[hidden],
+  section[hidden] {
+    display: none;
+  }
+  .aucune {
+    padding-block: 2rem;
+  }
   .head-actions {
     margin-top: 2rem;
   }

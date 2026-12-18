@@ -90,24 +90,46 @@ const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => 
                   const liees = realisations.filter((r) => couvre(r.frontmatter.competences, d.code));
                   return (
                     <li id={d.code} class:list={{ vide: !liees.length }}>
-                      <span class="mono sc">{d.code.split('.')[1]}</span>
-                      <span class="t">{d.texte}</span>
-                      <span class="refs">
-                        {liees.length ? (
-                          liees.map((r) => (
-                            <a class="ref mono" href={url(`realisations/${r.slug}`)} title={r.frontmatter.titre}>
-                              {rCode(r)}
-                            </a>
-                          ))
-                        ) : (
-                          <span class="mono todo">à couvrir</span>
-                        )}
-                      </span>
+                      <details class="sub">
+                        <summary>
+                          <span class="mono sc">{d.code.split('.')[1]}</span>
+                          <span class="t">{d.texte}</span>
+                          <span class="refs">
+                            {liees.length ? (
+                              liees.map((r) => <span class="ref mono">{rCode(r)}</span>)
+                            ) : (
+                              <span class="mono todo">à couvrir</span>
+                            )}
+                          </span>
+                        </summary>
+                        <div class="linked">
+                          {liees.length ? (
+                            <>
+                              <ul>
+                                {liees.map((r) => (
+                                  <li>
+                                    <a href={url(`realisations/${r.slug}`)}>
+                                      <span class="mono">{rCode(r)}</span> {r.frontmatter.titre} <span aria-hidden="true">→</span>
+                                    </a>
+                                    <p class="muted">{r.frontmatter.resume}</p>
+                                  </li>
+                                ))}
+                              </ul>
+                              <a class="mono all" href={url(`realisations#${d.code.replace('.', '-')}`)}>
+                                $ realisations --filtre {d.code} ↗
+                              </a>
+                            </>
+                          ) : (
+                            <p class="muted">Aucune réalisation ne mobilise encore cette sous-compétence.</p>
+                          )}
+                        </div>
+                      </details>
                     </li>
                   );
                 })}
               </ul>
-              <details>
+              <a class="mono all bloc-all" href={url(`realisations#${b.code}`)}>Voir les réalisations liées à {b.code} →</a>
+              <details class="ind-d">
                 <summary class="mono">Indicateurs de performance ({b.indicateurs.length})</summary>
                 <ul class="ind">
                   {b.indicateurs.map((i) => (
@@ -247,16 +269,74 @@ const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => 
     margin: 0;
     font-size: 0.93rem;
   }
-  .subs li {
+  .subs > li {
+    border-top: 1px dashed var(--line);
+    scroll-margin-top: 90px;
+  }
+  .sub summary {
     display: grid;
     grid-template-columns: 1.6rem 1fr auto;
     gap: 0.6rem;
     align-items: baseline;
     padding: 0.5rem 0;
-    border-top: 1px dashed var(--line);
-    scroll-margin-top: 90px;
+    cursor: pointer;
+    list-style: none;
   }
-  .subs li:target {
+  .sub summary::-webkit-details-marker {
+    display: none;
+  }
+  .sub summary:hover .t {
+    color: var(--accent);
+  }
+  .sub[open] summary .sc::before {
+    content: '▾';
+  }
+  .sub[open] summary .sc {
+    font-size: 0;
+  }
+  .sub[open] summary .sc::before {
+    font-size: 0.8rem;
+  }
+  .linked {
+    margin: 0 0 0.75rem 2.2rem;
+    padding: 0.75rem 0.9rem;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--accent);
+    font-size: 0.88rem;
+  }
+  .linked ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.6rem;
+  }
+  .linked li + li {
+    margin-top: 0.6rem;
+  }
+  .linked a {
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .linked .mono {
+    color: var(--accent);
+    font-size: 0.75rem;
+  }
+  .linked p {
+    margin: 0.15rem 0 0;
+  }
+  .all {
+    font-size: 0.75rem;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .all:hover {
+    text-decoration: underline;
+  }
+  .bloc-all {
+    display: inline-block;
+    margin-top: 0.9rem;
+  }
+  .subs > li:target {
     background: var(--accent-soft);
   }
   .sc {
@@ -280,17 +360,14 @@ const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => 
     border-radius: 3px;
     text-decoration: none;
   }
-  .ref:hover {
-    background: var(--accent);
-    color: var(--accent-ink);
-  }
+
   .todo {
     font-size: 0.68rem;
     color: var(--warn);
     white-space: nowrap;
   }
-  details {
-    margin-top: 1rem;
+  .ind-d {
+    margin-top: 0.75rem;
     padding-top: 0.75rem;
     border-top: 1px solid var(--line);
   }
