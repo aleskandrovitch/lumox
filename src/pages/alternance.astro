@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Win from '../components/Win.astro';
+import { alternance as a } from '../data/alternance';
+import { getRealisations } from '../data/contenus';
+import { url } from '../data/url';
+
+const enEntreprise = getRealisations().filter((r) => r.frontmatter.contexte === 'Alternance');
+---
+
+<Base title="Alternance" description="Mon alternance : l’entreprise, son système d’information et mes missions.">
+  <PageHead
+    eyebrow="~/alternance"
+    title="Alternance"
+    lead="Je prépare mon BTS en alternance : l’entreprise, son système d’information et les missions qui me sont confiées."
+  />
+
+  <section class="section">
+    <div class="wrap layout">
+      <div class="main">
+        <h2>{a.entreprise}</h2>
+        <p class="mono muted">{a.poste}</p>
+
+        <h3>L’entreprise</h3>
+        <p>{a.contexte}</p>
+
+        <h3>Infrastructure</h3>
+        <ul class="list">{a.infrastructure.map((i) => <li>{i}</li>)}</ul>
+
+        <h3>Missions</h3>
+        <ul class="list">{a.missions.map((m) => <li>{m}</li>)}</ul>
+
+        <h3>Ce que m’apporte l’alternance</h3>
+        <p>{a.apports}</p>
+
+        {
+          enEntreprise.length > 0 && (
+            <>
+              <h3>Réalisations menées en entreprise</h3>
+              <ul class="list">
+                {enEntreprise.map((r) => (
+                  <li><a href={url(`realisations/${r.slug}`)}>{r.frontmatter.titre}</a></li>
+                ))}
+              </ul>
+            </>
+          )
+        }
+      </div>
+
+      <aside>
+        <Win title="CONTRAT.INF">
+          <dl class="kv">
+            <dt>secteur</dt><dd>{a.secteur}</dd>
+            <dt>lieu</dt><dd>{a.lieu}</dd>
+            <dt>période</dt><dd>{a.periode}</dd>
+            <dt>rythme</dt><dd>{a.rythme}</dd>
+            <dt>tuteur</dt><dd>{a.tuteur}</dd>
+          </dl>
+          <p class="mono label">outils</p>
+          <ul class="tags">{a.outils.map((o) => <li class="tag">{o}</li>)}</ul>
+        </Win>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 20rem;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .main h2 {
+    margin-bottom: 0.4rem;
+  }
+  .main h3 {
+    margin-top: 2rem;
+  }
+  .list {
+    padding-left: 1.1rem;
+    list-style: square;
+  }
+  .list li + li {
+    margin-top: 0.35rem;
+  }
+  .list li::marker {
+    color: var(--accent);
+  }
+  aside :global(.win) {
+    position: sticky;
+    top: 90px;
+  }
+  .kv {
+    grid-template-columns: 5.5rem 1fr;
+    font-size: 0.93rem;
+  }
+  .label {
+    color: var(--muted);
+    margin: 1.25rem 0 0.5rem;
+    font-size: 0.75rem;
+  }
+  @media (max-width: 860px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+    aside :global(.win) {
+      position: static;
+    }
+  }
+</style>

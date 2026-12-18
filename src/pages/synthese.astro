@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import PdfViewer from '../components/PdfViewer.astro';
+import { documents } from '../data/profil';
+import { url } from '../data/url';
+---
+
+<Base title="Tableau de synthèse" description="Tableau de synthèse des réalisations professionnelles — BTS SIO.">
+  <PageHead
+    eyebrow="~/synthese"
+    title="Tableau de synthèse"
+    lead="Le document officiel que je remets au jury de l’épreuve E5 : la liste de mes réalisations professionnelles et, pour chacune, les compétences du bloc 1 qu’elle mobilise."
+  >
+    <ul class="why mono">
+      <li><span>&gt;</span> sert de « sommaire » au jury pour choisir quelle réalisation me faire présenter ;</li>
+      <li><span>&gt;</span> prouve que l’ensemble des compétences du bloc 1 est couvert ;</li>
+      <li><span>&gt;</span> renvoie vers ce portfolio, où chaque réalisation est documentée.</li>
+    </ul>
+    <div class="actions head">
+      <a class="btn ghost" href={url('competences')}>Version interactive (matrice) <span class="arrow">→</span></a>
+    </div>
+  </PageHead>
+  <section class="wrap viewer">
+    <PdfViewer
+      titre="SYNTHESE"
+      documents={[{ titre: 'Tableau de synthèse', fichier: 'tableau-de-synthese.pdf', url: url(documents.tableauSynthese) }]}
+    />
+  </section>
+</Base>
+
+<style>
+  .why {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+    max-width: 70ch;
+  }
+  .why li + li {
+    margin-top: 0.3rem;
+  }
+  .why span {
+    color: var(--accent);
+  }
+  .head {
+    margin-top: 2rem;
+  }
+  .viewer {
+    padding-block: 3rem;
+  }
+</style>

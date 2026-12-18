@@ -1,0 +1,428 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { blocs, techniques, transversale, toutesSousCompetences, couvre } from '../data/competences';
+import Win from '../components/Win.astro';
+import { getRealisations } from '../data/contenus';
+import { url } from '../data/url';
+
+const realisations = getRealisations();
+const rCode = (r: (typeof realisations)[number]) => `R${String(realisations.indexOf(r) + 1).padStart(2, '0')}`;
+const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => couvre(r.frontmatter.competences, sc.code)));
+---
+
+<Base title="Compétences" description="Compétences du référentiel BTS SIO et compétences techniques SISR.">
+  <PageHead
+    eyebrow="~/competences"
+    title="Compétences"
+    lead="Les compétences du bloc 1 du référentiel BTS SIO, reliées à mes réalisations, et mes compétences techniques en administration systèmes et réseaux."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title">
+        <span class="num">01</span>
+        <h2>Matrice réalisations × compétences</h2>
+        <p>Vue d’ensemble, au format du tableau de synthèse : pour chaque réalisation, le nombre de sous-compétences mobilisées par bloc.</p>
+      </div>
+      <div class="coverage">
+        <span class="crt glow big-n">{couvertes.length}/{toutesSousCompetences.length}</span>
+        <span class="mono muted">sous-compétences couvertes par au moins une réalisation</span>
+        <span class="bar" aria-hidden="true"><i style={`width:${(couvertes.length / toutesSousCompetences.length) * 100}%`} /></span>
+      </div>
+      <div class="table-scroll">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th scope="col">Réalisation</th>
+              {blocs.map((b) => <th scope="col" class="mono" title={b.titre}>{b.code}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              realisations.map((r) => (
+                <tr>
+                  <th scope="row">
+                    <a href={url(`realisations/${r.slug}`)}>{r.frontmatter.titre}</a>
+                  </th>
+                  {blocs.map((b) => (
+                    <td>
+                      {(() => {
+                        const n = b.details.filter((d) => couvre(r.frontmatter.competences, d.code)).length;
+                        const bloc = r.frontmatter.competences.includes(b.code);
+                        return n || bloc ? (
+                          <span class="yes" title={`${n}/${b.details.length} sous-compétences`}>
+                            ● <span class="mono n">{n ? `${n}/${b.details.length}` : ''}</span>
+                          </span>
+                        ) : (
+                          <span class="no" aria-label="non">·</span>
+                        );
+                      })()}
+                    </td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title">
+        <span class="num">02</span>
+        <h2>Bloc 1 — Support et mise à disposition de services informatiques</h2>
+        <p>Les compétences de la grille d’évaluation officielle, et les réalisations qui les mobilisent.</p>
+      </div>
+      <Win class="transversale" title="COMPETENCE_TRANSVERSALE">
+        <p>{transversale}</p>
+      </Win>
+      <div class="grid grid-2">
+        {
+          blocs.map((b) => (
+            <article class="card bloc" id={b.code}>
+              <span class="mono code">{b.code}</span>
+              <h3>{b.titre}</h3>
+              <ul class="subs">
+                {b.details.map((d) => {
+                  const liees = realisations.filter((r) => couvre(r.frontmatter.competences, d.code));
+                  return (
+                    <li id={d.code} class:list={{ vide: !liees.length }}>
+                      <details class="sub">
+                        <summary>
+                          <span class="mono sc">{d.code.split('.')[1]}</span>
+                          <span class="t">{d.texte}</span>
+                          <span class="refs">
+                            {liees.length ? (
+                              liees.map((r) => <span class="ref mono">{rCode(r)}</span>)
+                            ) : (
+                              <span class="mono todo">à couvrir</span>
+                            )}
+                          </span>
+                        </summary>
+                        <div class="linked">
+                          {liees.length ? (
+                            <>
+                              <ul>
+                                {liees.map((r) => (
+                                  <li>
+                                    <a href={url(`realisations/${r.slug}`)}>
+                                      <span class="mono">{rCode(r)}</span> {r.frontmatter.titre} <span aria-hidden="true">→</span>
+                                    </a>
+                                    <p class="muted">{r.frontmatter.resume}</p>
+                                  </li>
+                                ))}
+                              </ul>
+                              <a class="mono all" href={url(`realisations#${d.code.replace('.', '-')}`)}>
+                                $ realisations --filtre {d.code} ↗
+                              </a>
+                            </>
+                          ) : (
+                            <p class="muted">Aucune réalisation ne mobilise encore cette sous-compétence.</p>
+                          )}
+                        </div>
+                      </details>
+                    </li>
+                  );
+                })}
+              </ul>
+              <a class="mono all bloc-all" href={url(`realisations#${b.code}`)}>Voir les réalisations liées à {b.code} →</a>
+              <details class="ind-d">
+                <summary class="mono">Indicateurs de performance ({b.indicateurs.length})</summary>
+                <ul class="ind">
+                  {b.indicateurs.map((i) => (
+                    <li>{i}</li>
+                  ))}
+                </ul>
+              </details>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title">
+        <span class="num">03</span>
+        <h2>Compétences techniques SISR</h2>
+        <p>Auto-évaluation sur 4 niveaux : notions, pratique guidée, autonomie, maîtrise.</p>
+      </div>
+      <div class="grid grid-3">
+        {
+          techniques.map((d) => (
+            <div class="card">
+              <h3>{d.domaine}</h3>
+              <ul class="levels">
+                {d.items.map((it) => (
+                  <li>
+                    <span>{it.nom}</span>
+                    <span class="meter" role="img" aria-label={`niveau ${it.niveau} sur 4`}>
+                      {[1, 2, 3, 4].map((n) => (
+                        <i class:list={{ on: n <= it.niveau }} />
+                      ))}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .matrix {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 640px;
+  }
+  .matrix th,
+  .matrix td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+  }
+  .matrix tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  .matrix thead th {
+    color: var(--muted);
+    font-weight: 500;
+    background: var(--surface-2);
+  }
+  .matrix th[scope='row'],
+  .matrix thead th:first-child {
+    text-align: left;
+    font-weight: 500;
+  }
+  .matrix th[scope='row'] a {
+    text-decoration: none;
+  }
+  .yes {
+    color: var(--accent);
+  }
+  .no {
+    color: var(--line);
+  }
+  .bloc {
+    scroll-margin-top: 90px;
+  }
+  .bloc:target {
+    border-color: var(--accent);
+  }
+  .code {
+    color: var(--accent);
+  }
+  .bloc h3 {
+    margin: 0.5rem 0 1rem;
+  }
+  .n {
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+  .coverage {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.25rem 1rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+  .big-n {
+    font-size: 2.4rem;
+    line-height: 1;
+    grid-row: span 2;
+  }
+  .bar {
+    height: 8px;
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .bar i {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    box-shadow: var(--glow);
+  }
+  .transversale {
+    margin-bottom: 1.25rem;
+  }
+  .transversale p {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+  }
+  .subs {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.93rem;
+  }
+  .subs > li {
+    border-top: 1px dashed var(--line);
+    scroll-margin-top: 90px;
+  }
+  .sub summary {
+    display: grid;
+    grid-template-columns: 1.6rem 1fr auto;
+    gap: 0.6rem;
+    align-items: baseline;
+    padding: 0.5rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  .sub summary::-webkit-details-marker {
+    display: none;
+  }
+  .sub summary:hover .t {
+    color: var(--accent);
+  }
+  .sub[open] summary .sc::before {
+    content: '▾';
+  }
+  .sub[open] summary .sc {
+    font-size: 0;
+  }
+  .sub[open] summary .sc::before {
+    font-size: 0.8rem;
+  }
+  .linked {
+    margin: 0 0 0.75rem 2.2rem;
+    padding: 0.75rem 0.9rem;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--accent);
+    font-size: 0.88rem;
+  }
+  .linked ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.6rem;
+  }
+  .linked li + li {
+    margin-top: 0.6rem;
+  }
+  .linked a {
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .linked .mono {
+    color: var(--accent);
+    font-size: 0.75rem;
+  }
+  .linked p {
+    margin: 0.15rem 0 0;
+  }
+  .all {
+    font-size: 0.75rem;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .all:hover {
+    text-decoration: underline;
+  }
+  .bloc-all {
+    display: inline-block;
+    margin-top: 0.9rem;
+  }
+  .subs > li:target {
+    background: var(--accent-soft);
+  }
+  .sc {
+    color: var(--accent);
+  }
+  .vide .t {
+    color: var(--muted);
+  }
+  .refs {
+    display: flex;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .ref {
+    font-size: 0.68rem;
+    padding: 0.05rem 0.35rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 3px;
+    text-decoration: none;
+  }
+
+  .todo {
+    font-size: 0.68rem;
+    color: var(--warn);
+    white-space: nowrap;
+  }
+  .ind-d {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+  summary {
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+  summary:hover {
+    color: var(--accent);
+  }
+  .ind {
+    margin: 0.75rem 0 0;
+    padding-left: 1.1rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+    list-style: square;
+  }
+  .ind li + li {
+    margin-top: 0.3rem;
+  }
+  .ind li::marker {
+    color: var(--accent);
+  }
+  .levels {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .levels li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.95rem;
+  }
+  .levels li:last-child {
+    border-bottom: 0;
+  }
+  .meter {
+    display: inline-flex;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+  .meter i {
+    width: 14px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .meter i.on {
+    background: var(--accent);
+    box-shadow: none;
+  }
+</style>

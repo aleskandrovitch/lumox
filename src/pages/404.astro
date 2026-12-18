@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../data/url';
+---
+
+<Base title="Page introuvable">
+  <section class="wrap nf">
+    <p class="mono muted">$ ping {Astro.url.pathname}</p>
+    <p class="mono err">Request timed out. · 100% packet loss</p>
+    <h1>404</h1>
+    <p>Cette page n’existe pas (ou plus).</p>
+    <a class="btn" href={url()}>Retour à l’accueil <span class="arrow">→</span></a>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    padding-block: clamp(4rem, 12vw, 9rem);
+  }
+  .err {
+    color: var(--warn);
+  }
+  h1 {
+    font-size: clamp(5rem, 18vw, 11rem);
+    margin: 1rem 0 0.5rem;
+  }
+</style>

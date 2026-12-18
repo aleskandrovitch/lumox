@@ -1,0 +1,155 @@
+---
+// Visionneuse de PDF intégrée, avec onglets quand il y a plusieurs documents.
+import Win from './Win.astro';
+
+interface Props {
+  documents: { titre: string; fichier: string; url: string }[];
+  titre?: string;
+}
+const { documents, titre = 'DOCUMENTS' } = Astro.props;
+const premier = documents[0];
+---
+
+{
+  premier && (
+    <Win class="pdf-viewer" title={`${titre} · ${documents.length} PDF`} meta={premier.fichier.toUpperCase()} data-pdf-viewer>
+      {documents.length > 1 && (
+        <div class="tabs" role="tablist" aria-label="Documents">
+          {documents.map((d, i) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={i === 0 ? 'true' : 'false'}
+              data-url={d.url}
+              data-fichier={d.fichier}
+            >
+              <span class="mono idx">{String(i + 1).padStart(2, '0')}</span> {d.titre}
+            </button>
+          ))}
+        </div>
+      )}
+      <div class="frame">
+        <iframe src={`${premier.url}#view=FitH`} title={premier.titre} loading="lazy" />
+        <p class="mobile-note mono muted">
+          L’aperçu intégré n’est pas disponible sur tous les mobiles : utilisez « Ouvrir ».
+        </p>
+      </div>
+      <div class="toolbar">
+        <span class="mono muted current">{premier.titre}</span>
+        <div class="actions">
+          <a class="btn ghost open" href={premier.url} target="_blank" rel="noopener">
+            Ouvrir <span class="arrow">↗</span>
+          </a>
+          <a class="btn dl" href={premier.url} download={premier.fichier}>
+            Télécharger <span class="arrow">↓</span>
+          </a>
+        </div>
+      </div>
+    </Win>
+  )
+}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pdf-viewer]').forEach((viewer) => {
+    const iframe = viewer.querySelector('iframe')!;
+    const open = viewer.querySelector<HTMLAnchorElement>('.open')!;
+    const dl = viewer.querySelector<HTMLAnchorElement>('.dl')!;
+    const current = viewer.querySelector('.current')!;
+    const meta = viewer.querySelectorAll('.win-bar span')[1];
+    viewer.querySelectorAll<HTMLButtonElement>('[role="tab"]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        viewer.querySelectorAll('[role="tab"]').forEach((t) => t.setAttribute('aria-selected', 'false'));
+        tab.setAttribute('aria-selected', 'true');
+        const u = tab.dataset.url!;
+        const titre = tab.textContent!.replace(/^\s*\d+\s*/, '').trim();
+        iframe.src = `${u}#view=FitH`;
+        iframe.title = titre;
+        open.href = u;
+        dl.href = u;
+        dl.download = tab.dataset.fichier!;
+        current.textContent = titre;
+        if (meta) meta.textContent = tab.dataset.fichier!.toUpperCase();
+      });
+    });
+  });
+</script>
+
+<style>
+  .pdf-viewer {
+    box-shadow: var(--shadow);
+    border-color: var(--ink);
+  }
+  .pdf-viewer :global(.win-body) {
+    padding: 0;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .tabs button {
+    font: inherit;
+    font-size: 0.88rem;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    border-right: 1px solid var(--line);
+    padding: 0.7rem 1rem;
+    cursor: pointer;
+    position: relative;
+  }
+  .tabs button:hover {
+    color: var(--ink);
+  }
+  .tabs button[aria-selected='true'] {
+    color: var(--ink);
+    background: var(--bg);
+  }
+  .tabs button[aria-selected='true']::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--accent);
+    box-shadow: var(--glow);
+  }
+  .idx {
+    color: var(--accent);
+    margin-right: 0.3rem;
+  }
+  .frame {
+    background: var(--surface-2);
+  }
+  iframe {
+    display: block;
+    width: 100%;
+    height: min(80vh, 900px);
+    border: 0;
+    background: #fff;
+  }
+  .mobile-note {
+    display: none;
+    margin: 0;
+    padding: 0.75rem 1rem;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 700px) {
+    iframe {
+      height: 60vh;
+    }
+    .mobile-note {
+      display: block;
+    }
+  }
+</style>

@@ -1,0 +1,200 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getRealisations } from '../../data/contenus';
+import { blocs, couvre } from '../../data/competences';
+import { url } from '../../data/url';
+import PdfViewer from '../../components/PdfViewer.astro';
+import Win from '../../components/Win.astro';
+
+export function getStaticPaths() {
+  const toutes = getRealisations();
+  return toutes.map((r, i) => ({
+    params: { slug: r.slug },
+    props: { r, index: i, prev: toutes[i - 1], next: toutes[i + 1] },
+  }));
+}
+
+const { r, index, prev, next } = Astro.props;
+const d = r.frontmatter;
+const Content = r.Content;
+const comps = blocs
+  .map((b) => ({ ...b, subs: b.details.filter((x) => couvre(d.competences, x.code)) }))
+  .filter((b) => b.subs.length || d.competences.includes(b.code));
+---
+
+<Base title={d.titre} description={d.resume}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow"><a href={url('realisations')}>~/realisations</a> / R{String(index + 1).padStart(2, '0')}</p>
+      <h1 class="titre">{d.titre}</h1>
+      <p class="lead">{d.resume}</p>
+      {d.exemple && <p class="badge-exemple" style="margin-top:1.25rem">● fiche d’exemple à remplacer</p>}
+    </div>
+  </header>
+
+  {
+    r.documents.length > 0 && (
+      <section class="wrap docs" id="comptes-rendus">
+        <p class="eyebrow">comptes rendus</p>
+        <PdfViewer documents={r.documents} titre="COMPTES RENDUS" />
+      </section>
+    )
+  }
+
+  <div class="wrap body">
+    <aside class="meta">
+      <Win title={`R${String(index + 1).padStart(2, '0')}.INF`}>
+        <dl class="kv">
+          <dt>contexte</dt><dd>{d.contexte}</dd>
+          <dt>période</dt><dd>{d.periode}</dd>
+        </dl>
+        <p class="mono label">compétences</p>
+        <ul class="comp">
+          {comps.map((c) => (
+            <li>
+              <a href={url(`competences#${c.code}`)}><span class="mono">{c.code}</span> {c.titre}</a>
+              {c.subs.length > 0 && (
+                <ul class="subs">
+                  {c.subs.map((x) => <li><span class="mono">{x.code}</span> {x.texte}</li>)}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+        <p class="mono label">outils</p>
+        <ul class="tags">{d.outils.map((o) => <li class="tag">{o}</li>)}</ul>
+        {r.documents.length > 0 && (
+          <>
+            <p class="mono label">documents</p>
+            <ul class="docs-list">
+              {r.documents.map((doc) => (
+                <li><a href={doc.url} target="_blank" rel="noopener"><span class="mono">PDF</span> {doc.titre}</a></li>
+              ))}
+            </ul>
+          </>
+        )}
+      </Win>
+    </aside>
+
+    <article class="prose">
+      <Content />
+    </article>
+  </div>
+
+  <nav class="wrap pager" aria-label="Autres réalisations">
+    {prev ? <a class="card" href={url(`realisations/${prev.slug}`)}><span class="mono muted">← précédente</span><span>{prev.frontmatter.titre}</span></a> : <span />}
+    {next && <a class="card next" href={url(`realisations/${next.slug}`)}><span class="mono muted">suivante →</span><span>{next.frontmatter.titre}</span></a>}
+  </nav>
+</Base>
+
+<style>
+  .titre {
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    max-width: 22ch;
+  }
+  .eyebrow a {
+    text-decoration: none;
+  }
+  .body {
+    display: grid;
+    grid-template-columns: 19rem 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    padding-block: 3rem;
+    align-items: start;
+  }
+  .meta :global(.win) {
+    position: sticky;
+    top: 90px;
+  }
+  .docs {
+    padding-top: 3rem;
+  }
+  .docs .eyebrow {
+    margin-bottom: 1rem;
+  }
+  .docs-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.9rem;
+  }
+  .docs-list li + li {
+    margin-top: 0.4rem;
+  }
+  .docs-list a {
+    text-decoration: none;
+  }
+  .docs-list .mono {
+    font-size: 0.65rem;
+    color: var(--accent);
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    padding: 0 0.25rem;
+    margin-right: 0.3rem;
+  }
+  .label {
+    color: var(--muted);
+    margin: 1.5rem 0 0.6rem;
+    font-size: 0.75rem;
+  }
+  .comp {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.9rem;
+  }
+  .comp li + li {
+    margin-top: 0.4rem;
+  }
+  .comp a {
+    text-decoration: none;
+  }
+  .comp .mono {
+    color: var(--accent);
+    margin-right: 0.35rem;
+  }
+  .comp > li > a {
+    font-weight: 500;
+  }
+  .comp .subs {
+    list-style: none;
+    padding: 0 0 0 0.75rem;
+    margin: 0.35rem 0 0.6rem;
+    border-left: 1px solid var(--line);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .comp .subs li + li {
+    margin-top: 0.25rem;
+  }
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    padding-bottom: 2rem;
+  }
+  .pager a {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+  }
+  .pager a:hover {
+    border-color: var(--accent);
+    color: inherit;
+  }
+  .pager .next {
+    text-align: right;
+  }
+  @media (max-width: 860px) {
+    .body,
+    .pager {
+      grid-template-columns: 1fr;
+    }
+    .meta :global(.win) {
+      position: static;
+    }
+  }
+</style>

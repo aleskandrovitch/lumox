@@ -1,0 +1,380 @@
+---
+import Base from '../layouts/Base.astro';
+import RealisationCard from '../components/RealisationCard.astro';
+import Win from '../components/Win.astro';
+import { profil, documents } from '../data/profil';
+import { blocs } from '../data/competences';
+import { getRealisations } from '../data/contenus';
+import { url } from '../data/url';
+
+const realisations = getRealisations().slice(0, 3);
+
+const acces = [
+  { href: 'synthese', titre: 'Tableau de synthèse', texte: 'Le document officiel qui relie chaque réalisation aux compétences.', cmd: 'synthese/' },
+  { href: 'realisations', titre: 'Réalisations professionnelles', texte: 'Les projets menés en formation et en entreprise, documentés.', cmd: 'realisations/' },
+  { href: 'veille', titre: 'Veille technologique', texte: 'Mon sujet de veille, ma méthode et mes synthèses.', cmd: 'veille/' },
+  { href: 'alternance', titre: 'Alternance', texte: 'L’entreprise, son système d’information, mes missions.', cmd: 'alternance/' },
+];
+---
+
+<Base>
+  <section class="hero">
+    <div class="floor" aria-hidden="true"></div>
+    <div class="topo" aria-hidden="true">
+      <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice">
+        <g class="links">
+          <path d="M80 90 L240 150 L420 70 L540 180 L400 300 L240 150 L130 300 L400 300" />
+          <path d="M420 70 L400 300 M130 300 L60 390 M540 180 L590 330" />
+        </g>
+        <g class="nodes">
+          <circle cx="80" cy="90" r="5" /><circle cx="240" cy="150" r="7" class="core" /><circle cx="420" cy="70" r="5" />
+          <circle cx="540" cy="180" r="5" /><circle cx="400" cy="300" r="6" /><circle cx="130" cy="300" r="5" />
+          <circle cx="60" cy="390" r="4" /><circle cx="590" cy="330" r="4" />
+        </g>
+        <circle cx="240" cy="150" r="7" class="pulse" />
+      </svg>
+    </div>
+
+    <div class="wrap hero-grid">
+      <div class="intro">
+        <pre class="boot crt" aria-hidden="true"><span>LUMOX/OS v2.7 — (c) {new Date().getFullYear()}</span>
+<span>MEM TEST ......... 640K OK</span>
+<span>NET  eth0 ........ <b class="glow">LINK UP</b></span>
+<span>LOAD portfolio.sys</span></pre>
+        <p class="eyebrow">portfolio · bts sio · option sisr</p>
+        <h1>
+          {profil.prenom}<span class="cursor" aria-hidden="true"></span><br />
+          <span class="sub">Systèmes, réseaux <em>&amp;</em> cybersécurité.</span>
+        </h1>
+        <p class="lead">{profil.accroche}</p>
+        <div class="actions">
+          <a class="btn" href={url('realisations')}>Voir mes réalisations <span class="arrow">→</span></a>
+          <a class="btn ghost" href={url('synthese')}>Tableau de synthèse</a>
+        </div>
+      </div>
+
+      <Win as="aside" class="status" title="FICHE.SYS" meta="1/1" aria-label="Fiche résumé">
+        <div class="status-head mono">
+          <span class="led" aria-hidden="true"></span> status: <strong class="glow">en ligne</strong>
+        </div>
+        <dl class="kv">
+          <dt>formation</dt><dd>BTS SIO — SISR, en alternance</dd>
+          <dt>promotion</dt><dd>{profil.promotion}</dd>
+          <dt>établissement</dt><dd>{profil.ecole}</dd>
+          <dt>localisation</dt><dd>{profil.localisation}</dd>
+          <dt>statut</dt><dd>{profil.disponibilite}</dd>
+        </dl>
+        <a class="mono status-link" href={url('contact')}>$ contact --cv <span aria-hidden="true">↗</span></a>
+      </Win>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title">
+        <span class="num">01</span>
+        <h2>Dossier d’examen</h2>
+        <p>Tout ce qu’il faut pour les épreuves du BTS SIO, au même endroit.</p>
+      </div>
+      <div class="grid acces">
+        {
+          acces.map((a) => (
+            <a class="card acces-item" href={url(a.href)}>
+              <span class="mono muted">{a.cmd}</span>
+              <h3>{a.titre}</h3>
+              <p class="muted">{a.texte}</p>
+              <span class="go" aria-hidden="true">→</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title">
+        <span class="num">02</span>
+        <h2>Réalisations récentes</h2>
+        <p>Chaque réalisation est rattachée aux compétences du référentiel.</p>
+      </div>
+      <div class="grid grid-3">
+        {realisations.map((r, i) => <RealisationCard slug={r.slug} data={r.frontmatter} index={i} pdfs={r.documents.length} />)}
+      </div>
+      <p class="more"><a class="btn ghost" href={url('realisations')}>Toutes les réalisations <span class="arrow">→</span></a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title">
+        <span class="num">03</span>
+        <h2>Compétences du bloc 1</h2>
+        <p>Les six compétences évaluées, couvertes par mes réalisations.</p>
+      </div>
+      <ol class="comp-list">
+        {
+          blocs.map((b) => (
+            <li>
+              <a href={url(`competences#${b.code}`)}>
+                <span class="mono code">{b.code}</span>
+                <span class="t">{b.titre}</span>
+                <span class="go" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 14%, transparent) 1px, transparent 0);
+    background-size: 26px 26px;
+  }
+  .floor {
+    position: absolute;
+    left: -25%;
+    right: -25%;
+    bottom: 0;
+    height: 55%;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--accent) 45%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--accent) 45%, transparent) 1px, transparent 1px);
+    background-size: 64px 40px;
+    transform: perspective(380px) rotateX(62deg);
+    transform-origin: bottom;
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 85%);
+    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 85%);
+    animation: floor 6s linear infinite;
+    opacity: 0.6;
+  }
+  @keyframes floor {
+    to {
+      background-position: 0 40px;
+    }
+  }
+  .topo {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(58%, 760px);
+    opacity: 0.55;
+    pointer-events: none;
+    mask-image: linear-gradient(to left, #000 40%, transparent);
+    -webkit-mask-image: linear-gradient(to left, #000 40%, transparent);
+  }
+  .topo svg {
+    width: 100%;
+    height: 100%;
+  }
+  .links path {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 5;
+  }
+  .nodes circle {
+    fill: var(--bg);
+    stroke: var(--muted);
+    stroke-width: 1.2;
+  }
+  .nodes .core {
+    fill: var(--accent);
+    stroke: var(--accent);
+  }
+  .pulse {
+    fill: none;
+    stroke: var(--accent);
+    transform-origin: 240px 150px;
+    animation: pulse 2.8s ease-out infinite;
+  }
+  @keyframes pulse {
+    from {
+      transform: scale(1);
+      opacity: 0.8;
+    }
+    to {
+      transform: scale(5);
+      opacity: 0;
+    }
+  }
+  .hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: end;
+    padding-block: clamp(4rem, 11vw, 8rem) clamp(3rem, 7vw, 5rem);
+  }
+  h1 {
+    margin-top: 1.25rem;
+  }
+  h1 .cursor {
+    width: 0.42em;
+    height: 0.72em;
+    margin-left: 0.06em;
+    vertical-align: 0;
+  }
+  .boot {
+    margin: 0 0 1.75rem;
+    font-size: 1.15rem;
+    line-height: 1.25;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+  }
+  .boot span {
+    opacity: 0;
+    animation: bootline 0.01s forwards;
+  }
+  .boot span:nth-child(1) { animation-delay: 0.1s; }
+  .boot span:nth-child(2) { animation-delay: 0.45s; }
+  .boot span:nth-child(3) { animation-delay: 0.8s; }
+  .boot span:nth-child(4) { animation-delay: 1.1s; }
+  .boot b {
+    font-weight: 400;
+  }
+  @keyframes bootline {
+    to {
+      opacity: 1;
+    }
+  }
+  .sub {
+    display: inline-block;
+    font-size: 0.5em;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: var(--muted);
+    margin-top: 0.4em;
+  }
+  .sub em {
+    font-style: normal;
+    color: var(--ink);
+  }
+  .lead {
+    font-size: 1.15rem;
+    max-width: 52ch;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+  .status {
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(6px);
+    box-shadow: var(--shadow);
+    border-color: var(--ink);
+  }
+  .status-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.1rem;
+    border-bottom: 1px dashed var(--line);
+    color: var(--muted);
+  }
+  .status-head strong {
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .led {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft), var(--glow);
+    animation: blink 2.4s ease-in-out infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  .status .kv dd {
+    font-size: 0.95rem;
+  }
+  .status-link {
+    display: inline-block;
+    margin-top: 1.25rem;
+    text-decoration: none;
+    color: var(--accent);
+  }
+  .acces {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+  .acces-item h3 {
+    margin: 2.25rem 0 0.4rem;
+  }
+  .acces-item p {
+    font-size: 0.95rem;
+    margin: 0;
+    padding-right: 1.5rem;
+  }
+  .go {
+    position: absolute;
+    right: 1.4rem;
+    bottom: 1.3rem;
+    color: var(--muted);
+    transition:
+      transform 0.2s ease,
+      color 0.2s ease;
+  }
+  a:hover .go {
+    color: var(--accent);
+    transform: translateX(3px);
+  }
+  .more {
+    margin: 2rem 0 0;
+  }
+  .comp-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .comp-list a {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    align-items: baseline;
+    padding: 1.15rem 2.5rem 1.15rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    transition: padding 0.2s ease;
+  }
+  .comp-list a:hover {
+    color: var(--ink);
+    padding-left: 0.6rem;
+  }
+  .comp-list .code {
+    color: var(--accent);
+    font-family: var(--font-crt);
+    font-size: 1.35rem;
+    text-shadow: var(--glow);
+  }
+  .comp-list .t {
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+  .comp-list .go {
+    bottom: auto;
+    top: 50%;
+    right: 0.25rem;
+    translate: 0 -50%;
+  }
+  @media (max-width: 860px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .topo {
+      width: 100%;
+      opacity: 0.3;
+    }
+  }
+</style>

@@ -1,0 +1,126 @@
+---
+import { profil, documents, navigation } from '../data/profil';
+import { url } from '../data/url';
+const annee = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <nav class="fkeys wrap" aria-label="Raccourcis clavier">
+    <span class="mono muted hint">raccourcis clavier :</span>
+    {
+      navigation.map((n, i) => (
+        <a href={url(n.href)} data-key={i + 1} aria-keyshortcuts={String(i + 1)}>
+          <kbd>{i + 1}</kbd>
+          <span>{n.label}</span>
+        </a>
+      ))
+    }
+    <a href={url('synthese')} data-key="8" aria-keyshortcuts="8">
+      <kbd>8</kbd>
+      <span>Synthèse</span>
+    </a>
+  </nav>
+  <div class="wrap foot">
+    <p class="mono muted">© {annee} {profil.prenom} · Portfolio BTS SIO SISR</p>
+    <p class="crt muted ready">READY.<span class="cursor" aria-hidden="true"></span></p>
+    <ul class="mono">
+      <li><a href={profil.github} rel="me noopener">GitHub</a></li>
+      <li><a href={url('contact')}>Contact</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  // Touches 1 à 8 : navigation rapide (désactivée pendant la saisie)
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    const t = e.target as HTMLElement;
+    if (t.closest('input, textarea, select, [contenteditable]')) return;
+    if (document.querySelector('dialog[open]')) return;
+    const lien = document.querySelector<HTMLAnchorElement>(`.fkeys a[data-key="${e.key}"]`);
+    if (lien) {
+      e.preventDefault();
+      lien.click();
+    }
+  });
+</script>
+
+<style>
+  .hint {
+    font-size: 0.72rem;
+    align-self: center;
+  }
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: 1.5rem 2rem;
+    margin-top: 2rem;
+  }
+  .fkeys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.1rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px dashed var(--line);
+  }
+  .fkeys a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-decoration: none;
+    color: var(--muted);
+  }
+  kbd {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    min-width: 1.3rem;
+    text-align: center;
+    padding: 0.05rem 0.3rem;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 3px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .fkeys a:hover {
+    color: var(--accent);
+  }
+  .fkeys a:hover kbd {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+  }
+  .foot p {
+    margin: 0;
+  }
+  .ready {
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+  .ready .cursor {
+    height: 0.8em;
+  }
+  ul {
+    display: flex;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  ul a {
+    text-decoration: none;
+    color: var(--muted);
+  }
+  ul a:hover {
+    color: var(--accent);
+  }
+</style>

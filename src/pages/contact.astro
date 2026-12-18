@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { profil, documents } from '../data/profil';
+import { url } from '../data/url';
+
+const liens = [
+  { label: 'e-mail', valeur: profil.email, href: `mailto:${profil.email}` },
+  { label: 'linkedin', valeur: profil.linkedin.replace(/^https?:\/\/(www\.)?/, ''), href: profil.linkedin },
+  { label: 'github', valeur: profil.github.replace(/^https?:\/\//, ''), href: profil.github },
+];
+---
+
+<Base title="CV & contact" description="Télécharger mon CV et me contacter.">
+  <PageHead eyebrow="~/contact" title="CV & contact" lead="Pour une opportunité professionnelle ou simplement échanger sur un projet." />
+
+  <section class="section">
+    <div class="wrap grid grid-2">
+      <div class="card cv">
+        <p class="eyebrow">curriculum vitae</p>
+        <h2>Mon CV</h2>
+        <p class="muted">Version PDF à jour, prête à imprimer.</p>
+        <div class="actions">
+          <a class="btn" href={url(documents.cv)} download>Télécharger le CV <span class="arrow">↓</span></a>
+          <a class="btn ghost" href={url(documents.cv)} target="_blank" rel="noopener">Ouvrir</a>
+        </div>
+        <hr />
+        <p class="eyebrow">documents d’examen</p>
+        <a class="doc" href={url('synthese')}>
+          <span class="mono">PDF</span> Tableau de synthèse des réalisations professionnelles <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="card">
+        <p class="eyebrow">me contacter</p>
+        <ul class="contact">
+          {
+            liens.map((l) => (
+              <li>
+                <span class="mono muted">{l.label}</span>
+                <a href={l.href} rel="noopener">{l.valeur}</a>
+              </li>
+            ))
+          }
+          <li>
+            <span class="mono muted">localisation</span>
+            <span>{profil.localisation}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cv h2 {
+    margin: 1rem 0 0.4rem;
+  }
+  hr {
+    border: 0;
+    border-top: 1px dashed var(--line);
+    margin: 2rem 0 1.5rem;
+  }
+  .doc {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    margin-top: 0.75rem;
+    text-decoration: none;
+  }
+  .doc .mono {
+    color: var(--accent);
+    border: 1px solid currentColor;
+    border-radius: 5px;
+    padding: 0 0.35rem;
+    font-size: 0.7rem;
+  }
+  .contact {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+  }
+  .contact li {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+    overflow-wrap: anywhere;
+  }
+  .contact li:last-child {
+    border-bottom: 0;
+  }
+  .contact a {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+</style>
