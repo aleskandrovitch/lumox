@@ -42,6 +42,11 @@ sous-compétence, dans l'ordre de la grille (C1.5 = « Gérer des sauvegardes »
 avec les codes est dans `src/data/competences.ts`. La matrice et la couverture de la page
 Compétences se mettent à jour toutes seules ; une sous-compétence non couverte est marquée « à couvrir ».
 
+## Sécurité
+
+- À chaque publication, les métadonnées de tous les PDF (auteur, logiciel, dates, XMP) sont retirées automatiquement (`scripts/nettoyer-pdf.mjs`, lancé par `npm run build`). Les fichiers d'origine dans le dépôt ne sont pas modifiés.
+- Les actions GitHub sont figées sur une empreinte précise ; Dependabot propose chaque semaine les mises à jour (npm et actions) sous forme de PR.
+
 ## Publication
 
 Le workflow `.github/workflows/deploy.yml` construit et publie le site à chaque push sur `main`.
