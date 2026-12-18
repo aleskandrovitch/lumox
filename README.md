@@ -73,3 +73,15 @@ Compétences se mettent à jour toutes seules ; une sous-compétence non couvert
 
 Le workflow `.github/workflows/deploy.yml` construit et publie le site à chaque push sur `main`.
 À faire une seule fois : *Settings → Pages → Build and deployment → Source : GitHub Actions*.
+
+## Travailler avec Claude Code
+
+La configuration est dans le dépôt, elle s'applique à chaque session ouverte sur lumox :
+
+- **`/nouvelle-realisation <compte rendu>`** : crée la fiche d'une réalisation à partir d'un compte rendu (PDF ou Word), avec les compétences et le PDF anonymisé.
+- **`/nouvelle-veille <lien>`** : crée une fiche de veille à partir d'un article ou d'une vidéo.
+- **Serveurs MCP** (`.mcp.json`, approuvés automatiquement) : la documentation officielle d'Astro, et Playwright pour que Claude ouvre le site dans un navigateur et vérifie le rendu.
+- **Hooks** (`.claude/settings.json`), sans rien à lancer :
+  - après chaque fichier modifié par Claude dans `src/` ou `public/`, y compris les PDF, une recherche d'adresses IP, de mots de passe et de clés oblige Claude à les masquer ;
+  - quand Claude termine une tâche qui a touché au site, l'anonymisation est revérifiée, puis `npm run check` et `npm run build` sont lancés ; en cas d'erreur, Claude corrige avant de rendre la main.
+  - Une valeur signalée à tort se met dans `.claude/anonymisation-autorise.txt`.

@@ -1,0 +1,2 @@
+# Valeurs que le contrôle d'anonymisation doit laisser passer, une par ligne.
+# Exemple : une adresse IP d'exemple que tu veux garder volontairement.
