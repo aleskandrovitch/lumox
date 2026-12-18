@@ -43,12 +43,15 @@ const types = [...new Set(articles.map((a) => a.frontmatter.type))];
         </p>
       </div>
 
-      <div class="filters" role="toolbar" aria-label="Filtrer les fiches" data-filters>
+      {articles.length === 0 && (
+        <p class="mono muted">Les premières fiches de veille arrivent bientôt. La méthode de sélection est décrite dans « Méthode utilisée ».</p>
+      )}
+      {articles.length > 0 && <div class="filters" role="toolbar" aria-label="Filtrer les fiches" data-filters>
         <span class="mono muted">filtrer :</span>
         <button type="button" class="tag active" data-filter="">tout</button>
         {types.map((t) => <button type="button" class="tag" data-filter={`type:${t}`}>{t.toLowerCase()}</button>)}
         {tags.map((t) => <button type="button" class="tag" data-filter={t}>#{t}</button>)}
-      </div>
+      </div>}
 
       <div class="grid grid-2 feed">
         {

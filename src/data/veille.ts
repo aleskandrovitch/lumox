@@ -1,16 +1,15 @@
 // Veille technologique — sujet, méthode (entonnoir) et critères.
-// Les valeurs entre [crochets] sont des suppositions à remplacer.
 export const veille = {
   sujet: 'L’intelligence artificielle et son impact sur la cybersécurité : nouvelles menaces, nouvelles défenses.',
   problematique:
-    '[Proposition] L’IA profite-t-elle davantage aux attaquants ou aux défenseurs, et comment un administrateur systèmes et réseaux doit-il adapter ses pratiques ?',
+    'L’IA profite-t-elle davantage aux attaquants ou aux défenseurs, et comment un administrateur systèmes et réseaux doit-il adapter ses pratiques ?',
   pourquoi:
-    '[À compléter] L’IA transforme les deux côtés de la sécurité : hameçonnage et logiciels malveillants générés automatiquement d’un côté, détection d’anomalies et automatisation de la réponse aux incidents de l’autre. C’est un enjeu direct pour un futur administrateur systèmes et réseaux.',
+    'L’IA transforme les deux côtés de la sécurité : hameçonnage et logiciels malveillants générés automatiquement d’un côté, détection d’anomalies et automatisation de la réponse aux incidents de l’autre. C’est un enjeu direct pour un futur administrateur systèmes et réseaux.',
 
   // L'entonnoir : collecte → curation → publication
   collecte: {
     texte: 'Je rassemble automatiquement l’information à partir de sources choisies.',
-    outils: ['Feedly / Inoreader (flux RSS)', 'Google Alertes', 'Newsletters', 'YouTube', 'LinkedIn / Mastodon', '[…]'],
+    outils: ['Feedly / Inoreader (flux RSS)', 'Google Alertes', 'Newsletters', 'YouTube', 'LinkedIn / Mastodon'],
   },
   curation: {
     texte: 'Je trie selon des critères précis, puis j’étiquette ce que je garde.',

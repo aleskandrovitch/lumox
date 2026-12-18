@@ -4,11 +4,11 @@ import PageHead from '../components/PageHead.astro';
 import { parcours, projet } from '../data/parcours';
 ---
 
-<Base title="Parcours" description="Formation, expériences et projet professionnel.">
-  <PageHead eyebrow="~/parcours" title="Parcours" lead="Formation, expériences et projet professionnel." />
+<Base title="Parcours" description="Formation et expériences.">
+  <PageHead eyebrow="~/parcours" title="Parcours" lead="Ma formation et mes expériences." />
 
   <section class="section">
-    <div class="wrap layout">
+    <div class:list={["wrap", "layout", { solo: !projet }]}>
       <ol class="timeline">
         {
           parcours.map((p) => (
@@ -17,18 +17,22 @@ import { parcours, projet } from '../data/parcours';
               <div class="card">
                 <span class="mono kind">{p.type === 'formation' ? 'formation' : 'expérience'}</span>
                 <h3>{p.titre}</h3>
-                <p class="mono muted lieu">{p.lieu}</p>
-                <p>{p.texte}</p>
+                {p.lieu && <p class="mono muted lieu">{p.lieu}</p>}
+                {p.texte && <p>{p.texte}</p>}
               </div>
             </li>
           ))
         }
       </ol>
 
-      <aside class="projet card">
-        <p class="eyebrow">projet professionnel</p>
-        <p>{projet}</p>
-      </aside>
+      {
+        projet && (
+          <aside class="projet card">
+            <p class="eyebrow">projet professionnel</p>
+            <p>{projet}</p>
+          </aside>
+        )
+      }
     </div>
   </section>
 </Base>
@@ -39,6 +43,9 @@ import { parcours, projet } from '../data/parcours';
     grid-template-columns: 1fr 20rem;
     gap: 2.5rem;
     align-items: start;
+  }
+  .layout.solo {
+    grid-template-columns: 1fr;
   }
   .timeline {
     list-style: none;

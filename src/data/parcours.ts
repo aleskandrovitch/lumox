@@ -1,29 +1,22 @@
-// Frise du parcours — [SUPPOSITIONS à compléter].
+// Frise du parcours. Les champs vides ne sont pas affichés.
 export const parcours = [
   {
     periode: '2025 – 2027',
-    titre: 'BTS Services Informatiques aux Organisations — option SISR',
-    lieu: '[Lycée / école, ville]',
+    titre: 'Alternant chez Econocom',
+    lieu: 'Client : Rabot Dutilleul',
+    texte: '',
+    type: 'experience',
+  },
+  {
+    periode: '2025 – 2027',
+    titre: 'BTS Services Informatiques aux Organisations — option SISR, en alternance',
+    lieu: 'Lycée Gaston Berger, Lille',
     texte:
       'Administration des systèmes et des réseaux, cybersécurité, support et mise à disposition de services informatiques.',
     type: 'formation',
   },
-  {
-    periode: '[2025] – [2027]',
-    titre: 'Alternance — [intitulé du poste]',
-    lieu: '[Entreprise, ville]',
-    texte: '[Missions principales en entreprise.]',
-    type: 'experience',
-  },
-  {
-    periode: '[2025]',
-    titre: 'Baccalauréat [spécialité]',
-    lieu: '[Lycée, ville]',
-    texte: '[Mention, spécialités suivies.]',
-    type: 'formation',
-  },
 ];
 
-// Projet professionnel (affiché sur la page parcours)
+// Projet professionnel (affiché sur la page parcours s'il est renseigné)
 export const projet =
-  "[À compléter] Après le BTS, je souhaite poursuivre en licence professionnelle / bachelor orienté administration systèmes, réseaux et cybersécurité, idéalement en alternance, pour évoluer vers un poste d’administrateur systèmes et réseaux.";
+  'Me spécialiser en cybersécurité après le BTS, en m’appuyant sur mes bases en administration des systèmes et des réseaux.';

@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Win from '../components/Win.astro';
-import { alternance as a } from '../data/alternance';
+import { alternance as a, alternanceRenseignee } from '../data/alternance';
 import { getRealisations } from '../data/contenus';
 import { url } from '../data/url';
 
@@ -19,20 +19,14 @@ const enEntreprise = getRealisations().filter((r) => r.frontmatter.contexte === 
   <section class="section">
     <div class="wrap layout">
       <div class="main">
-        <h2>{a.entreprise}</h2>
-        <p class="mono muted">{a.poste}</p>
-
-        <h3>L’entreprise</h3>
-        <p>{a.contexte}</p>
-
-        <h3>Infrastructure</h3>
-        <ul class="list">{a.infrastructure.map((i) => <li>{i}</li>)}</ul>
-
-        <h3>Missions</h3>
-        <ul class="list">{a.missions.map((m) => <li>{m}</li>)}</ul>
-
-        <h3>Ce que m’apporte l’alternance</h3>
-        <p>{a.apports}</p>
+        {!alternanceRenseignee && <p class="muted">La présentation de l’entreprise et de mes missions sera ajoutée prochainement.</p>}
+        {a.entreprise && <h2>{a.entreprise}</h2>}
+        {a.poste && <p class="mono muted">{a.poste}</p>}
+        {a.client && <p>J’interviens pour le compte de son client <strong>{a.client}</strong>.</p>}
+        {a.contexte && (<><h3>L’entreprise</h3><p>{a.contexte}</p></>)}
+        {a.infrastructure.length > 0 && (<><h3>Infrastructure</h3><ul class="list">{a.infrastructure.map((i) => <li>{i}</li>)}</ul></>)}
+        {a.missions.length > 0 && (<><h3>Missions</h3><ul class="list">{a.missions.map((m) => <li>{m}</li>)}</ul></>)}
+        {a.apports && (<><h3>Ce que m’apporte l’alternance</h3><p>{a.apports}</p></>)}
 
         {
           enEntreprise.length > 0 && (
@@ -51,14 +45,11 @@ const enEntreprise = getRealisations().filter((r) => r.frontmatter.contexte === 
       <aside>
         <Win title="CONTRAT.INF">
           <dl class="kv">
-            <dt>secteur</dt><dd>{a.secteur}</dd>
-            <dt>lieu</dt><dd>{a.lieu}</dd>
-            <dt>période</dt><dd>{a.periode}</dd>
-            <dt>rythme</dt><dd>{a.rythme}</dd>
-            <dt>tuteur</dt><dd>{a.tuteur}</dd>
+            {[['secteur', a.secteur], ['client', a.client], ['lieu', a.lieu], ['période', a.periode], ['rythme', a.rythme], ['tuteur', a.tuteur]]
+              .filter(([, v]) => v)
+              .map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
           </dl>
-          <p class="mono label">outils</p>
-          <ul class="tags">{a.outils.map((o) => <li class="tag">{o}</li>)}</ul>
+          {a.outils.length > 0 && (<><p class="mono label">outils</p><ul class="tags">{a.outils.map((o) => <li class="tag">{o}</li>)}</ul></>)}
         </Win>
       </aside>
     </div>
