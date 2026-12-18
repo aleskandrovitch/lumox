@@ -6,7 +6,9 @@ import { url } from '../data/url';
 
 const liens = [
   { label: 'e-mail', valeur: profil.email, href: `mailto:${profil.email}` },
-  { label: 'linkedin', valeur: profil.linkedin.replace(/^https?:\/\/(www\.)?/, ''), href: profil.linkedin },
+  profil.linkedin
+    ? { label: 'linkedin', valeur: profil.linkedin.replace(/^https?:\/\/(www\.)?/, ''), href: profil.linkedin }
+    : { label: 'linkedin', valeur: 'profil en cours de création', href: '' },
   { label: 'github', valeur: profil.github.replace(/^https?:\/\//, ''), href: profil.github },
 ].filter((l) => l.valeur);
 ---
@@ -44,7 +46,7 @@ const liens = [
             liens.map((l) => (
               <li>
                 <span class="mono muted">{l.label}</span>
-                <a href={l.href} rel="noopener">{l.valeur}</a>
+                {l.href ? <a href={l.href} rel="noopener">{l.valeur}</a> : <span class="muted">{l.valeur}</span>}
               </li>
             ))
           }

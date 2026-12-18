@@ -11,8 +11,8 @@ export const profil = {
     "Administration systèmes & réseaux, infrastructure et cybersécurité. Je conçois, je déploie et je documente des services informatiques fiables.",
   localisation: 'Lille',
   disponibilite: 'En alternance',
-  email: '', // à renseigner (laissé vide = non affiché)
-  linkedin: '', // à renseigner (laissé vide = non affiché)
+  email: 's.alexandre02@hotmail.fr',
+  linkedin: '', // vide = affiché « profil en cours de création »
   github: 'https://github.com/aleskandrovitch',
   ecole: 'Lycée Gaston Berger, Lille',
   promotion: '2025 – 2027',
