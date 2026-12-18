@@ -19,7 +19,7 @@
   --glow: none;
   --shadow: 3px 3px 0 var(--ink);
 
-  --font-display: 'Bricolage Grotesque Variable', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-display: 'Archivo Variable', 'IBM Plex Sans', system-ui, sans-serif;
   --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --font-crt: 'VT323', 'IBM Plex Mono', monospace;
@@ -152,9 +152,10 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 650;
+  font-stretch: 115%;
   line-height: 1.08;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
   margin: 0 0 0.6em;
   text-wrap: balance;
 }
