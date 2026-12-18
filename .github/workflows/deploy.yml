@@ -3,6 +3,8 @@ name: Déploiement GitHub Pages
 on:
   push:
     branches: [main]
+  # Sur une PR : on vérifie seulement que le site se construit (pas de mise en ligne)
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -28,12 +30,15 @@ jobs:
       - run: npm ci
       # Construit le site puis retire les métadonnées des PDF publiés
       - run: npm run build
-      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
-      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
+      - if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
         with:
           path: dist
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:
