@@ -17,17 +17,39 @@ npm run build    # génère dist/
 | -------------------------------------- | ----------------------------------------- |
 | Nom, e-mail, LinkedIn, école, accroche | `src/data/profil.ts`                      |
 | Frise du parcours, projet pro          | `src/data/parcours.ts`                    |
-| Compétences techniques (niveaux)       | `src/data/competences.ts`                 |
-| Stages                                 | `src/data/stages.ts`                      |
+| Compétences techniques (niveaux)       | `src/data/competences.ts` (liste `techniques`) |
+| Alternance (entreprise, missions)      | `src/data/alternance.ts`                  |
 | Sujet et méthode de veille             | `src/data/veille.ts`                      |
 | Ajouter une réalisation                | nouveau dossier `src/content/realisations/<nom>/` avec un `index.md` |
 | Ajouter un compte rendu PDF            | déposer le `.pdf` dans le dossier de la réalisation |
-| Ajouter une fiche de veille            | nouveau fichier `src/content/veille/*.md` (copier un exemple : date, type, auteur, source, pertinence 1–3, pourquoi, tags) |
+| Ajouter une fiche de veille            | nouveau fichier `src/content/veille/*.md` (modèle ci-dessous) |
 | Tableau de synthèse, CV (PDF)          | `public/docs/tableau-de-synthese.pdf`, `public/docs/cv.pdf` |
 | Couleurs, polices                      | `src/styles/global.css` (variables en haut) |
 
-Tout texte entre `[crochets]` est une supposition à remplacer.
-Les fiches marquées `exemple: true` affichent un badge « exemple » : passez-le à `false` (ou supprimez la ligne) une fois le contenu réel écrit.
+Une section sans contenu est masquée automatiquement : e-mail et LinkedIn vides, pas de CV ni de tableau
+de synthèse dans `public/docs/`, liste `techniques` vide, entreprise d'alternance vide (la page Alternance
+sort alors du menu), aucune fiche de veille. Il suffit de remplir le fichier pour que la section apparaisse.
+
+Modèle de fiche de veille (`src/content/veille/2027-01-mon-sujet.md`) :
+
+```markdown
+---
+titre: "Titre de l'information"
+date: "2027-01-15"          # date de publication de l'info (obsolescence)
+type: "Article"             # Article, Vidéo, Podcast, Rapport, Publication, Alerte
+auteur: "Nom de l'auteur"
+auteurQualite: "chercheur en sécurité"   # réputation, fonction
+source: "Nom du média"
+lien: "https://…"
+pertinence: 3               # 1 utile, 2 importante, 3 essentielle
+pourquoi: "Ce que cette info apporte au sujet IA × cybersécurité."
+tags: ["IA offensive", "hameçonnage"]
+---
+
+**Résumé.** …
+```
+
+Avant de publier un compte rendu, masquer mots de passe, adresses IP et autres données sensibles (texte et captures).
 
 ### Comptes rendus PDF
 

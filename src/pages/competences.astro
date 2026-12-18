@@ -15,7 +15,7 @@ const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => 
   <PageHead
     eyebrow="~/competences"
     title="Compétences"
-    lead="Les compétences du bloc 1 du référentiel BTS SIO, reliées à mes réalisations, et mes compétences techniques en administration systèmes et réseaux."
+    lead="Les compétences du bloc 1 du référentiel BTS SIO, reliées à mes réalisations."
   />
 
   <section class="section">
@@ -144,6 +144,8 @@ const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => 
     </div>
   </section>
 
+  {
+    techniques.length > 0 && (
   <section class="section">
     <div class="wrap">
       <div class="section-title">
@@ -174,6 +176,8 @@ const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => 
       </div>
     </div>
   </section>
+    )
+  }
 </Base>
 
 <style>

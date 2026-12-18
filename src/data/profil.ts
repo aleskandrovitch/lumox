@@ -1,27 +1,37 @@
 // ─────────────────────────────────────────────────────────────
 // Toutes les infos personnelles du site sont ici.
-// Les valeurs entre [crochets] sont des SUPPOSITIONS à remplacer.
+// Un champ laissé vide ('') n'est pas affiché sur le site.
 // ─────────────────────────────────────────────────────────────
 
 export const profil = {
   prenom: 'Alexandre',
-  nom: '[Nom]',
+  nom: 'Spisz',
   titre: 'Alternant BTS SIO — option SISR',
   accroche:
     "Administration systèmes & réseaux, infrastructure et cybersécurité. Je conçois, je déploie et je documente des services informatiques fiables.",
-  localisation: '[Ville, France]',
-  disponibilite: 'En alternance chez [entreprise]',
-  email: '[prenom.nom@exemple.fr]',
-  linkedin: '[https://www.linkedin.com/in/votre-profil]',
+  localisation: 'Lille',
+  disponibilite: 'En alternance',
+  email: '', // à renseigner (laissé vide = non affiché)
+  linkedin: '', // à renseigner (laissé vide = non affiché)
   github: 'https://github.com/aleskandrovitch',
-  ecole: '[Nom du lycée / de l’école]',
+  ecole: 'Lycée Gaston Berger, Lille',
   promotion: '2025 – 2027',
 };
 
-// Documents déposés dans public/docs/ (remplacer les fichiers d'exemple).
+// Documents à déposer dans public/docs/ (un document absent n'est pas proposé).
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { alternanceRenseignee } from './alternance';
+
+const existe = (chemin: string) => existsSync(join(process.cwd(), 'public', chemin));
+
 export const documents = {
   tableauSynthese: 'docs/tableau-de-synthese.pdf',
   cv: 'docs/cv.pdf',
+};
+export const documentsPresents = {
+  tableauSynthese: existe(documents.tableauSynthese),
+  cv: existe(documents.cv),
 };
 
 // Navigation principale
@@ -30,7 +40,7 @@ export const navigation = [
   { href: 'parcours', label: 'Parcours', cmd: 'parcours' },
   { href: 'competences', label: 'Compétences', cmd: 'competences' },
   { href: 'realisations', label: 'Réalisations', cmd: 'realisations' },
-  { href: 'alternance', label: 'Alternance', cmd: 'alternance' },
+  ...(alternanceRenseignee ? [{ href: 'alternance', label: 'Alternance', cmd: 'alternance' }] : []),
   { href: 'veille', label: 'Veille', cmd: 'veille' },
   { href: 'contact', label: 'CV & contact', cmd: 'contact' },
 ];

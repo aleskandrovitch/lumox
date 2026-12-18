@@ -6,6 +6,7 @@ import { profil, documents } from '../data/profil';
 import { blocs } from '../data/competences';
 import { getRealisations } from '../data/contenus';
 import { url } from '../data/url';
+import { alternanceRenseignee } from '../data/alternance';
 
 const realisations = getRealisations().slice(0, 3);
 
@@ -13,7 +14,9 @@ const acces = [
   { href: 'synthese', titre: 'Tableau de synthèse', texte: 'Le document officiel qui relie chaque réalisation aux compétences.', cmd: 'synthese/' },
   { href: 'realisations', titre: 'Réalisations professionnelles', texte: 'Les projets menés en formation et en entreprise, documentés.', cmd: 'realisations/' },
   { href: 'veille', titre: 'Veille technologique', texte: 'Mon sujet de veille, ma méthode et mes synthèses.', cmd: 'veille/' },
-  { href: 'alternance', titre: 'Alternance', texte: 'L’entreprise, son système d’information, mes missions.', cmd: 'alternance/' },
+  alternanceRenseignee
+    ? { href: 'alternance', titre: 'Alternance', texte: 'L’entreprise, son système d’information, mes missions.', cmd: 'alternance/' }
+    : { href: 'competences', titre: 'Compétences', texte: 'Les compétences du bloc 1 et leur couverture par mes réalisations.', cmd: 'competences/' },
 ];
 ---
 

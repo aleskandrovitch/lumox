@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import PdfViewer from '../components/PdfViewer.astro';
-import { documents } from '../data/profil';
+import { documents, documentsPresents } from '../data/profil';
 import { url } from '../data/url';
 ---
 
@@ -22,10 +22,14 @@ import { url } from '../data/url';
     </div>
   </PageHead>
   <section class="wrap viewer">
-    <PdfViewer
-      titre="SYNTHESE"
-      documents={[{ titre: 'Tableau de synthèse', fichier: 'tableau-de-synthese.pdf', url: url(documents.tableauSynthese) }]}
-    />
+    {documentsPresents.tableauSynthese ? (
+      <PdfViewer
+        titre="SYNTHESE"
+        documents={[{ titre: 'Tableau de synthèse', fichier: 'tableau-de-synthese.pdf', url: url(documents.tableauSynthese) }]}
+      />
+    ) : (
+      <p class="mono muted">Le document officiel sera ajouté ici. En attendant, la matrice de la page Compétences en donne la même vue.</p>
+    )}
   </section>
 </Base>
 

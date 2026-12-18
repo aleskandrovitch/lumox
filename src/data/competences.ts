@@ -143,33 +143,7 @@ export const couvre = (codes: string[], cible: string) =>
 
 export const blocsDe = (codes: string[]) => [...new Set(codes.map((c) => c.split('.')[0]))].sort();
 
-// Compétences techniques SISR — niveau sur 4 [SUPPOSITIONS à ajuster].
-export const techniques = [
-  {
-    domaine: 'Systèmes',
-    items: [
-      { nom: 'Windows Server / Active Directory', niveau: 3 },
-      { nom: 'Linux (Debian, Ubuntu)', niveau: 3 },
-      { nom: 'Virtualisation (Proxmox, VMware)', niveau: 3 },
-      { nom: 'Scripting (Bash, PowerShell)', niveau: 2 },
-    ],
-  },
-  {
-    domaine: 'Réseaux',
-    items: [
-      { nom: 'TCP/IP, VLAN, routage', niveau: 3 },
-      { nom: 'Cisco IOS', niveau: 2 },
-      { nom: 'DHCP, DNS, services réseau', niveau: 3 },
-      { nom: 'pfSense / pare-feu', niveau: 2 },
-    ],
-  },
-  {
-    domaine: 'Cybersécurité',
-    items: [
-      { nom: 'Durcissement & bonnes pratiques ANSSI', niveau: 2 },
-      { nom: 'VPN (WireGuard, OpenVPN)', niveau: 2 },
-      { nom: 'Supervision (Zabbix, GLPI)', niveau: 2 },
-      { nom: 'Sauvegarde & PRA', niveau: 2 },
-    ],
-  },
-];
+// Compétences techniques SISR — niveau sur 4 (notions, pratique guidée, autonomie, maîtrise).
+// Section masquée tant que la liste est vide. Exemple d'entrée :
+// { domaine: 'Systèmes', items: [{ nom: 'Windows Server / Active Directory', niveau: 3 }] }
+export const techniques: { domaine: string; items: { nom: string; niveau: number }[] }[] = [];

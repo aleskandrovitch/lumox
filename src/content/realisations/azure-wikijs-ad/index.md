@@ -3,7 +3,7 @@ titre: "Wiki.js sur Azure avec authentification Active Directory"
 resume: "Déploiement d'un wiki de documentation sur Microsoft Azure (PoC), accès réservé aux comptes de l'annuaire AD, droits par groupe et double authentification."
 contexte: "Formation"
 periode: "Décembre 2026"
-competences: ["C1.3", "C2.2", "C4.1", "C5.1", "C5.2"]
+competences: ["C1.3", "C4.1", "C5.1", "C5.2"]
 outils: ["Microsoft Azure", "Rocky Linux 9", "Wiki.js", "MariaDB", "Redis", "Windows Server 2025", "AD DS", "LDAP", "SELinux"]
 ordre: 1
 ---
