@@ -6,7 +6,7 @@ periode: "[Février 2027]"
 competences: ["C1.3", "C1.4", "C4.1", "C4.2", "C5.1", "C5.2"]
 outils: ["pfSense", "Cisco Catalyst", "VLAN 802.1Q", "Proxmox"]
 exemple: true
-ordre: 2
+ordre: 12
 ---
 
 > **Exemple à remplacer** — structure type d'une réalisation professionnelle.

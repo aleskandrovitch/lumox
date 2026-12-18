@@ -6,7 +6,7 @@ periode: "[Septembre 2026]"
 competences: ["C1.1", "C1.3", "C2.1", "C2.2", "C5.2"]
 outils: ["Windows Server 2022", "Active Directory", "GPO", "GLPI", "GLPI Agent"]
 exemple: true
-ordre: 1
+ordre: 11
 ---
 
 > **Exemple à remplacer** — cette fiche montre la structure attendue. Remplacez le texte par votre propre réalisation.

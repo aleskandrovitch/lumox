@@ -6,7 +6,7 @@ periode: "[Novembre 2026]"
 competences: ["C1.4", "C2.2", "C5.1", "C6.2"]
 outils: ["Zabbix", "Debian", "SNMP", "Docker"]
 exemple: true
-ordre: 3
+ordre: 13
 ---
 
 > **Exemple à remplacer** — structure type d'une réalisation professionnelle.
