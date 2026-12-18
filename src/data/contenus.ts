@@ -14,12 +14,26 @@ export interface Realisation {
 
 export interface Veille {
   titre: string;
-  date: string;
+  date: string; // date de publication de l'info (AAAA-MM-JJ)
+  type: 'Article' | 'Vidéo' | 'Podcast' | 'Rapport' | 'Publication' | 'Alerte';
+  auteur: string;
+  auteurQualite?: string; // réputation / fonction de l'auteur
   source: string;
   lien: string;
+  pertinence: 1 | 2 | 3; // 1 = utile, 2 = importante, 3 = essentielle
+  pourquoi: string; // en quoi l'info sert le sujet
   tags: string[];
   exemple?: boolean;
 }
+
+// Âge d'une info en mois (calculé au moment de la publication du site)
+export const ageMois = (iso: string) => {
+  const d = new Date(iso);
+  const n = new Date();
+  return (n.getFullYear() - d.getFullYear()) * 12 + (n.getMonth() - d.getMonth());
+};
+
+export const libellePertinence = ['', 'utile', 'importante', 'essentielle'] as const;
 
 const slug = (chemin: string) => chemin.split('/').pop()!.replace(/\.md$/, '');
 const dossier = (chemin: string) => chemin.split('/').at(-2)!;

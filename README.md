@@ -22,7 +22,7 @@ npm run build    # génère dist/
 | Sujet et méthode de veille             | `src/data/veille.ts`                      |
 | Ajouter une réalisation                | nouveau dossier `src/content/realisations/<nom>/` avec un `index.md` |
 | Ajouter un compte rendu PDF            | déposer le `.pdf` dans le dossier de la réalisation |
-| Ajouter une fiche de veille            | nouveau fichier `src/content/veille/*.md` |
+| Ajouter une fiche de veille            | nouveau fichier `src/content/veille/*.md` (copier un exemple : date, type, auteur, source, pertinence 1–3, pourquoi, tags) |
 | Tableau de synthèse, CV (PDF)          | `public/docs/tableau-de-synthese.pdf`, `public/docs/cv.pdf` |
 | Couleurs, polices                      | `src/styles/global.css` (variables en haut) |
 

@@ -1,26 +1,27 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
-import { veille } from '../../data/veille';
-import { getVeille, formatDate } from '../../data/contenus';
-import { url } from '../../data/url';
+import Win from '../../components/Win.astro';
+import VeilleCard from '../../components/VeilleCard.astro';
+import { veille, ageObsolescenceMois } from '../../data/veille';
+import { getVeille } from '../../data/contenus';
 
 const articles = getVeille();
+const tags = [...new Set(articles.flatMap((a) => a.frontmatter.tags))].sort((a, b) => a.localeCompare(b, 'fr'));
+const types = [...new Set(articles.map((a) => a.frontmatter.type))];
 ---
 
-<Base title="Veille technologique" description="Sujet, méthode et synthèses de ma veille technologique.">
+<Base title="Veille technologique" description="Sujet, méthode et fiches de ma veille technologique : IA et cybersécurité.">
   <PageHead eyebrow="~/veille" title="Veille technologique" lead={veille.sujet} />
 
   <section class="section">
     <div class="wrap grid grid-2">
-      <div class="card">
-        <p class="eyebrow">problématique</p>
+      <Win title="PROBLEMATIQUE.TXT">
         <p class="big">{veille.problematique}</p>
-      </div>
-      <div class="card">
-        <p class="eyebrow">pourquoi ce sujet</p>
+      </Win>
+      <Win title="POURQUOI.TXT">
         <p>{veille.pourquoi}</p>
-      </div>
+      </Win>
     </div>
   </section>
 
@@ -28,61 +29,121 @@ const articles = getVeille();
     <div class="wrap">
       <div class="section-title">
         <span class="num">01</span>
-        <h2>Méthode</h2>
+        <h2>Méthode : l’entonnoir</h2>
+        <p>Beaucoup d’informations en entrée, peu en sortie : seules les plus pertinentes sont publiées.</p>
       </div>
-      <ol class="pipeline">
-        {
-          veille.methode.map((m, i) => (
-            <li>
-              <span class="mono step">0{i + 1}</span>
-              <h3>{m.etape}</h3>
-              <p class="muted">{m.texte}</p>
-            </li>
-          ))
-        }
-      </ol>
-      <div class="grid grid-2 tools">
-        <div>
-          <p class="mono label">outils</p>
-          <ul class="tags">{veille.outils.map((o) => <li class="tag">{o}</li>)}</ul>
-        </div>
-        <div>
-          <p class="mono label">sources principales</p>
-          <ul class="tags">
-            {veille.sources.map((s) => (
-              <li><a class="tag" href={s.url} rel="noopener">{s.nom} ↗</a></li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="section-title">
-        <span class="num">02</span>
-        <h2>Synthèses</h2>
-        <p>Une fiche par article ou évènement marquant, du plus récent au plus ancien.</p>
+      <div class="method">
+        <ol class="funnel">
+          <li class="stage s1">
+            <div class="shape"><span class="crt">01</span>COLLECTE</div>
+            <div class="detail">
+              <p>{veille.collecte.texte}</p>
+              <p class="mono label">outils</p>
+              <ul class="tags">{veille.collecte.outils.map((o) => <li class="tag">{o}</li>)}</ul>
+            </div>
+          </li>
+          <li class="stage s2">
+            <div class="shape"><span class="crt">02</span>CURATION</div>
+            <div class="detail">
+              <p>{veille.curation.texte}</p>
+              <p class="mono label">critères de tri</p>
+              <ul class="checks">{veille.curation.criteres.map((c) => <li>{c}</li>)}</ul>
+              {tags.length > 0 && (
+                <>
+                  <p class="mono label">tags utilisés</p>
+                  <ul class="tags">{tags.map((t) => <li class="tag accent">#{t}</li>)}</ul>
+                </>
+              )}
+            </div>
+          </li>
+          <li class="stage s3">
+            <div class="shape"><span class="crt">03</span>PUBLICATION</div>
+            <div class="detail">
+              <p>{veille.publication.texte}</p>
+              <p class="mono muted counter">
+                <span class="glow crt">{String(articles.length).padStart(3, '0')}</span> fiche(s) publiée(s)
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <Win as="aside" class="grille" title="POUR_CHAQUE_INFO.CFG">
+          <p class="mono root">sujet → info retenue</p>
+          <ul class="tree">
+            {
+              veille.grille.map((g) => (
+                <li>
+                  <strong>{g.titre}</strong>
+                  <span class="muted">{g.texte}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </Win>
       </div>
-      <ul class="feed">
-        {
-          articles.map((a) => (
-            <li>
-              <a href={url(`veille/${a.slug}`)}>
-                <time class="mono muted" datetime={a.frontmatter.date}>{formatDate(a.frontmatter.date)}</time>
-                <span class="t">{a.frontmatter.titre}</span>
-                <span class="tags">
-                  {a.frontmatter.tags.map((t) => <span class="tag">{t}</span>)}
-                </span>
-              </a>
-            </li>
-          ))
-        }
+
+      <p class="mono label sources-label">sources principales</p>
+      <ul class="tags">
+        {veille.sources.map((s) => (
+          <li><a class="tag link" href={s.url} rel="noopener">{s.nom} ↗</a></li>
+        ))}
       </ul>
     </div>
   </section>
+
+  <section class="section" id="fiches">
+    <div class="wrap">
+      <div class="section-title">
+        <span class="num">02</span>
+        <h2>Fiches publiées</h2>
+        <p>
+          Du plus récent au plus ancien. Une info de plus de {ageObsolescenceMois} mois est signalée « à revérifier ».
+        </p>
+      </div>
+
+      <div class="filters" role="toolbar" aria-label="Filtrer les fiches" data-filters>
+        <span class="mono muted">filtrer :</span>
+        <button type="button" class="tag active" data-filter="">tout</button>
+        {types.map((t) => <button type="button" class="tag" data-filter={`type:${t}`}>{t.toLowerCase()}</button>)}
+        {tags.map((t) => <button type="button" class="tag" data-filter={t}>#{t}</button>)}
+      </div>
+
+      <div class="grid grid-2 feed">
+        {
+          articles.map((a) => (
+            <div data-type={a.frontmatter.type}>
+              <VeilleCard slug={a.slug} d={a.frontmatter} />
+            </div>
+          ))
+        }
+      </div>
+      <p class="mono muted empty" hidden>Aucune fiche pour ce filtre.</p>
+    </div>
+  </section>
 </Base>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-filters]');
+  const items = [...document.querySelectorAll<HTMLElement>('.feed > div')];
+  const empty = document.querySelector<HTMLElement>('.empty');
+  bar?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-filter]');
+    if (!btn) return;
+    bar.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+    const f = btn.dataset.filter!;
+    let visibles = 0;
+    items.forEach((it) => {
+      const card = it.querySelector<HTMLElement>('[data-tags]')!;
+      const ok =
+        !f ||
+        (f.startsWith('type:') ? it.dataset.type === f.slice(5) : card.dataset.tags!.split('|').includes(f));
+      it.hidden = !ok;
+      if (ok) visibles++;
+    });
+    if (empty) empty.hidden = visibles > 0;
+  });
+</script>
 
 <style>
   .big {
@@ -92,82 +153,191 @@ const articles = getVeille();
     letter-spacing: -0.015em;
     margin: 0;
   }
-  .card .eyebrow {
-    margin-bottom: 1rem;
+  .method {
+    display: grid;
+    grid-template-columns: 1fr 20rem;
+    gap: 2rem;
+    align-items: start;
   }
-  .card p:last-child {
-    margin-bottom: 0;
-  }
-  .pipeline {
+  .funnel {
     list-style: none;
     padding: 0;
-    margin: 0 0 2.5rem;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface);
-  }
-  .pipeline li {
-    padding: 1.5rem;
-    position: relative;
-  }
-  .pipeline li + li {
-    border-left: 1px solid var(--line);
-  }
-  .step {
-    color: var(--accent);
-  }
-  .pipeline h3 {
-    margin: 1.5rem 0 0.35rem;
-  }
-  .pipeline p {
     margin: 0;
-    font-size: 0.95rem;
+    display: grid;
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: 16rem 1fr;
+    gap: 1.75rem;
+    align-items: stretch;
+  }
+  .shape {
+    min-height: 5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+  }
+  .shape .crt {
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--accent);
+    text-shadow: var(--glow);
+    letter-spacing: 0;
+  }
+  /* L'entonnoir : les étages se rejoignent et se resserrent */
+  .s1 .shape {
+    clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%);
+    background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  }
+  .s2 .shape {
+    clip-path: polygon(14% 0, 86% 0, 72% 100%, 28% 100%);
+    background: color-mix(in srgb, var(--accent) 28%, var(--surface));
+  }
+  .s3 .shape {
+    clip-path: polygon(28% 0, 72% 0, 72% 100%, 28% 100%);
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .s3 .shape .crt {
+    color: var(--accent-ink);
+    text-shadow: none;
+  }
+  .detail {
+    padding: 1rem 0 1.5rem;
+    border-bottom: 1px dashed var(--line);
+  }
+  .stage:last-child .detail {
+    border-bottom: 0;
+  }
+  .detail p {
+    margin-bottom: 0.75rem;
   }
   .label {
     color: var(--muted);
-    margin: 0 0 0.6rem;
+    margin: 1rem 0 0.5rem !important;
+    font-size: 0.75rem;
   }
-  .tools a.tag {
-    text-decoration: none;
-    display: inline-block;
-  }
-  .tools a.tag:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-  }
-  .feed {
+  .checks {
     list-style: none;
     padding: 0;
     margin: 0;
-    border-top: 1px solid var(--line);
+    font-size: 0.95rem;
   }
-  .feed a {
-    display: grid;
-    grid-template-columns: 10rem 1fr auto;
-    gap: 1.5rem;
-    align-items: baseline;
-    padding: 1.2rem 0;
-    border-bottom: 1px solid var(--line);
-    text-decoration: none;
-  }
-  .feed .t {
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    font-weight: 500;
-  }
-  .feed a:hover .t {
+  .checks li::before {
+    content: '[x] ';
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
     color: var(--accent);
   }
-  @media (max-width: 760px) {
-    .pipeline li + li {
-      border-left: 0;
-      border-top: 1px solid var(--line);
-    }
-    .feed a {
+  .counter .crt {
+    font-size: 1.6rem;
+    vertical-align: -0.1em;
+    margin-right: 0.3rem;
+  }
+  .grille {
+    position: sticky;
+    top: 90px;
+  }
+  .root {
+    margin: 0 0 0.75rem;
+    color: var(--accent);
+  }
+  .tree {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 1rem;
+    border-left: 1px solid var(--line);
+  }
+  .tree li {
+    position: relative;
+    padding: 0.5rem 0 0.5rem 0.75rem;
+    display: grid;
+    gap: 0.1rem;
+    font-size: 0.92rem;
+  }
+  .tree li::before {
+    content: '';
+    position: absolute;
+    left: -1rem;
+    top: 1.05rem;
+    width: 1.4rem;
+    height: 1px;
+    background: var(--line);
+  }
+  .tree strong {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 0.85rem;
+  }
+  .tree strong::before {
+    content: '→ ';
+    color: var(--accent);
+  }
+  .sources-label {
+    margin-top: 2.5rem !important;
+  }
+  a.tag.link {
+    text-decoration: none;
+    display: inline-block;
+  }
+  a.tag.link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+  .filters button {
+    cursor: pointer;
+    font: inherit;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .filters button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .filters button.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .feed > div[hidden] {
+    display: none;
+  }
+  @media (max-width: 960px) {
+    .method {
       grid-template-columns: 1fr;
-      gap: 0.4rem;
+    }
+    .grille {
+      position: static;
+    }
+  }
+  @media (max-width: 640px) {
+    .stage {
+      grid-template-columns: 6.5rem 1fr;
+      gap: 1rem;
+    }
+    .shape {
+      font-size: 0.6rem;
+      letter-spacing: 0;
+    }
+    .s3 .shape {
+      clip-path: polygon(22% 0, 78% 0, 78% 100%, 22% 100%);
+    }
+    .s3 .shape {
+      writing-mode: vertical-rl;
+      flex-direction: row;
     }
   }
 </style>
