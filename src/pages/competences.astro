@@ -1,11 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { blocs, techniques } from '../data/competences';
+import { blocs, techniques, transversale, toutesSousCompetences, couvre } from '../data/competences';
+import Win from '../components/Win.astro';
 import { getRealisations } from '../data/contenus';
 import { url } from '../data/url';
 
 const realisations = getRealisations();
+const rCode = (r: (typeof realisations)[number]) => `R${String(realisations.indexOf(r) + 1).padStart(2, '0')}`;
+const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => couvre(r.frontmatter.competences, sc.code)));
 ---
 
 <Base title="Compétences" description="Compétences du référentiel BTS SIO et compétences techniques SISR.">
@@ -20,7 +23,12 @@ const realisations = getRealisations();
       <div class="section-title">
         <span class="num">01</span>
         <h2>Matrice réalisations × compétences</h2>
-        <p>Vue d’ensemble, au format du tableau de synthèse.</p>
+        <p>Vue d’ensemble, au format du tableau de synthèse : pour chaque réalisation, le nombre de sous-compétences mobilisées par bloc.</p>
+      </div>
+      <div class="coverage">
+        <span class="crt glow big-n">{couvertes.length}/{toutesSousCompetences.length}</span>
+        <span class="mono muted">sous-compétences couvertes par au moins une réalisation</span>
+        <span class="bar" aria-hidden="true"><i style={`width:${(couvertes.length / toutesSousCompetences.length) * 100}%`} /></span>
       </div>
       <div class="table-scroll">
         <table class="matrix">
@@ -39,11 +47,17 @@ const realisations = getRealisations();
                   </th>
                   {blocs.map((b) => (
                     <td>
-                      {r.frontmatter.competences.includes(b.code) ? (
-                        <span class="yes" aria-label="oui">●</span>
-                      ) : (
-                        <span class="no" aria-label="non">·</span>
-                      )}
+                      {(() => {
+                        const n = b.details.filter((d) => couvre(r.frontmatter.competences, d.code)).length;
+                        const bloc = r.frontmatter.competences.includes(b.code);
+                        return n || bloc ? (
+                          <span class="yes" title={`${n}/${b.details.length} sous-compétences`}>
+                            ● <span class="mono n">{n ? `${n}/${b.details.length}` : ''}</span>
+                          </span>
+                        ) : (
+                          <span class="no" aria-label="non">·</span>
+                        );
+                      })()}
                     </td>
                   ))}
                 </tr>
@@ -60,34 +74,49 @@ const realisations = getRealisations();
       <div class="section-title">
         <span class="num">02</span>
         <h2>Bloc 1 — Support et mise à disposition de services informatiques</h2>
+        <p>Les compétences de la grille d’évaluation officielle, et les réalisations qui les mobilisent.</p>
       </div>
+      <Win class="transversale" title="COMPETENCE_TRANSVERSALE">
+        <p>{transversale}</p>
+      </Win>
       <div class="grid grid-2">
         {
-          blocs.map((b) => {
-            const liees = realisations.filter((r) => r.frontmatter.competences.includes(b.code));
-            return (
-              <article class="card bloc" id={b.code}>
-                <span class="mono code">{b.code}</span>
-                <h3>{b.titre}</h3>
-                <ul>
-                  {b.details.map((d) => (
-                    <li>{d}</li>
+          blocs.map((b) => (
+            <article class="card bloc" id={b.code}>
+              <span class="mono code">{b.code}</span>
+              <h3>{b.titre}</h3>
+              <ul class="subs">
+                {b.details.map((d) => {
+                  const liees = realisations.filter((r) => couvre(r.frontmatter.competences, d.code));
+                  return (
+                    <li id={d.code} class:list={{ vide: !liees.length }}>
+                      <span class="mono sc">{d.code.split('.')[1]}</span>
+                      <span class="t">{d.texte}</span>
+                      <span class="refs">
+                        {liees.length ? (
+                          liees.map((r) => (
+                            <a class="ref mono" href={url(`realisations/${r.slug}`)} title={r.frontmatter.titre}>
+                              {rCode(r)}
+                            </a>
+                          ))
+                        ) : (
+                          <span class="mono todo">à couvrir</span>
+                        )}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+              <details>
+                <summary class="mono">Indicateurs de performance ({b.indicateurs.length})</summary>
+                <ul class="ind">
+                  {b.indicateurs.map((i) => (
+                    <li>{i}</li>
                   ))}
                 </ul>
-                {liees.length > 0 && (
-                  <p class="mono liees">
-                    Mis en œuvre dans :{' '}
-                    {liees.map((r, i) => (
-                      <>
-                        {i > 0 && ', '}
-                        <a href={url(`realisations/${r.slug}`)}>{r.frontmatter.titre.split(' ').slice(0, 4).join(' ')}…</a>
-                      </>
-                    ))}
-                  </p>
-                )}
-              </article>
-            );
-          })
+              </details>
+            </article>
+          ))
         }
       </div>
     </div>
@@ -177,20 +206,114 @@ const realisations = getRealisations();
   .bloc h3 {
     margin: 0.5rem 0 1rem;
   }
-  .bloc ul {
-    padding-left: 1.1rem;
-    margin: 0;
+  .n {
+    font-size: 0.7rem;
     color: var(--muted);
-    font-size: 0.95rem;
   }
-  .bloc li::marker {
+  .coverage {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.25rem 1rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+  .big-n {
+    font-size: 2.4rem;
+    line-height: 1;
+    grid-row: span 2;
+  }
+  .bar {
+    height: 8px;
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .bar i {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    box-shadow: var(--glow);
+  }
+  .transversale {
+    margin-bottom: 1.25rem;
+  }
+  .transversale p {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+  }
+  .subs {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.93rem;
+  }
+  .subs li {
+    display: grid;
+    grid-template-columns: 1.6rem 1fr auto;
+    gap: 0.6rem;
+    align-items: baseline;
+    padding: 0.5rem 0;
+    border-top: 1px dashed var(--line);
+    scroll-margin-top: 90px;
+  }
+  .subs li:target {
+    background: var(--accent-soft);
+  }
+  .sc {
     color: var(--accent);
   }
-  .liees {
-    margin: 1.25rem 0 0;
-    padding-top: 1rem;
-    border-top: 1px dashed var(--line);
+  .vide .t {
     color: var(--muted);
+  }
+  .refs {
+    display: flex;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .ref {
+    font-size: 0.68rem;
+    padding: 0.05rem 0.35rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 3px;
+    text-decoration: none;
+  }
+  .ref:hover {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .todo {
+    font-size: 0.68rem;
+    color: var(--warn);
+    white-space: nowrap;
+  }
+  details {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+  summary {
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+  summary:hover {
+    color: var(--accent);
+  }
+  .ind {
+    margin: 0.75rem 0 0;
+    padding-left: 1.1rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+    list-style: square;
+  }
+  .ind li + li {
+    margin-top: 0.3rem;
+  }
+  .ind li::marker {
+    color: var(--accent);
   }
   .levels {
     list-style: none;

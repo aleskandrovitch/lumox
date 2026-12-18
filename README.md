@@ -36,8 +36,11 @@ Le titre affiché vient du nom du fichier : `02-compte-rendu-tests.pdf` devient 
 
 Pour créer une réalisation, le plus simple est de copier un dossier existant et de modifier son `index.md`.
 
-Une réalisation se rattache aux compétences du bloc 1 via `competences: ["C1", "C5"]` ;
-la matrice de la page Compétences se met à jour toute seule.
+Une réalisation se rattache aux compétences du bloc 1 (grille officielle, annexe 8-3) via
+`competences: ["C1.1", "C1.5", "C5.2"]`. Le premier chiffre est la compétence, le second la
+sous-compétence, dans l'ordre de la grille (C1.5 = « Gérer des sauvegardes »). La liste complète
+avec les codes est dans `src/data/competences.ts`. La matrice et la couverture de la page
+Compétences se mettent à jour toutes seules ; une sous-compétence non couverte est marquée « à couvrir ».
 
 ## Publication
 

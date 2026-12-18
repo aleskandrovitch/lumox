@@ -3,7 +3,7 @@ titre: "Déploiement d'un domaine Active Directory et gestion de parc avec GLPI"
 resume: "Mise en place d'un contrôleur de domaine, des stratégies de groupe et d'un inventaire automatisé du parc."
 contexte: "Formation"
 periode: "[Septembre 2026]"
-competences: ["C1", "C2", "C5"]
+competences: ["C1.1", "C1.3", "C2.1", "C2.2", "C5.2"]
 outils: ["Windows Server 2022", "Active Directory", "GPO", "GLPI", "GLPI Agent"]
 exemple: true
 ordre: 1

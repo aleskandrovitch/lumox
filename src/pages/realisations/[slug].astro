@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getRealisations } from '../../data/contenus';
-import { blocs } from '../../data/competences';
+import { blocs, couvre } from '../../data/competences';
 import { url } from '../../data/url';
 import PdfViewer from '../../components/PdfViewer.astro';
 import Win from '../../components/Win.astro';
@@ -17,7 +17,9 @@ export function getStaticPaths() {
 const { r, index, prev, next } = Astro.props;
 const d = r.frontmatter;
 const Content = r.Content;
-const comps = blocs.filter((b) => d.competences.includes(b.code));
+const comps = blocs
+  .map((b) => ({ ...b, subs: b.details.filter((x) => couvre(d.competences, x.code)) }))
+  .filter((b) => b.subs.length || d.competences.includes(b.code));
 ---
 
 <Base title={d.titre} description={d.resume}>
@@ -49,7 +51,14 @@ const comps = blocs.filter((b) => d.competences.includes(b.code));
         <p class="mono label">compétences</p>
         <ul class="comp">
           {comps.map((c) => (
-            <li><a href={url(`competences#${c.code}`)}><span class="mono">{c.code}</span> {c.titre}</a></li>
+            <li>
+              <a href={url(`competences#${c.code}`)}><span class="mono">{c.code}</span> {c.titre}</a>
+              {c.subs.length > 0 && (
+                <ul class="subs">
+                  {c.subs.map((x) => <li><span class="mono">{x.code}</span> {x.texte}</li>)}
+                </ul>
+              )}
+            </li>
           ))}
         </ul>
         <p class="mono label">outils</p>
@@ -143,6 +152,20 @@ const comps = blocs.filter((b) => d.competences.includes(b.code));
   .comp .mono {
     color: var(--accent);
     margin-right: 0.35rem;
+  }
+  .comp > li > a {
+    font-weight: 500;
+  }
+  .comp .subs {
+    list-style: none;
+    padding: 0 0 0 0.75rem;
+    margin: 0.35rem 0 0.6rem;
+    border-left: 1px solid var(--line);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .comp .subs li + li {
+    margin-top: 0.25rem;
   }
   .pager {
     display: grid;

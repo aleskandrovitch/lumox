@@ -3,7 +3,7 @@ titre: "Supervision de l'infrastructure avec Zabbix"
 resume: "Surveillance des serveurs et équipements réseau, alertes par mail et tableaux de bord."
 contexte: "Formation"
 periode: "[Novembre 2026]"
-competences: ["C1", "C2", "C6"]
+competences: ["C1.4", "C2.2", "C5.1", "C6.2"]
 outils: ["Zabbix", "Debian", "SNMP", "Docker"]
 exemple: true
 ordre: 3

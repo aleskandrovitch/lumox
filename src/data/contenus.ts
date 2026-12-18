@@ -1,12 +1,11 @@
 import type { MarkdownInstance } from 'astro';
-import type { CodeCompetence } from './competences';
 
 export interface Realisation {
   titre: string;
   resume: string;
   contexte: 'Formation' | 'Stage' | 'Personnel';
   periode: string;
-  competences: CodeCompetence[];
+  competences: string[]; // ex. ["C1.1", "C1.5", "C5"]
   outils: string[];
   exemple?: boolean;
   ordre?: number;
