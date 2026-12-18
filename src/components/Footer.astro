@@ -1,0 +1,48 @@
+---
+import { profil, documents } from '../data/profil';
+import { url } from '../data/url';
+const annee = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p class="mono muted">© {annee} {profil.prenom} · Portfolio BTS SIO SISR</p>
+    <ul class="mono">
+      <li><a href={url(documents.tableauSynthese)}>Tableau de synthèse</a></li>
+      <li><a href={profil.github} rel="me noopener">GitHub</a></li>
+      <li><a href={url('contact')}>Contact</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: 2rem;
+    margin-top: 2rem;
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+  }
+  .foot p {
+    margin: 0;
+  }
+  ul {
+    display: flex;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  a {
+    text-decoration: none;
+    color: var(--muted);
+  }
+  a:hover {
+    color: var(--accent);
+  }
+</style>

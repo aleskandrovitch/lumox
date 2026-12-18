@@ -1,0 +1,173 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { veille } from '../../data/veille';
+import { getVeille, formatDate } from '../../data/contenus';
+import { url } from '../../data/url';
+
+const articles = getVeille();
+---
+
+<Base title="Veille technologique" description="Sujet, méthode et synthèses de ma veille technologique.">
+  <PageHead eyebrow="~/veille" title="Veille technologique" lead={veille.sujet} />
+
+  <section class="section">
+    <div class="wrap grid grid-2">
+      <div class="card">
+        <p class="eyebrow">problématique</p>
+        <p class="big">{veille.problematique}</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow">pourquoi ce sujet</p>
+        <p>{veille.pourquoi}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title">
+        <span class="num">01</span>
+        <h2>Méthode</h2>
+      </div>
+      <ol class="pipeline">
+        {
+          veille.methode.map((m, i) => (
+            <li>
+              <span class="mono step">0{i + 1}</span>
+              <h3>{m.etape}</h3>
+              <p class="muted">{m.texte}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="grid grid-2 tools">
+        <div>
+          <p class="mono label">outils</p>
+          <ul class="tags">{veille.outils.map((o) => <li class="tag">{o}</li>)}</ul>
+        </div>
+        <div>
+          <p class="mono label">sources principales</p>
+          <ul class="tags">
+            {veille.sources.map((s) => (
+              <li><a class="tag" href={s.url} rel="noopener">{s.nom} ↗</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title">
+        <span class="num">02</span>
+        <h2>Synthèses</h2>
+        <p>Une fiche par article ou évènement marquant, du plus récent au plus ancien.</p>
+      </div>
+      <ul class="feed">
+        {
+          articles.map((a) => (
+            <li>
+              <a href={url(`veille/${a.slug}`)}>
+                <time class="mono muted" datetime={a.frontmatter.date}>{formatDate(a.frontmatter.date)}</time>
+                <span class="t">{a.frontmatter.titre}</span>
+                <span class="tags">
+                  {a.frontmatter.tags.map((t) => <span class="tag">{t}</span>)}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .big {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+  .card .eyebrow {
+    margin-bottom: 1rem;
+  }
+  .card p:last-child {
+    margin-bottom: 0;
+  }
+  .pipeline {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .pipeline li {
+    padding: 1.5rem;
+    position: relative;
+  }
+  .pipeline li + li {
+    border-left: 1px solid var(--line);
+  }
+  .step {
+    color: var(--accent);
+  }
+  .pipeline h3 {
+    margin: 1.5rem 0 0.35rem;
+  }
+  .pipeline p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .label {
+    color: var(--muted);
+    margin: 0 0 0.6rem;
+  }
+  .tools a.tag {
+    text-decoration: none;
+    display: inline-block;
+  }
+  .tools a.tag:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .feed {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .feed a {
+    display: grid;
+    grid-template-columns: 10rem 1fr auto;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+  }
+  .feed .t {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 500;
+  }
+  .feed a:hover .t {
+    color: var(--accent);
+  }
+  @media (max-width: 760px) {
+    .pipeline li + li {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+    .feed a {
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+  }
+</style>

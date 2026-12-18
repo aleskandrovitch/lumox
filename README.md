@@ -1,2 +1,37 @@
-# lumox
-portfolio
+# lumox — Portfolio BTS SIO SISR
+
+Site statique fait avec [Astro](https://astro.build), publié sur GitHub Pages :
+**https://aleskandrovitch.github.io/lumox/**
+
+## Lancer en local
+
+```bash
+npm install
+npm run dev      # http://localhost:4321/lumox/
+npm run build    # génère dist/
+```
+
+## Où modifier quoi
+
+| Je veux changer…                       | Fichier                                   |
+| -------------------------------------- | ----------------------------------------- |
+| Nom, e-mail, LinkedIn, école, accroche | `src/data/profil.ts`                      |
+| Frise du parcours, projet pro          | `src/data/parcours.ts`                    |
+| Compétences techniques (niveaux)       | `src/data/competences.ts`                 |
+| Stages                                 | `src/data/stages.ts`                      |
+| Sujet et méthode de veille             | `src/data/veille.ts`                      |
+| Ajouter une réalisation                | nouveau fichier `src/content/realisations/*.md` |
+| Ajouter une fiche de veille            | nouveau fichier `src/content/veille/*.md` |
+| Tableau de synthèse, CV (PDF)          | `public/docs/tableau-de-synthese.pdf`, `public/docs/cv.pdf` |
+| Couleurs, polices                      | `src/styles/global.css` (variables en haut) |
+
+Tout texte entre `[crochets]` est une supposition à remplacer.
+Les fiches marquées `exemple: true` affichent un badge « exemple » : passez-le à `false` (ou supprimez la ligne) une fois le contenu réel écrit.
+
+Une réalisation se rattache aux compétences du bloc 1 via `competences: ["C1", "C5"]` ;
+la matrice de la page Compétences se met à jour toute seule.
+
+## Publication
+
+Le workflow `.github/workflows/deploy.yml` construit et publie le site à chaque push sur `main`.
+À faire une seule fois : *Settings → Pages → Build and deployment → Source : GitHub Actions*.

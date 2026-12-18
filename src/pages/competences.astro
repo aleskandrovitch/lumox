@@ -1,0 +1,228 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { blocs, techniques } from '../data/competences';
+import { getRealisations } from '../data/contenus';
+import { url } from '../data/url';
+
+const realisations = getRealisations();
+---
+
+<Base title="Compétences" description="Compétences du référentiel BTS SIO et compétences techniques SISR.">
+  <PageHead
+    eyebrow="~/competences"
+    title="Compétences"
+    lead="Les compétences du bloc 1 du référentiel BTS SIO, reliées à mes réalisations, et mes compétences techniques en administration systèmes et réseaux."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title">
+        <span class="num">01</span>
+        <h2>Matrice réalisations × compétences</h2>
+        <p>Vue d’ensemble, au format du tableau de synthèse.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th scope="col">Réalisation</th>
+              {blocs.map((b) => <th scope="col" class="mono" title={b.titre}>{b.code}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              realisations.map((r) => (
+                <tr>
+                  <th scope="row">
+                    <a href={url(`realisations/${r.slug}`)}>{r.frontmatter.titre}</a>
+                  </th>
+                  {blocs.map((b) => (
+                    <td>
+                      {r.frontmatter.competences.includes(b.code) ? (
+                        <span class="yes" aria-label="oui">●</span>
+                      ) : (
+                        <span class="no" aria-label="non">·</span>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title">
+        <span class="num">02</span>
+        <h2>Bloc 1 — Support et mise à disposition de services informatiques</h2>
+      </div>
+      <div class="grid grid-2">
+        {
+          blocs.map((b) => {
+            const liees = realisations.filter((r) => r.frontmatter.competences.includes(b.code));
+            return (
+              <article class="card bloc" id={b.code}>
+                <span class="mono code">{b.code}</span>
+                <h3>{b.titre}</h3>
+                <ul>
+                  {b.details.map((d) => (
+                    <li>{d}</li>
+                  ))}
+                </ul>
+                {liees.length > 0 && (
+                  <p class="mono liees">
+                    Mis en œuvre dans :{' '}
+                    {liees.map((r, i) => (
+                      <>
+                        {i > 0 && ', '}
+                        <a href={url(`realisations/${r.slug}`)}>{r.frontmatter.titre.split(' ').slice(0, 4).join(' ')}…</a>
+                      </>
+                    ))}
+                  </p>
+                )}
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title">
+        <span class="num">03</span>
+        <h2>Compétences techniques SISR</h2>
+        <p>Auto-évaluation sur 4 niveaux : notions, pratique guidée, autonomie, maîtrise.</p>
+      </div>
+      <div class="grid grid-3">
+        {
+          techniques.map((d) => (
+            <div class="card">
+              <h3>{d.domaine}</h3>
+              <ul class="levels">
+                {d.items.map((it) => (
+                  <li>
+                    <span>{it.nom}</span>
+                    <span class="meter" role="img" aria-label={`niveau ${it.niveau} sur 4`}>
+                      {[1, 2, 3, 4].map((n) => (
+                        <i class:list={{ on: n <= it.niveau }} />
+                      ))}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .matrix {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 640px;
+  }
+  .matrix th,
+  .matrix td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+  }
+  .matrix tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  .matrix thead th {
+    color: var(--muted);
+    font-weight: 500;
+    background: var(--surface-2);
+  }
+  .matrix th[scope='row'],
+  .matrix thead th:first-child {
+    text-align: left;
+    font-weight: 500;
+  }
+  .matrix th[scope='row'] a {
+    text-decoration: none;
+  }
+  .yes {
+    color: var(--accent);
+  }
+  .no {
+    color: var(--line);
+  }
+  .bloc {
+    scroll-margin-top: 90px;
+  }
+  .bloc:target {
+    border-color: var(--accent);
+  }
+  .code {
+    color: var(--accent);
+  }
+  .bloc h3 {
+    margin: 0.5rem 0 1rem;
+  }
+  .bloc ul {
+    padding-left: 1.1rem;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .bloc li::marker {
+    color: var(--accent);
+  }
+  .liees {
+    margin: 1.25rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--line);
+    color: var(--muted);
+  }
+  .levels {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .levels li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.95rem;
+  }
+  .levels li:last-child {
+    border-bottom: 0;
+  }
+  .meter {
+    display: inline-flex;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+  .meter i {
+    width: 14px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .meter i.on {
+    background: var(--accent);
+    box-shadow: none;
+  }
+</style>

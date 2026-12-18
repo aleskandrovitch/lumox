@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getVeille, formatDate } from '../../data/contenus';
+import { url } from '../../data/url';
+
+export function getStaticPaths() {
+  return getVeille().map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+const { a } = Astro.props;
+const d = a.frontmatter;
+const Content = a.Content;
+---
+
+<Base title={d.titre}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow"><a href={url('veille')}>~/veille</a> / {formatDate(d.date)}</p>
+      <h1 class="titre">{d.titre}</h1>
+      <p class="mono muted">Source : {d.lien && d.lien !== '#' ? <a href={d.lien} rel="noopener">{d.source} ↗</a> : d.source}</p>
+      <ul class="tags">{d.tags.map((t) => <li class="tag">{t}</li>)}</ul>
+    </div>
+  </header>
+  <div class="wrap">
+    <article class="prose section">
+      <Content />
+    </article>
+  </div>
+</Base>
+
+<style>
+  .titre {
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    max-width: 24ch;
+  }
+  .eyebrow a {
+    text-decoration: none;
+  }
+</style>

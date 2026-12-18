@@ -1,0 +1,55 @@
+---
+import { url } from '../data/url';
+interface Props {
+  slug: string;
+  data: import('../data/contenus').Realisation;
+  index: number;
+}
+const { slug, data, index } = Astro.props;
+---
+
+<a class="card rcard" href={url(`realisations/${slug}`)}>
+  <div class="top mono">
+    <span class="idx">R{String(index + 1).padStart(2, '0')}</span>
+    <span class="muted">{data.contexte} · {data.periode}</span>
+  </div>
+  <h3>{data.titre}</h3>
+  <p class="muted">{data.resume}</p>
+  <div class="bottom">
+    <ul class="tags">
+      {data.competences.map((c) => <li class="tag accent">{c}</li>)}
+      {data.outils.slice(0, 3).map((o) => <li class="tag">{o}</li>)}
+    </ul>
+    {data.exemple && <span class="badge-exemple">● exemple</span>}
+  </div>
+</a>
+
+<style>
+  .rcard {
+    display: flex !important;
+    flex-direction: column;
+    height: 100%;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.1rem;
+  }
+  .idx {
+    color: var(--accent);
+  }
+  h3 {
+    margin-bottom: 0.5rem;
+  }
+  p {
+    font-size: 0.97rem;
+    flex: 1;
+  }
+  .bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.75rem;
+  }
+</style>

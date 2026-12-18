@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import RealisationCard from '../../components/RealisationCard.astro';
+import { getRealisations } from '../../data/contenus';
+import { documents } from '../../data/profil';
+import { url } from '../../data/url';
+
+const realisations = getRealisations();
+const groupes = ['Formation', 'Stage', 'Personnel']
+  .map((ctx) => ({ ctx, items: realisations.filter((r) => r.frontmatter.contexte === ctx) }))
+  .filter((g) => g.items.length);
+---
+
+<Base title="Réalisations" description="Réalisations professionnelles en formation et en stage.">
+  <PageHead
+    eyebrow="~/realisations"
+    title="Réalisations professionnelles"
+    lead="Projets menés en formation et en milieu professionnel, chacun documenté : contexte, objectifs, mise en œuvre, tests et documentation."
+  >
+    <div class="actions head-actions">
+      <a class="btn" href={url(documents.tableauSynthese)}>Tableau de synthèse <span class="arrow">↓</span></a>
+      <a class="btn ghost" href={url('competences')}>Voir la matrice des compétences</a>
+    </div>
+  </PageHead>
+
+  {
+    groupes.map((g, gi) => (
+      <section class="section">
+        <div class="wrap">
+          <div class="section-title">
+            <span class="num">{String(gi + 1).padStart(2, '0')}</span>
+            <h2>En {g.ctx.toLowerCase()}</h2>
+          </div>
+          <div class="grid grid-3">
+            {g.items.map((r) => (
+              <RealisationCard slug={r.slug} data={r.frontmatter} index={realisations.indexOf(r)} />
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .head-actions {
+    margin-top: 2rem;
+  }
+</style>

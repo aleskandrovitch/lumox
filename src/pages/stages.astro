@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { stages } from '../data/stages';
+---
+
+<Base title="Stages" description="Périodes de formation en milieu professionnel.">
+  <PageHead
+    eyebrow="~/stages"
+    title="Stages"
+    lead="Mes périodes de formation en milieu professionnel : l’organisation, son système d’information et les missions qui m’ont été confiées."
+  />
+
+  {
+    stages.map((s, i) => (
+      <section class="section">
+        <div class="wrap stage">
+          <div class="head">
+            <span class="mono num">{String(i + 1).padStart(2, '0')} · {s.annee}</span>
+            <h2>{s.entreprise}</h2>
+            <p class="mono muted">{s.periode}</p>
+          </div>
+          <div class="content">
+            <dl class="kv card">
+              <dt>secteur</dt><dd>{s.secteur}</dd>
+              <dt>lieu</dt><dd>{s.lieu}</dd>
+              <dt>tuteur</dt><dd>{s.tuteur}</dd>
+            </dl>
+            <h3>L’organisation</h3>
+            <p>{s.contexte}</p>
+            <h3>Missions</h3>
+            <ul class="missions">
+              {s.missions.map((m) => (
+                <li>{m}</li>
+              ))}
+            </ul>
+            <h3>Outils</h3>
+            <ul class="tags">
+              {s.outils.map((o) => (
+                <li class="tag">{o}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .stage {
+    display: grid;
+    grid-template-columns: 18rem 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+  .head {
+    position: sticky;
+    top: 90px;
+    align-self: start;
+  }
+  .num {
+    color: var(--accent);
+  }
+  .head h2 {
+    margin: 0.75rem 0 0.5rem;
+  }
+  .content h3 {
+    margin-top: 2rem;
+  }
+  .content .kv {
+    margin-bottom: 0.5rem;
+  }
+  .missions {
+    padding-left: 1.1rem;
+  }
+  .missions li + li {
+    margin-top: 0.4rem;
+  }
+  .missions li::marker {
+    color: var(--accent);
+  }
+  @media (max-width: 860px) {
+    .stage {
+      grid-template-columns: 1fr;
+    }
+    .head {
+      position: static;
+    }
+  }
+</style>
