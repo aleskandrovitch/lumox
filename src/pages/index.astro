@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import RealisationCard from '../components/RealisationCard.astro';
 import Win from '../components/Win.astro';
+import DoomMask from '../components/DoomMask.astro';
 import { profil, documents } from '../data/profil';
 import { blocs } from '../data/competences';
 import { getRealisations } from '../data/contenus';
@@ -23,39 +24,13 @@ const acces = [
 <Base>
   <section class="hero">
     <div class="floor" aria-hidden="true"></div>
-    <div class="cape" aria-hidden="true"></div>
-    <div class="topo" aria-hidden="true">
-      <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="acier" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#9aa39f" /><stop offset="0.45" stop-color="#4a524f" /><stop offset="0.55" stop-color="#2a302e" /><stop offset="1" stop-color="#6d7672" />
-          </linearGradient>
-        </defs>
-        <!-- arche gothique -->
-        <path class="arch" d="M300 20 C 395 70 430 150 430 230 L 430 420 L 170 420 L 170 230 C 170 150 205 70 300 20 Z" />
-        <path class="arch thin" d="M300 44 C 380 88 408 158 408 232 L 408 420 L 192 420 L 192 232 C 192 158 220 88 300 44 Z" />
-        <!-- masque de fer stylisé -->
-        <g class="mask" transform="translate(300 52) scale(0.72) translate(-300 -110)">
-          <path class="plate" d="M300 110 C 350 110 372 140 372 190 L 368 280 C 360 320 330 345 300 350 C 270 345 240 320 232 280 L 228 190 C 228 140 250 110 300 110 Z" />
-          <path class="seam" d="M300 112 L300 348" />
-          <path class="eye" d="M246 198 L 290 204 L 288 214 L 248 210 Z" />
-          <path class="eye" d="M354 198 L 310 204 L 312 214 L 352 210 Z" />
-          <path class="brow" d="M240 184 L 300 194 L 360 184" />
-          <g class="grille"><path d="M276 262v46M288 262v52M300 262v54M312 262v52M324 262v46" /></g>
-          <g class="rivets"><circle cx="242" cy="244" r="3" /><circle cx="358" cy="244" r="3" /><circle cx="252" cy="296" r="3" /><circle cx="348" cy="296" r="3" /><circle cx="300" cy="126" r="3" /></g>
-        </g>
-      </svg>
-    </div>
+    <div class="topo" aria-hidden="true"><DoomMask /></div>
 
     <div class="wrap hero-grid">
       <div class="intro">
-        <pre class="boot crt" aria-hidden="true"><span>CITADELLE/OS v2.7 — (c) {new Date().getFullYear()}</span>
-<span>ARMURE ........... SCELLÉE</span>
-<span>BOUCLIER eth0 .... <b class="glow">ACTIF</b></span>
-<span>LOAD portfolio.sys</span></pre>
         <p class="eyebrow">portfolio · bts sio · option sisr</p>
         <h1>
-          <span class="gothic initial">{profil.prenom.slice(0, 1)}</span>{profil.prenom.slice(1)}<br />
+          {profil.prenom}<br />
           <span class="sub">Systèmes, réseaux <em>&amp;</em> cybersécurité.</span>
         </h1>
         <p class="lead">{profil.accroche}</p>
@@ -65,7 +40,9 @@ const acces = [
         </div>
       </div>
 
-      <Win as="aside" class="status" title="FICHE.SYS" meta="1/1" aria-label="Fiche résumé">
+    </div>
+    <div class="wrap fiche-band">
+      <Win as="aside" class="status" title="Fiche d’identité" meta="BTS SIO · SISR" aria-label="Fiche résumé">
         <div class="status-head mono">
           <span class="led" aria-hidden="true"></span> status: <strong class="glow">en ligne</strong>
         </div>
@@ -76,7 +53,7 @@ const acces = [
           <dt>localisation</dt><dd>{profil.localisation}</dd>
           <dt>statut</dt><dd>{profil.disponibilite}</dd>
         </dl>
-        <a class="mono status-link" href={url('contact')}>$ contact --cv <span aria-hidden="true">↗</span></a>
+        <a class="mono status-link" href={url('contact')}>Contact &amp; CV <span aria-hidden="true">→</span></a>
       </Win>
     </div>
   </section>

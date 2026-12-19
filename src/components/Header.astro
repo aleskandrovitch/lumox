@@ -8,10 +8,10 @@ const courant = Astro.url.pathname;
   <div class="wrap bar">
     <a href={url()} class="logo" aria-label="Retour à l’accueil" title="Retour à l’accueil">
       <span class="mark" aria-hidden="true">
-        <span class="gothic crest">A</span>
+        <span class="crest">A</span>
       </span>
       <span class="who">
-        <strong>{profil.prenom.toLowerCase()}</strong><span class="muted">@sisr:~$</span><span class="cursor" aria-hidden="true"></span>
+        <strong>{profil.prenom}</strong><span class="muted"> · SISR</span>
       </span>
     </a>
 
