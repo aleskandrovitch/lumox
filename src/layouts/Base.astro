@@ -6,7 +6,10 @@ import '@fontsource/ibm-plex-sans/600.css';
 import '@fontsource/vt323/400.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource-variable/cinzel';
+import '@fontsource/unifrakturmaguntia/400.css';
 import '../styles/global.css';
+import '../styles/doom.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { profil } from '../data/profil';
@@ -34,8 +37,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#ebe6d9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#090c0a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#d6d8d4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0c0b" media="(prefers-color-scheme: dark)" />
     <script is:inline>
       (() => {
         let saved = null;
