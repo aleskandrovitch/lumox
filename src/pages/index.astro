@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import RealisationCard from '../components/RealisationCard.astro';
 import Win from '../components/Win.astro';
-import DoomMask from '../components/DoomMask.astro';
 import { profil, documents } from '../data/profil';
 import { blocs } from '../data/competences';
 import { getRealisations } from '../data/contenus';
@@ -24,13 +23,32 @@ const acces = [
 <Base>
   <section class="hero">
     <div class="floor" aria-hidden="true"></div>
-    <div class="topo doom-ref" aria-hidden="true"><img src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/doom-ref/capuche.webp`} alt="" /></div>
+    <div class="topo" aria-hidden="true">
+      <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice">
+        <g class="links">
+          <path d="M80 90 L240 150 L420 70 L540 180 L400 300 L240 150 L130 300 L400 300" />
+          <path d="M420 70 L400 300 M130 300 L60 390 M540 180 L590 330" />
+        </g>
+        <g class="nodes">
+          <circle cx="80" cy="90" r="5" /><circle cx="240" cy="150" r="7" class="core" /><circle cx="420" cy="70" r="5" />
+          <circle cx="540" cy="180" r="5" /><circle cx="400" cy="300" r="6" /><circle cx="130" cy="300" r="5" />
+          <circle cx="60" cy="390" r="4" /><circle cx="590" cy="330" r="4" />
+        </g>
+        <circle cx="240" cy="150" r="7" class="pulse" />
+      </svg>
+    </div>
+
+    <div class="doom-hero doom-only" aria-hidden="true"><img src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/doom-ref/capuche.webp`} alt="" loading="lazy" /></div>
 
     <div class="wrap hero-grid">
       <div class="intro">
+        <pre class="boot crt" aria-hidden="true"><span>LUMOX/OS v2.7 — (c) {new Date().getFullYear()}</span>
+<span>MEM TEST ......... 640K OK</span>
+<span>NET  eth0 ........ <b class="glow">LINK UP</b></span>
+<span>LOAD portfolio.sys</span></pre>
         <p class="eyebrow">portfolio · bts sio · option sisr</p>
         <h1>
-          {profil.prenom}<br />
+          {profil.prenom}<span class="cursor" aria-hidden="true"></span><br />
           <span class="sub">Systèmes, réseaux <em>&amp;</em> cybersécurité.</span>
         </h1>
         <p class="lead">{profil.accroche}</p>
@@ -40,9 +58,7 @@ const acces = [
         </div>
       </div>
 
-    </div>
-    <div class="wrap fiche-band">
-      <Win as="aside" class="status" title="Fiche d’identité" meta="BTS SIO · SISR" aria-label="Fiche résumé">
+      <Win as="aside" class="status" title="FICHE.SYS" meta="1/1" aria-label="Fiche résumé">
         <div class="status-head mono">
           <span class="led" aria-hidden="true"></span> status: <strong class="glow">en ligne</strong>
         </div>
@@ -53,7 +69,7 @@ const acces = [
           <dt>localisation</dt><dd>{profil.localisation}</dd>
           <dt>statut</dt><dd>{profil.disponibilite}</dd>
         </dl>
-        <a class="mono status-link" href={url('contact')}>Contact &amp; CV <span aria-hidden="true">→</span></a>
+        <a class="mono status-link" href={url('contact')}>$ contact --cv <span aria-hidden="true">↗</span></a>
       </Win>
     </div>
   </section>
@@ -61,7 +77,7 @@ const acces = [
   <section class="section">
     <div class="wrap">
       <div class="section-title">
-        <span class="num">I</span>
+        <span class="num">01</span>
         <h2>Dossier d’examen</h2>
         <p>Tout ce qu’il faut pour les épreuves du BTS SIO, au même endroit.</p>
       </div>
@@ -83,7 +99,7 @@ const acces = [
   <section class="section">
     <div class="wrap">
       <div class="section-title">
-        <span class="num">II</span>
+        <span class="num">02</span>
         <h2>Réalisations récentes</h2>
         <p>Chaque réalisation est rattachée aux compétences du référentiel.</p>
       </div>
@@ -97,7 +113,7 @@ const acces = [
   <section class="section">
     <div class="wrap">
       <div class="section-title">
-        <span class="num">III</span>
+        <span class="num">03</span>
         <h2>Compétences du bloc 1</h2>
         <p>Les six compétences évaluées, couvertes par mes réalisations.</p>
       </div>

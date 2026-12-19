@@ -1,15 +1,12 @@
 ---
-// Essai : bouton « Doom takeover » et 3 versions d'animation de prise de contrôle.
+// Essai : easter egg « Doom takeover ».
+// Le site reste rétro par défaut ; une des deux animations (A piratage, C décret),
+// tirée au hasard, bascule le site sur le thème Doom ; « Rendre le contrôle » le remet.
 // Les images de /doom-ref/ sont les références privées d'Alex (protégées) :
 // elles restent hors du dépôt (.gitignore) et ne doivent jamais être publiées.
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const img = (n: string) => `${base}/doom-ref/${n}.webp`;
 ---
-
-<button class="doom-btn" type="button" data-doom-start aria-label="Lancer le Doom takeover">
-  <span class="doom-btn-eyes" aria-hidden="true"><i></i><i></i></span>
-  <span>Doom takeover</span>
-</button>
 
 <div id="doom" hidden aria-live="assertive">
   <!-- Version A : piratage -->
@@ -29,15 +26,6 @@ const img = (n: string) => `${base}/doom-ref/${n}.webp`;
     </div>
   </div>
 
-  <!-- Version B : la cape -->
-  <div class="dv dv-b">
-    <div class="b-cape"></div>
-    <div class="b-iris" style={`background-image:url(${img('capuche')})`}></div>
-    <div class="b-banner">
-      <span>DOOM RÈGNE SUR CE PORTFOLIO</span>
-    </div>
-  </div>
-
   <!-- Version C : le décret (planche de BD) -->
   <div class="dv dv-c">
     <div class="c-page">
@@ -48,16 +36,33 @@ const img = (n: string) => `${base}/doom-ref/${n}.webp`;
     </div>
   </div>
 
-  <button class="doom-back" type="button" data-doom-stop>Rendre le contrôle</button>
+  <!-- Retour : contre-mesure, extinction et rallumage cathodique -->
+  <div class="dv dv-r">
+    <div class="r-line"></div>
+    <ol class="r-log">
+      <li>CONTRE-MESURE ACTIVÉE</li>
+      <li>EXPULSION DE DOOM ........ <b>OK</b></li>
+      <li>RESTAURATION LUMOX/OS .... <b>OK</b></li>
+      <li>READY.</li>
+    </ol>
+  </div>
 </div>
 
+<button class="doom-back doom-only" type="button" data-doom-stop>Rendre le contrôle</button>
+
 <script>
-  type V = 'a' | 'b' | 'c';
+  type V = 'a' | 'c';
   const root = document.documentElement;
   const layer = document.getElementById('doom')!;
   const originaux = new Map<Element, string>();
   let timers: number[] = [];
+  let busy = false;
   const later = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, ms));
+  const save = (on: boolean) => {
+    try {
+      on ? sessionStorage.setItem('doom', '1') : sessionStorage.removeItem('doom');
+    } catch {}
+  };
 
   function scramble(el: Element, cible: string, dur = 900) {
     if (!originaux.has(el)) originaux.set(el, el.innerHTML);
@@ -65,6 +70,7 @@ const img = (n: string) => `${base}/doom-ref/${n}.webp`;
     const chars = 'ДОМ#%&@01DOOM';
     const t0 = performance.now();
     const tick = (t: number) => {
+      if (!originaux.has(el)) return;
       const k = Math.min(1, (t - t0) / dur);
       const n = Math.round(cible.length * k);
       const len = Math.round(src.length + (cible.length - src.length) * k);
@@ -75,6 +81,10 @@ const img = (n: string) => `${base}/doom-ref/${n}.webp`;
     };
     requestAnimationFrame(tick);
   }
+  const restaurer = () => {
+    originaux.forEach((html, el) => (el.innerHTML = html));
+    originaux.clear();
+  };
 
   function typer(el: HTMLElement, delay: number) {
     const txt = el.dataset.type ?? '';
@@ -82,98 +92,91 @@ const img = (n: string) => `${base}/doom-ref/${n}.webp`;
     [...txt].forEach((c, i) => later(delay + i * 55, () => (el.textContent += c)));
   }
 
+  function reset() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    layer.classList.remove('leaving');
+    root.classList.remove('doom-on', 'doom-glitch', 'doom-dim', 'crt-off', 'crt-on', 'doom-reboot');
+    delete root.dataset.doom;
+  }
+
   function start(v: V) {
-    stop();
+    if (busy || root.classList.contains('doom-theme')) return;
+    busy = true;
+    reset();
     layer.hidden = false;
     root.dataset.doom = v;
+    root.classList.add('doom-on');
     if (v === 'a') {
+      root.classList.add('doom-glitch');
       typer(layer.querySelector('.dv-a h2')!, 3200);
-    }
-    if (v === 'c') {
+    } else {
+      root.classList.add('doom-dim');
       document.querySelectorAll('main h1, main h2, main h3').forEach((el, i) => later(i * 60, () => scramble(el, 'DOOM')));
     }
-    later(v === 'c' ? 600 : 0, () => root.classList.add('doom-on'));
+    const revele = v === 'a' ? 6400 : 6000;
+    // sous le calque : le site passe au thème Doom
+    later(revele, () => {
+      restaurer();
+      root.classList.remove('doom-glitch', 'doom-dim');
+      root.classList.add('doom-theme');
+      save(true);
+      layer.classList.add('leaving');
+    });
+    later(revele + 950, () => {
+      reset();
+      layer.hidden = true;
+      busy = false;
+    });
   }
 
   function stop() {
-    timers.forEach(clearTimeout);
-    timers = [];
-    originaux.forEach((html, el) => (el.innerHTML = html));
-    originaux.clear();
-    root.classList.remove('doom-on');
-    delete root.dataset.doom;
-    layer.hidden = true;
+    if (busy || !root.classList.contains('doom-theme')) return;
+    busy = true;
+    reset();
+    root.classList.add('doom-reboot', 'crt-off');
+    layer.hidden = false;
+    root.dataset.doom = 'r';
+    later(700, () => {
+      root.classList.remove('doom-theme');
+      save(false);
+    });
+    later(3100, () => {
+      root.classList.remove('crt-off');
+      root.classList.add('crt-on');
+      layer.classList.add('leaving');
+    });
+    later(4000, () => {
+      reset();
+      layer.hidden = true;
+      busy = false;
+    });
   }
 
-  const choix = (): V => {
+  const tirage = (): V => {
     const q = new URLSearchParams(location.search).get('doom');
-    return q === 'b' || q === 'c' ? q : 'a';
+    if (q === 'a' || q === 'c') return q;
+    return Math.random() < 0.5 ? 'a' : 'c';
   };
 
-  document.querySelector('[data-doom-start]')?.addEventListener('click', () => start(choix()));
-  layer.querySelector('[data-doom-stop]')?.addEventListener('click', stop);
-  document.addEventListener('keydown', (e) => e.key === 'Escape' && stop());
-  (window as unknown as { doomTakeover: (v: V) => void }).doomTakeover = start;
+  document.querySelectorAll('[data-doom-start]').forEach((b) => b.addEventListener('click', () => start(tirage())));
+  document.querySelector('[data-doom-stop]')?.addEventListener('click', stop);
+
+  // Taper « doom » n'importe où lance aussi la prise de contrôle
+  let frappe = '';
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') return stop();
+    if ((e.target as HTMLElement).closest('input, textarea, [contenteditable]')) return;
+    frappe = (frappe + e.key.toLowerCase()).slice(-4);
+    if (frappe === 'doom') start(tirage());
+  });
+  Object.assign(window, { doomTakeover: start, doomRelease: stop });
 </script>
 
 <style is:global>
-  /* ── Bouton ─────────────────────────────── */
-  .doom-btn {
-    position: fixed;
-    right: 1.25rem;
-    bottom: 1.25rem;
-    z-index: 300;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.6rem 1rem 0.6rem 0.7rem;
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-size: 1rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #eaf7e0;
-    background:
-      radial-gradient(circle at 8px 8px, #c9d0d6 0 2px, transparent 2.6px),
-      radial-gradient(circle at calc(100% - 8px) 8px, #c9d0d6 0 2px, transparent 2.6px),
-      radial-gradient(circle at 8px calc(100% - 8px), #c9d0d6 0 2px, transparent 2.6px),
-      radial-gradient(circle at calc(100% - 8px) calc(100% - 8px), #c9d0d6 0 2px, transparent 2.6px),
-      repeating-linear-gradient(-28deg, rgba(0, 0, 0, 0.3) 0 1px, transparent 1px 4px),
-      #2f6b34;
-    border: 2px solid #000;
-    box-shadow: 4px 4px 0 #000;
-    cursor: pointer;
-    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-  }
-  .doom-btn:hover {
-    background-color: #000;
-    color: #8ee05a;
-  }
-  .doom-btn-eyes {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px;
-    width: 34px;
-    height: 22px;
-    padding: 7px 4px;
-    background: linear-gradient(135deg, #c9d0d6, #5d6670);
-    border: 2px solid #000;
-  }
-  .doom-btn-eyes i {
-    display: block;
-    background: #000;
-    box-shadow: inset 0 -2px 0 #8ee05a;
-  }
-  .doom-btn:hover .doom-btn-eyes i {
-    background: #8ee05a;
-    box-shadow: 0 0 6px #8ee05a;
-  }
-  html.doom-on .doom-btn {
-    display: none;
-  }
-
   /* ── Calque commun ──────────────────────── */
   #doom {
+    --font-display: 'Big Shoulders Display Variable', Impact, sans-serif;
     position: fixed;
     inset: 0;
     z-index: 400;
@@ -187,16 +190,14 @@ const img = (n: string) => `${base}/doom-ref/${n}.webp`;
     inset: 0;
   }
   html[data-doom='a'] #doom .dv-a,
-  html[data-doom='b'] #doom .dv-b,
-  html[data-doom='c'] #doom .dv-c {
+    html[data-doom='c'] #doom .dv-c {
     display: block;
   }
   .doom-back {
-    position: absolute;
-    left: 50%;
-    bottom: 2rem;
-    translate: -50% 0;
-    pointer-events: auto;
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 300;
     font: 900 1rem var(--font-display);
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -206,10 +207,98 @@ const img = (n: string) => `${base}/doom-ref/${n}.webp`;
     border: 2px solid #000;
     box-shadow: 4px 4px 0 #000;
     cursor: pointer;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  }
+  .doom-back:hover {
+    background: #000;
+    color: #8ee05a;
+  }
+  html.doom-on .doom-back,
+  html.doom-reboot .doom-back {
+    display: none;
+  }
+  #doom.leaving {
+    transition: opacity 0.9s ease;
     opacity: 0;
   }
-  html.doom-on .doom-back {
-    animation: in 0.4s 6s forwards;
+  #doom.leaving .r-log {
+    transition: opacity 0.15s;
+    opacity: 0;
+  }
+  #doom.leaving .c-panel {
+    transition: transform 0.9s cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  #doom.leaving .p1 { transform: translate(-120vw, -20vh) rotate(-20deg) !important; }
+  #doom.leaving .p2 { transform: translate(-120vw, 30vh) rotate(15deg) !important; }
+  #doom.leaving .p3 { transform: translate(120vw, 0) rotate(20deg) !important; }
+
+  /* ── Retour : extinction / rallumage cathodique ── */
+  .dv-r {
+    background: #050806;
+    opacity: 0;
+  }
+  html[data-doom='r'] #doom .dv-r {
+    display: block;
+    animation: in 0.01s 0.5s forwards;
+  }
+  html.crt-off body > :not(#doom):not(script) {
+    animation: crt-off 0.55s cubic-bezier(0.7, 0, 1, 1) forwards;
+    transform-origin: 50% 50vh;
+  }
+  @keyframes crt-off {
+    0% { transform: none; filter: none; }
+    60% { transform: scale(1, 0.004); filter: brightness(6); }
+    100% { transform: scale(0, 0.004); filter: brightness(8); }
+  }
+  html.crt-on body > :not(#doom):not(script) {
+    animation: crt-on 0.7s cubic-bezier(0, 0, 0.3, 1) forwards;
+    transform-origin: 50% 50vh;
+  }
+  @keyframes crt-on {
+    0% { transform: scale(0, 0.004); filter: brightness(8); }
+    40% { transform: scale(1, 0.004); filter: brightness(6); }
+    100% { transform: none; filter: none; }
+  }
+  .dv-r .r-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 2px;
+    background: #fff;
+    box-shadow: 0 0 20px 6px #5be3a6;
+    opacity: 0;
+  }
+  html[data-doom='r'] .dv-r .r-line {
+    animation: r-dot 0.5s 0.4s forwards;
+  }
+  @keyframes r-dot {
+    0% { opacity: 1; transform: scaleX(1); }
+    100% { opacity: 0; transform: scaleX(0); }
+  }
+  .dv-r .r-log {
+    position: absolute;
+    left: 8vw;
+    top: 30vh;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font: 400 clamp(1.4rem, 2.6vw, 2.2rem) / 1.25 'VT323', monospace;
+    color: #5be3a6;
+    text-shadow: 0 0 6px rgba(91, 227, 166, 0.6), 0 0 18px rgba(91, 227, 166, 0.25);
+  }
+  .dv-r .r-log li { opacity: 0; }
+  .dv-r .r-log b { color: #fff; font-weight: 400; }
+  html[data-doom='r'] .dv-r .r-log li { animation: in 0.01s forwards; }
+  html[data-doom='r'] .dv-r .r-log li:nth-child(1) { animation-delay: 1s; }
+  html[data-doom='r'] .dv-r .r-log li:nth-child(2) { animation-delay: 1.5s; }
+  html[data-doom='r'] .dv-r .r-log li:nth-child(3) { animation-delay: 2s; }
+  html[data-doom='r'] .dv-r .r-log li:nth-child(4) { animation-delay: 2.5s; }
+  .dv-r::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.35) 2px 3px);
   }
   @keyframes in {
     to {
@@ -218,7 +307,7 @@ const img = (n: string) => `${base}/doom-ref/${n}.webp`;
   }
 
   /* ── A : piratage ───────────────────────── */
-  html.doom-on[data-doom='a'] body > :not(#doom):not(script) {
+  html.doom-glitch body > :not(#doom):not(script) {
     animation: a-glitch 1.6s steps(1) forwards;
   }
   @keyframes a-glitch {
@@ -317,68 +406,8 @@ const img = (n: string) => `${base}/doom-ref/${n}.webp`;
   html.doom-on[data-doom='a'] .kicker { animation: in 0.3s 3s forwards; }
   html.doom-on[data-doom='a'] .said { animation: in 0.6s 5s forwards; }
 
-  /* ── B : la cape ────────────────────────── */
-  .dv-b .b-cape {
-    position: absolute;
-    inset: 0;
-    transform: translateY(-105%);
-    background:
-      repeating-linear-gradient(-28deg, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 5px),
-      repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0 3px, transparent 3px 60px, rgba(255, 255, 255, 0.08) 70px, transparent 85px 120px),
-      linear-gradient(180deg, #1c4a22, #2f6b34 60%, #3d8a42);
-    border-bottom: 6px solid #000;
-    clip-path: polygon(0 0, 100% 0, 100% 96%, 92% 100%, 80% 95%, 66% 100%, 50% 94%, 34% 100%, 20% 95%, 8% 100%, 0 96%);
-  }
-  html.doom-on[data-doom='b'] .b-cape {
-    animation: b-cape 1.5s cubic-bezier(0.6, 0, 0.3, 1.15) forwards;
-  }
-  @keyframes b-cape {
-    to { transform: translateY(0); }
-  }
-  .dv-b .b-iris {
-    position: absolute;
-    inset: 0;
-    background-color: #000;
-    background-size: auto 150%;
-    background-position: 55% 85%;
-    background-repeat: no-repeat;
-    clip-path: circle(0 at 50% 50%);
-  }
-  html.doom-on[data-doom='b'] .b-iris {
-    animation: b-iris 1.6s 1.6s cubic-bezier(0.7, 0, 0.2, 1) forwards;
-  }
-  @keyframes b-iris {
-    0% { clip-path: circle(0 at 50% 50%); }
-    60% { clip-path: circle(22% at 50% 50%); }
-    100% { clip-path: circle(80% at 50% 50%); }
-  }
-  .dv-b .b-banner {
-    position: absolute;
-    left: -5%;
-    right: -5%;
-    top: 62%;
-    padding: 1.2rem 0;
-    text-align: center;
-    background: #8ee05a;
-    border-block: 4px solid #000;
-    transform: rotate(-4deg) translateX(-110%);
-    box-shadow: 0 8px 0 #000;
-  }
-  .dv-b .b-banner span {
-    font-size: clamp(2rem, 5.5vw, 4.5rem);
-    font-weight: 900;
-    color: #000;
-    letter-spacing: 0.02em;
-  }
-  html.doom-on[data-doom='b'] .b-banner {
-    animation: b-banner 0.6s 3.6s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
-  }
-  @keyframes b-banner {
-    to { transform: rotate(-4deg) translateX(0); }
-  }
-
   /* ── C : le décret ──────────────────────── */
-  html.doom-on[data-doom='c'] main {
+  html.doom-dim main {
     filter: grayscale(1) sepia(0.6) hue-rotate(50deg) brightness(0.6);
     transition: filter 0.8s;
   }
@@ -483,7 +512,6 @@ const img = (n: string) => `${base}/doom-ref/${n}.webp`;
       grid-template-rows: 1fr 1fr 1.4fr;
     }
     .dv-c .p3 { grid-row: 3; grid-column: 1; }
-    .doom-btn > span:last-child { display: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {

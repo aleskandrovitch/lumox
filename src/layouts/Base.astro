@@ -6,7 +6,6 @@ import '@fontsource/ibm-plex-sans/600.css';
 import '@fontsource/vt323/400.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
-import '@fontsource-variable/cinzel';
 import '@fontsource-variable/big-shoulders-display';
 import '../styles/global.css';
 import '../styles/doom.css';
@@ -48,6 +47,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         } catch {}
         const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        try {
+          if (sessionStorage.getItem('doom') === '1') document.documentElement.classList.add('doom-theme');
+        } catch {}
       })();
     </script>
   </head>

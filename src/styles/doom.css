@@ -5,7 +5,7 @@
    Aucune image officielle : couleurs, textures et dessin SVG original.
    ───────────────────────────────────────────── */
 
-:root {
+html.doom-theme {
   /* Clair : estampe gravée sur papier */
   --bg: #e8e3d3;
   --surface: #f2eee2;
@@ -31,7 +31,7 @@
   --radius-sm: 0;
 }
 
-:root[data-theme='dark'] {
+html.doom-theme[data-theme='dark'] {
   --bg: #050606;
   --surface: #0d1110;
   --surface-2: #161b19;
@@ -50,22 +50,22 @@
 }
 
 /* Fond : papier/encre avec trame de points très légère */
-body {
+html.doom-theme body {
   background:
     radial-gradient(circle, var(--hatch) 1px, transparent 1.6px) 0 0 / 6px 6px,
     var(--bg);
 }
 
-:root[data-theme='dark'] body::after {
+html.doom-theme[data-theme='dark'] body::after {
   background: radial-gradient(ellipse at 50% 20%, transparent 50%, rgba(0, 0, 0, 0.7) 100%);
   mix-blend-mode: normal;
 }
 
 /* ── Typographie ─────────────────────────── */
-h1,
-h2,
-h3,
-h4 {
+html.doom-theme h1,
+html.doom-theme h2,
+html.doom-theme h3,
+html.doom-theme h4 {
   font-family: var(--font-display);
   font-stretch: normal;
   font-weight: 800;
@@ -74,29 +74,29 @@ h4 {
   line-height: 0.95;
 }
 
-h1 {
+html.doom-theme h1 {
   font-weight: 900;
   font-size: clamp(3.4rem, 9vw, 7.5rem);
   letter-spacing: 0.005em;
 }
 
-h2 {
+html.doom-theme h2 {
   font-size: clamp(2.2rem, 4.5vw, 3.4rem);
 }
 
-h3 {
+html.doom-theme h3 {
   font-size: 1.55rem;
   letter-spacing: 0.02em;
 }
 
-.eyebrow {
+html.doom-theme .eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.22em;
   font-size: 0.72rem;
   color: var(--muted);
 }
 
-.eyebrow::before {
+html.doom-theme .eyebrow::before {
   content: '';
   width: 28px;
   height: 4px;
@@ -105,22 +105,22 @@ h3 {
   text-shadow: none;
 }
 
-.crt {
+html.doom-theme .crt {
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 0.06em;
 }
 
-.cursor {
+html.doom-theme .cursor {
   display: none;
 }
 
 /* Titres de section : numéro dans un cartouche de comics */
-.section-title {
+html.doom-theme .section-title {
   gap: 0.3rem 1.1rem;
 }
 
-.section-title .num {
+html.doom-theme .section-title .num {
   font-family: var(--font-display);
   font-size: 1.6rem;
   font-weight: 900;
@@ -137,26 +137,26 @@ h3 {
   text-shadow: none;
 }
 
-:root[data-theme='dark'] .section-title .num {
+html.doom-theme[data-theme='dark'] .section-title .num {
   color: #e9f7df;
 }
 
-.section-title .num::before,
-.section-title .num::after {
+html.doom-theme .section-title .num::before,
+html.doom-theme .section-title .num::after {
   content: none;
 }
 
-.section + .section {
+html.doom-theme .section + .section {
   border-top: 3px solid var(--ink);
 }
 
-:root[data-theme='dark'] .section + .section {
+html.doom-theme[data-theme='dark'] .section + .section {
   border-top: 2px solid #000;
   box-shadow: 0 -1px 0 var(--line);
 }
 
 /* ── Cases de BD ─────────────────────────── */
-.card {
+html.doom-theme .card {
   background:
     linear-gradient(135deg, transparent 75%, var(--hatch) 75%) ,
     repeating-linear-gradient(-28deg, var(--hatch) 0 1px, transparent 1px 5px) top right / 40% 60% no-repeat,
@@ -165,24 +165,24 @@ h3 {
   border-radius: 0;
 }
 
-:root[data-theme='dark'] .card {
+html.doom-theme[data-theme='dark'] .card {
   border-color: #000;
   box-shadow: 0 0 0 1px var(--line);
 }
 
-a.card:hover {
+html.doom-theme a.card:hover {
   border-color: var(--ink);
   box-shadow: var(--shadow);
   transform: translate(-3px, -3px);
 }
 
-:root[data-theme='dark'] a.card:hover {
+html.doom-theme[data-theme='dark'] a.card:hover {
   border-color: #000;
   box-shadow: 0 0 0 1px var(--accent), 6px 6px 0 var(--doom-cape);
 }
 
 /* Barre de fenêtre → cartouche vert */
-.win > .win-bar {
+html.doom-theme .win > .win-bar {
   background:
     repeating-linear-gradient(-28deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 4px),
     var(--doom-cape);
@@ -195,33 +195,33 @@ a.card:hover {
   text-transform: uppercase;
 }
 
-:root[data-theme='dark'] .win > .win-bar {
+html.doom-theme[data-theme='dark'] .win > .win-bar {
   color: #e9f7df;
 }
 
-.win > .win-bar span {
+html.doom-theme .win > .win-bar span {
   background: none;
   padding: 0;
 }
 
-.win > .win-bar .sq {
+html.doom-theme .win > .win-bar .sq {
   display: none;
 }
 
-.tag {
+html.doom-theme .tag {
   border-radius: 0;
   border: 1px solid var(--ink);
   background: var(--surface-2);
   color: var(--ink);
 }
 
-:root[data-theme='dark'] .tag {
+html.doom-theme[data-theme='dark'] .tag {
   border-color: #000;
   background: #1d2321;
   color: #b9c2bc;
 }
 
-.tag.accent {
+html.doom-theme .tag.accent {
   background: var(--doom-cape);
   border-color: #000;
   color: #fff;
@@ -229,7 +229,7 @@ a.card:hover {
 }
 
 /* ── Boutons : plaques à coins coupés ─────── */
-.btn {
+html.doom-theme .btn {
   border-radius: 0;
   font-family: var(--font-display);
   font-weight: 800;
@@ -244,75 +244,75 @@ a.card:hover {
   clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
 }
 
-.btn:hover {
+html.doom-theme .btn:hover {
   background: #000;
   color: var(--accent);
   border-color: #000;
   box-shadow: 4px 4px 0 var(--doom-cape);
 }
 
-.btn.ghost {
+html.doom-theme .btn.ghost {
   background: var(--surface);
   color: var(--ink);
   border-color: var(--ink);
   box-shadow: 4px 4px 0 var(--ink);
 }
 
-.btn.ghost:hover {
+html.doom-theme .btn.ghost:hover {
   background: var(--ink);
   color: var(--bg);
   border-color: var(--ink);
   box-shadow: 4px 4px 0 var(--doom-cape);
 }
 
-:root[data-theme='dark'] .btn:not(.ghost) {
+html.doom-theme[data-theme='dark'] .btn:not(.ghost) {
   background: var(--doom-cape);
   color: #f1fbe9;
   border-color: #000;
   box-shadow: 4px 4px 0 #000, var(--glow);
 }
 
-:root[data-theme='dark'] .btn:not(.ghost):hover {
+html.doom-theme[data-theme='dark'] .btn:not(.ghost):hover {
   background: #000;
   color: var(--accent);
   text-shadow: var(--glow);
 }
 
-:root[data-theme='dark'] .btn.ghost {
+html.doom-theme[data-theme='dark'] .btn.ghost {
   background: #1a201d;
   color: var(--ink);
   border-color: #000;
   box-shadow: 4px 4px 0 #000;
 }
 
-:root[data-theme='dark'] .btn.ghost:hover {
+html.doom-theme[data-theme='dark'] .btn.ghost:hover {
   color: var(--accent);
   box-shadow: 4px 4px 0 var(--doom-cape);
 }
 
 /* ── Fiches (Markdown) ───────────────────── */
-.prose h2 {
+html.doom-theme .prose h2 {
   font-size: 2rem;
   border-bottom: 3px solid var(--doom-cape);
   padding-bottom: 0.3rem;
   display: inline-block;
 }
 
-.prose blockquote {
+html.doom-theme .prose blockquote {
   border-left: 4px solid var(--doom-cape);
   background: var(--accent-soft);
 }
 
-.prose table {
+html.doom-theme .prose table {
   border: 2px solid var(--ink);
 }
 
-:root[data-theme='dark'] .prose table {
+html.doom-theme[data-theme='dark'] .prose table {
   border-color: #000;
   box-shadow: 0 0 0 1px var(--line);
 }
 
-.prose thead th {
+html.doom-theme .prose thead th {
   background: var(--doom-cape);
   color: #fff;
   font-family: var(--font-display);
@@ -322,20 +322,20 @@ a.card:hover {
   text-transform: uppercase;
 }
 
-.kv dt {
+html.doom-theme .kv dt {
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-size: 0.66rem;
 }
 
 /* ── En-tête ─────────────────────────────── */
-body .site-header {
+html.doom-theme body .site-header {
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   border-bottom: 3px solid var(--doom-cape);
   box-shadow: 0 1px 0 #000;
 }
 
-body .site-header .mark {
+html.doom-theme body .site-header .mark {
   border-radius: 0;
   border: 2px solid #000;
   background:
@@ -347,7 +347,7 @@ body .site-header .mark {
   height: 40px;
 }
 
-body .site-header .crest {
+html.doom-theme body .site-header .crest {
   font-family: var(--font-display);
   font-weight: 900;
   font-size: 1.4rem;
@@ -356,7 +356,7 @@ body .site-header .crest {
   margin-top: -5px;
 }
 
-body .site-header .who {
+html.doom-theme body .site-header .who {
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 1.25rem;
@@ -364,7 +364,7 @@ body .site-header .who {
   text-transform: uppercase;
 }
 
-body .site-header nav a {
+html.doom-theme body .site-header nav a {
   border-radius: 0;
   text-transform: uppercase;
   font-family: var(--font-display);
@@ -373,37 +373,37 @@ body .site-header nav a {
   letter-spacing: 0.06em;
 }
 
-body .site-header nav a[aria-current='page'] {
+html.doom-theme body .site-header nav a[aria-current='page'] {
   background: var(--doom-cape);
   color: #fff;
   box-shadow: 2px 2px 0 #000;
 }
 
-body .site-header nav a[aria-current='page']::before {
+html.doom-theme body .site-header nav a[aria-current='page']::before {
   display: none;
 }
 
-body .site-header .theme-toggle {
+html.doom-theme body .site-header .theme-toggle {
   border-radius: 0;
 }
 
 /* ── Héros : la capuche et le masque ─────── */
-body .hero {
+html.doom-theme body .hero {
   background:
     radial-gradient(ellipse 45% 70% at 78% 45%, color-mix(in srgb, var(--doom-cape) 40%, transparent), transparent 70%),
     radial-gradient(circle, var(--hatch) 1px, transparent 1.6px) 0 0 / 5px 5px;
   border-bottom: 3px solid var(--ink);
 }
 
-:root[data-theme='dark'] body .hero {
+html.doom-theme[data-theme='dark'] body .hero {
   border-bottom-color: #000;
 }
 
-body .hero .floor {
+html.doom-theme body .hero .floor {
   display: none;
 }
 
-body .hero .topo {
+html.doom-theme body .hero .doom-hero {
   inset: 1.5rem 0 auto auto;
   height: 720px;
   right: max(0px, calc((100vw - 1280px) / 2));
@@ -413,24 +413,24 @@ body .hero .topo {
   -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
 }
 
-body .hero .hero-grid {
+html.doom-theme body .hero .hero-grid {
   grid-template-columns: 1.3fr 1fr;
   min-height: 600px;
   align-items: center;
   padding-block: clamp(3rem, 8vw, 5rem) 2.5rem;
 }
 
-body .hero h1 {
+html.doom-theme body .hero h1 {
   color: var(--ink);
   text-shadow: 5px 5px 0 var(--doom-cape);
 }
 
-:root[data-theme='dark'] body .hero h1 {
+html.doom-theme[data-theme='dark'] body .hero h1 {
   color: #eef1ec;
   text-shadow: 5px 5px 0 var(--doom-cape), 6px 6px 0 #000;
 }
 
-body .hero .sub {
+html.doom-theme body .hero .sub {
   text-shadow: none;
   font-weight: 700;
   font-size: 0.42em;
@@ -439,34 +439,32 @@ body .hero .sub {
   -webkit-text-fill-color: var(--muted);
 }
 
-body .hero .sub em {
+html.doom-theme body .hero .sub em {
   color: var(--accent);
   -webkit-text-fill-color: var(--accent);
 }
 
-body .hero .fiche-band {
+html.doom-theme body .hero .fiche-band {
   position: relative;
   padding-bottom: clamp(2.5rem, 6vw, 4rem);
 }
 
-body .hero .status .win-body {
+html.doom-theme body .hero .status .win-body {
   display: flex;
   align-items: center;
   gap: 1.5rem 2.5rem;
   flex-wrap: wrap;
 }
 
-body .hero .status .status-head {
+html.doom-theme body .hero .status .status-head {
   display: none;
-}
-
-@media (min-width: 1000px) {
-  body .hero .status .kv dd {
+}@media (min-width: 1000px) {
+  html.doom-theme body .hero .status .kv dd {
     white-space: nowrap;
   }
 }
 
-body .hero .status .kv {
+html.doom-theme body .hero .status .kv {
   flex: 1;
   grid-template-columns: none;
   grid-template-rows: auto auto;
@@ -474,7 +472,7 @@ body .hero .status .kv {
   gap: 0.2rem 2rem;
 }
 
-body .hero .status-link {
+html.doom-theme body .hero .status-link {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 800;
@@ -483,28 +481,28 @@ body .hero .status-link {
   text-transform: uppercase;
 }
 
-body .hero .status {
+html.doom-theme body .hero .status {
   border: 2px solid #000;
   box-shadow: 6px 6px 0 #000;
   background: color-mix(in srgb, var(--surface) 94%, transparent);
 }
 
-:root:not([data-theme='dark']) body .hero .status {
+html.doom-theme:not([data-theme='dark']) body .hero .status {
   box-shadow: 6px 6px 0 var(--doom-cape);
 }
 
-body .hero .led {
+html.doom-theme body .hero .led {
   border-radius: 50%;
 }
 
-body .section .comp-list .code {
+html.doom-theme body .section .comp-list .code {
   font-family: var(--font-display);
   font-weight: 900;
   font-size: 1.5rem;
   color: var(--accent);
 }
 
-body .section .comp-list .t {
+html.doom-theme body .section .comp-list .t {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: clamp(1.3rem, 2.6vw, 1.75rem);
@@ -512,32 +510,30 @@ body .section .comp-list .t {
   letter-spacing: 0.02em;
 }
 
-body .section .comp-list,
-body .section .comp-list a {
+html.doom-theme body .section .comp-list,
+html.doom-theme body .section .comp-list a {
   border-color: var(--ink);
 }
 
-:root[data-theme='dark'] body .section .comp-list,
-:root[data-theme='dark'] body .section .comp-list a {
+html.doom-theme[data-theme='dark'] body .section .comp-list,
+html.doom-theme[data-theme='dark'] body .section .comp-list a {
   border-color: var(--line);
 }
 
-body .site-footer .ready {
+html.doom-theme body .site-footer .ready {
   color: var(--doom-cape);
   font-size: 1.3rem;
-}
-
-@media (max-width: 860px) {
-  body .hero .topo {
+}@media (max-width: 860px) {
+  html.doom-theme body .hero .doom-hero {
     inset: 0;
     width: 100%;
     opacity: 0.22;
   }
-  body .hero .hero-grid {
+  html.doom-theme body .hero .hero-grid {
     grid-template-columns: 1fr;
     min-height: 0;
   }
-  body .hero .status .kv {
+  html.doom-theme body .hero .status .kv {
     grid-auto-flow: row;
     grid-template-rows: none;
     grid-template-columns: minmax(7rem, auto) 1fr;
@@ -545,7 +541,7 @@ body .site-footer .ready {
 }
 
 /* Héros : image de référence privée d'Alex (hors dépôt, maquette uniquement) */
-body .hero .topo.doom-ref {
+html.doom-theme body .hero .doom-hero {
   inset: 0 0 0 auto;
   height: auto;
   width: min(48%, 600px);
@@ -554,13 +550,13 @@ body .hero .topo.doom-ref {
   -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent);
   mask-composite: intersect;
 }
-body .hero .topo.doom-ref img {
+html.doom-theme body .hero .doom-hero img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 62%;
 }
-:root:not([data-theme='dark']) body .hero .topo.doom-ref {
+html.doom-theme:not([data-theme='dark']) body .hero .doom-hero {
   inset: 2.5rem 0 auto auto;
   height: 600px;
   border: 4px solid #000;
@@ -570,4 +566,63 @@ body .hero .topo.doom-ref img {
   transform: rotate(1.5deg);
   right: max(2.5rem, calc((100vw - 1120px) / 2 + 1rem));
   width: min(36%, 440px);
+}
+/* ── Bascule rétro ↔ Doom ────────────────── */
+html:not(.doom-theme) .doom-only {
+  display: none !important;
+}
+html.doom-theme .hero .topo,
+html.doom-theme .hero .boot,
+html.doom-theme .hero h1 .cursor,
+html.doom-theme .site-header .who .muted,
+html.doom-theme .site-header .mark svg {
+  display: none;
+}
+html.doom-theme[data-theme='dark'] body .hero .doom-hero {
+  position: absolute;
+  top: 0;
+  bottom: auto;
+  height: 680px;
+}
+html.doom-theme body .hero .hero-grid .status {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+  max-width: none;
+  margin-top: 1rem;
+}
+html.doom-theme .site-header .who strong {
+  text-transform: uppercase;
+}
+
+/* Easter egg : deux fentes minuscules à côté de READY. */
+.doom-egg {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  width: 16px;
+  height: 9px;
+  margin-left: 0.7rem;
+  padding: 2px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  opacity: 0.35;
+  cursor: pointer;
+  vertical-align: 0.05em;
+  transition: opacity 0.3s, color 0.3s;
+}
+.doom-egg i {
+  background: currentColor;
+}
+.doom-egg:hover,
+.doom-egg:focus-visible {
+  opacity: 1;
+  color: var(--accent);
+}
+html.doom-theme .doom-egg {
+  display: none;
+}
+html.doom-theme body .hero .doom-hero {
+  position: absolute;
+  pointer-events: none;
 }
