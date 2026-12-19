@@ -12,6 +12,7 @@ import '../styles/global.css';
 import '../styles/doom.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import DoomTakeover from '../components/DoomTakeover.astro';
 import { profil } from '../data/profil';
 
 interface Props {
@@ -57,6 +58,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <Footer />
+    <DoomTakeover />
   </body>
 </html>
 

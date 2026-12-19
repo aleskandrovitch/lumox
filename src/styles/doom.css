@@ -543,3 +543,31 @@ body .site-footer .ready {
     grid-template-columns: minmax(7rem, auto) 1fr;
   }
 }
+
+/* Héros : image de référence privée d'Alex (hors dépôt, maquette uniquement) */
+body .hero .topo.doom-ref {
+  inset: 0 0 0 auto;
+  height: auto;
+  width: min(48%, 600px);
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000 75%, transparent), linear-gradient(to right, transparent, #000 25%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent);
+  mask-composite: intersect;
+}
+body .hero .topo.doom-ref img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+:root:not([data-theme='dark']) body .hero .topo.doom-ref {
+  inset: 2.5rem 0 auto auto;
+  height: 600px;
+  border: 4px solid #000;
+  box-shadow: 8px 8px 0 var(--doom-cape);
+  mask-image: none;
+  -webkit-mask-image: none;
+  transform: rotate(1.5deg);
+  right: max(2.5rem, calc((100vw - 1120px) / 2 + 1rem));
+  width: min(36%, 440px);
+}
