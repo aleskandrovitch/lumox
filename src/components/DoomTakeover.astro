@@ -120,6 +120,7 @@ const img = (n: string) => `${base}/doom-ref/${n}.webp`;
       restaurer();
       root.classList.remove('doom-glitch', 'doom-dim');
       root.classList.add('doom-theme');
+      root.dataset.theme = 'dark';
       save(true);
       layer.classList.add('leaving');
     });
@@ -139,6 +140,7 @@ const img = (n: string) => `${base}/doom-ref/${n}.webp`;
     root.dataset.doom = 'r';
     later(700, () => {
       root.classList.remove('doom-theme');
+      root.dataset.theme = themeVisiteur();
       save(false);
     });
     later(3100, () => {
@@ -152,6 +154,15 @@ const img = (n: string) => `${base}/doom-ref/${n}.webp`;
       busy = false;
     });
   }
+
+  // Thème choisi par le visiteur (rétabli au retour)
+  const themeVisiteur = () => {
+    let t = null;
+    try {
+      t = localStorage.getItem('theme');
+    } catch {}
+    return t ? t : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  };
 
   const tirage = (): V => {
     const q = new URLSearchParams(location.search).get('doom');

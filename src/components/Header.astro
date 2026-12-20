@@ -43,6 +43,7 @@ const courant = Astro.url.pathname;
 <script>
   document.querySelector('.theme-toggle')?.addEventListener('click', () => {
     const root = document.documentElement;
+    if (root.classList.contains('doom-theme')) return; // Doom a éteint la lumière
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     try {

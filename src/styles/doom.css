@@ -626,3 +626,7 @@ html.doom-theme body .hero .doom-hero {
   position: absolute;
   pointer-events: none;
 }
+html.doom-theme .site-header .theme-toggle {
+  opacity: 0.35;
+  cursor: not-allowed;
+}

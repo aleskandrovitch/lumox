@@ -48,7 +48,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
         try {
-          if (sessionStorage.getItem('doom') === '1') document.documentElement.classList.add('doom-theme');
+          if (sessionStorage.getItem('doom') === '1') {
+            document.documentElement.classList.add('doom-theme');
+            document.documentElement.dataset.theme = 'dark';
+          }
         } catch {}
       })();
     </script>
