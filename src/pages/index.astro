@@ -9,14 +9,30 @@ import { projet } from '../data/parcours';
 import { url } from '../data/url';
 import { alternance, alternanceRenseignee } from '../data/alternance';
 
-const realisations = getRealisations().slice(0, 3);
+const toutes = getRealisations();
+const realisations = toutes.slice(0, 3);
+
+// Case « Réalisations » : le nom du projet s'il est seul, sinon le nombre et la répartition.
+const enContexte = (c: string) => toutes.filter((r) => r.frontmatter.contexte === c).length;
+const repartition = [
+  [enContexte('Alternance'), 'en alternance'],
+  [enContexte('Formation'), 'en formation'],
+  [enContexte('Personnel'), 'à titre personnel'],
+]
+  .filter(([n]) => n)
+  .map(([n, t]) => `${n} ${t}`)
+  .join(', ');
+const caseRealisations =
+  toutes.length > 1
+    ? { info: `${toutes.length} projets`, texte: repartition }
+    : { info: toutes[0]?.frontmatter.court ?? toutes[0]?.frontmatter.titre, texte: 'Besoin, solution et résultat en bref' };
 
 // Les accès directs du jury : chaque case donne déjà l'essentiel.
 const acces = [
   ...(alternanceRenseignee
     ? [{ href: 'alternance', titre: 'Alternance', info: alternance.entreprise, texte: alternance.client && `Client : ${alternance.client}` }]
     : []),
-  { href: 'realisations', titre: 'Réalisations', info: realisations[0]?.frontmatter.court ?? realisations[0]?.frontmatter.titre, texte: 'Besoin, solution et résultat en bref' },
+  { href: 'realisations', titre: 'Réalisations', ...caseRealisations },
   { href: 'synthese', titre: 'Synthèse', info: 'Tableau des compétences', texte: 'Bloc 1, relié à mes réalisations' },
   { href: 'veille', titre: 'Veille', info: 'IA et cybersécurité', texte: 'Mon sujet, ma méthode, mes sources' },
 ];
