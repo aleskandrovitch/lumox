@@ -36,6 +36,46 @@ const img = (n: string) => `${base}/doom-ref/${n}.webp`;
     </div>
   </div>
 
+  <!-- Version D : la proclamation (séquence de cinéma) -->
+  <div class="dv dv-d">
+    <video class="d-clip" src={`${base}/doom-ref/proclamation.mp4`} preload="auto" playsinline></video>
+    <div class="d-scene">
+      <div class="d-ciel"></div>
+      <div class="d-rayons"></div>
+      <svg class="d-wide" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g class="colosses">
+          <path d="M60 900 L90 520 L40 470 L70 330 L150 290 L170 220 L230 210 L250 290 L330 330 L360 470 L310 520 L330 900 Z" />
+          <path d="M300 900 L330 640 L300 600 L330 520 L380 500 L395 450 L440 445 L455 500 L505 520 L530 600 L500 640 L520 900 Z" opacity="0.8" />
+          <path d="M1540 900 L1510 500 L1560 450 L1530 300 L1440 260 L1420 180 L1350 170 L1330 260 L1240 300 L1210 450 L1260 500 L1240 900 Z" />
+          <path d="M1290 900 L1270 650 L1300 610 L1270 540 L1220 520 L1205 470 L1160 466 L1145 520 L1095 540 L1070 610 L1100 650 L1080 900 Z" opacity="0.75" />
+          <path d="M600 900 L615 760 L600 740 L615 700 L640 690 L648 664 L672 662 L680 690 L705 700 L720 740 L705 760 L715 900 Z" opacity="0.5" />
+          <path d="M930 900 L942 770 L928 752 L942 716 L964 707 L970 684 L990 683 L996 707 L1018 716 L1031 752 L1018 770 L1027 900 Z" opacity="0.5" />
+        </g>
+        <path class="sol" d="M0 900 L0 800 Q 400 760 800 790 Q 1200 760 1600 800 L1600 900 Z" />
+        <g class="silhouette" transform="translate(800 812)">
+          <path d="M0 -190 C -22 -190 -32 -170 -32 -150 C -34 -130 -26 -118 -24 -112 L -60 -96 L -128 -80 L -132 -72 L -66 -76 L -46 -70 L -54 0 L -30 -6 L 0 0 L 30 -6 L 54 0 L 46 -70 L 66 -76 L 132 -72 L 128 -80 L 60 -96 L 24 -112 C 26 -118 34 -130 32 -150 C 32 -170 22 -190 0 -190 Z" />
+        </g>
+        <path class="poussiere" d="M0 900 L0 740 Q 400 700 800 760 Q 1200 700 1600 740 L1600 900 Z" />
+      </svg>
+      <svg class="d-close" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g class="colosses flou">
+          <path d="M-40 900 L0 380 L-60 300 L-20 60 L120 0 L150 -100 L250 -110 L280 0 L420 60 L460 300 L400 380 L440 900 Z" />
+          <path d="M1640 900 L1600 380 L1660 300 L1620 60 L1480 0 L1450 -100 L1350 -110 L1320 0 L1180 60 L1140 300 L1200 380 L1160 900 Z" />
+        </g>
+        <g class="buste">
+          <path class="cape-sil" d="M800 210 C 700 210 650 290 650 380 C 640 460 600 520 520 560 L 250 690 L 230 720 L 470 690 L 560 680 L 520 900 L 1080 900 L 1040 680 L 1130 690 L 1370 720 L 1350 690 L 1080 560 C 1000 520 960 460 950 380 C 950 290 900 210 800 210 Z" />
+          <path class="masque-sil" d="M800 300 C 750 300 728 336 730 380 L 736 450 C 745 490 770 510 800 514 C 830 510 855 490 864 450 L 870 380 C 872 336 850 300 800 300 Z" />
+          <path class="fente" d="M748 392 L 790 400" /><path class="fente" d="M852 392 L 810 400" />
+          <circle class="medaillon" cx="870" cy="600" r="26" />
+        </g>
+      </svg>
+      <div class="d-grain"></div>
+    </div>
+    <div class="d-bandes"><i></i><i></i></div>
+    <p class="d-sub"><span class="l1">« Ce site me répond, »</span><span class="l2">« car je suis <b>Doom</b>. »</span></p>
+    <div class="d-flash"></div>
+  </div>
+
   <!-- Retour : contre-mesure, extinction et rallumage cathodique -->
   <div class="dv dv-r">
     <div class="r-line"></div>
@@ -51,7 +91,7 @@ const img = (n: string) => `${base}/doom-ref/${n}.webp`;
 <button class="doom-back doom-only" type="button" data-doom-stop>Rendre le contrôle</button>
 
 <script>
-  type V = 'a' | 'c';
+  type V = 'a' | 'c' | 'd' | 'e';
   const root = document.documentElement;
   const layer = document.getElementById('doom')!;
   const originaux = new Map<Element, string>();
@@ -96,6 +136,7 @@ const img = (n: string) => `${base}/doom-ref/${n}.webp`;
     timers.forEach(clearTimeout);
     timers = [];
     layer.classList.remove('leaving');
+    clip.pause();
     root.classList.remove('doom-on', 'doom-glitch', 'doom-dim', 'crt-off', 'crt-on', 'doom-reboot');
     delete root.dataset.doom;
   }
@@ -105,16 +146,18 @@ const img = (n: string) => `${base}/doom-ref/${n}.webp`;
     busy = true;
     reset();
     layer.hidden = false;
-    root.dataset.doom = v;
+    root.dataset.doom = v === 'e' ? 'd' : v;
     root.classList.add('doom-on');
     if (v === 'a') {
       root.classList.add('doom-glitch');
       typer(layer.querySelector('.dv-a h2')!, 3200);
+    } else if (v === 'd' || v === 'e') {
+      proclamer(v === 'd' && clipOk);
     } else {
       root.classList.add('doom-dim');
       document.querySelectorAll('main h1, main h2, main h3').forEach((el, i) => later(i * 60, () => scramble(el, 'DOOM')));
     }
-    const revele = v === 'a' ? 6400 : 6000;
+    const revele = v === 'a' ? 6400 : v === 'c' ? 6000 : 4600;
     // sous le calque : le site passe au thème Doom
     later(revele, () => {
       restaurer();
@@ -155,6 +198,76 @@ const img = (n: string) => `${base}/doom-ref/${n}.webp`;
     });
   }
 
+  /* Version D : vrai extrait si le fichier local existe (maquette / clé USB),
+     sinon séquence recréée avec un son de synthèse original. */
+  const clip = layer.querySelector<HTMLVideoElement>('.d-clip')!;
+  let clipOk = false;
+  clip.addEventListener('loadeddata', () => (clipOk = true));
+  clip.addEventListener('error', () => (clipOk = false));
+
+  function proclamer(avecClip: boolean) {
+    layer.classList.toggle('d-avec-clip', avecClip);
+    if (avecClip) {
+      clip.currentTime = 0;
+      clip.play().catch(() => {});
+    } else {
+      sonDeSynthese();
+    }
+  }
+
+  function sonDeSynthese() {
+    let ctx: AudioContext;
+    try {
+      ctx = new AudioContext();
+    } catch {
+      return;
+    }
+    const t0 = ctx.currentTime;
+    const sortie = ctx.createGain();
+    sortie.gain.value = 0.5;
+    sortie.connect(ctx.destination);
+    // nappe grave qui monte
+    const filtre = ctx.createBiquadFilter();
+    filtre.type = 'lowpass';
+    filtre.frequency.setValueAtTime(120, t0);
+    filtre.frequency.linearRampToValueAtTime(900, t0 + 3.8);
+    const nappe = ctx.createGain();
+    nappe.gain.setValueAtTime(0, t0);
+    nappe.gain.linearRampToValueAtTime(0.35, t0 + 1.2);
+    nappe.gain.linearRampToValueAtTime(0.5, t0 + 3.8);
+    nappe.gain.linearRampToValueAtTime(0, t0 + 4.1);
+    filtre.connect(nappe).connect(sortie);
+    for (const f of [55, 55.6, 82.4, 110.3]) {
+      const o = ctx.createOscillator();
+      o.type = 'sawtooth';
+      o.frequency.value = f;
+      o.connect(filtre);
+      o.start(t0);
+      o.stop(t0 + 4.2);
+    }
+    // impact sur « Doom »
+    const ti = t0 + 4;
+    const boum = ctx.createOscillator();
+    const gb = ctx.createGain();
+    boum.frequency.setValueAtTime(90, ti);
+    boum.frequency.exponentialRampToValueAtTime(28, ti + 1.4);
+    gb.gain.setValueAtTime(0.9, ti);
+    gb.gain.exponentialRampToValueAtTime(0.001, ti + 1.8);
+    boum.connect(gb).connect(sortie);
+    boum.start(ti);
+    boum.stop(ti + 1.9);
+    const n = ctx.createBuffer(1, ctx.sampleRate * 0.8, ctx.sampleRate);
+    const d = n.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
+    const bruit = ctx.createBufferSource();
+    bruit.buffer = n;
+    const gn = ctx.createGain();
+    gn.gain.value = 0.5;
+    bruit.connect(gn).connect(sortie);
+    bruit.start(ti);
+    setTimeout(() => ctx.close(), 6500);
+  }
+
   // Thème choisi par le visiteur (rétabli au retour)
   const themeVisiteur = () => {
     let t = null;
@@ -166,8 +279,9 @@ const img = (n: string) => `${base}/doom-ref/${n}.webp`;
 
   const tirage = (): V => {
     const q = new URLSearchParams(location.search).get('doom');
-    if (q === 'a' || q === 'c') return q;
-    return Math.random() < 0.5 ? 'a' : 'c';
+    if (q === 'a' || q === 'c' || q === 'd' || q === 'e') return q;
+    const pool: V[] = ['a', 'c', 'd'];
+    return pool[(Math.random() * pool.length) | 0];
   };
 
   document.querySelectorAll('[data-doom-start]').forEach((b) => b.addEventListener('click', () => start(tirage())));
@@ -515,6 +629,205 @@ const img = (n: string) => `${base}/doom-ref/${n}.webp`;
   html.doom-on[data-doom='c'] .c-seal { animation: c-seal 0.4s 4.4s cubic-bezier(0.5, 0, 0.6, 1.4) forwards; }
   @keyframes c-seal {
     to { opacity: 1; transform: rotate(-12deg); }
+  }
+
+
+  /* ── D : la proclamation ────────────────── */
+  html[data-doom='d'] #doom .dv-d {
+    display: block;
+    background: #000;
+  }
+  .dv-d .d-clip {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+  #doom.d-avec-clip .d-clip {
+    display: block;
+  }
+  #doom.d-avec-clip .d-scene {
+    display: none;
+  }
+  .dv-d .d-scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0;
+  }
+  html.doom-on[data-doom='d'] .d-scene {
+    animation: in 0.8s 0.3s forwards;
+  }
+  .d-ciel {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 30% 26% at 55% 12%, #fff6dc 0%, #ffc978 25%, rgba(230, 140, 60, 0.5) 55%, transparent 80%),
+      radial-gradient(ellipse 80% 50% at 30% 30%, rgba(120, 70, 40, 0.6), transparent 70%),
+      linear-gradient(180deg, #3b2a20 0%, #6b4a32 38%, #2a211b 70%, #120f0d 100%);
+  }
+  .d-rayons {
+    position: absolute;
+    left: 55%;
+    top: 12%;
+    width: 240vmax;
+    height: 240vmax;
+    translate: -50% -50%;
+    background: repeating-conic-gradient(from 0deg, rgba(255, 220, 160, 0.12) 0 3deg, transparent 3deg 11deg);
+    mask-image: radial-gradient(circle, #000 0, transparent 45%);
+    -webkit-mask-image: radial-gradient(circle, #000 0, transparent 45%);
+    animation: rayons 12s linear infinite;
+  }
+  @keyframes rayons {
+    to { rotate: 20deg; }
+  }
+  .d-scene svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .d-scene .colosses path {
+    fill: #17120f;
+  }
+  .d-scene .flou {
+    filter: blur(6px);
+    opacity: 0.85;
+  }
+  .d-scene .sol {
+    fill: #1a1411;
+  }
+  .d-scene .silhouette path {
+    fill: #050404;
+  }
+  .d-scene .poussiere {
+    fill: rgba(150, 110, 80, 0.25);
+    filter: blur(14px);
+  }
+  .d-wide {
+    transform-origin: 50% 85%;
+  }
+  html.doom-on[data-doom='d'] .d-wide {
+    animation: d-push 2.2s 0.3s linear forwards, out 0.01s 2.5s forwards;
+  }
+  @keyframes d-push {
+    from { transform: scale(1); }
+    to { transform: scale(1.12); }
+  }
+  .d-close {
+    opacity: 0;
+    transform-origin: 50% 100%;
+  }
+  html.doom-on[data-doom='d'] .d-close {
+    animation: in 0.01s 2.5s forwards, d-push 2s 2.5s linear forwards;
+  }
+  .d-close .cape-sil {
+    fill: #060505;
+    stroke: rgba(255, 190, 110, 0.55);
+    stroke-width: 3;
+  }
+  .d-close .masque-sil {
+    fill: #2c2f33;
+    stroke: rgba(255, 200, 130, 0.7);
+    stroke-width: 2;
+  }
+  .d-close .fente {
+    stroke: #8ee05a;
+    stroke-width: 5;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 6px #8ee05a);
+    opacity: 0.3;
+  }
+  html.doom-on[data-doom='d'] .d-close .fente {
+    animation: in 0.3s 3.4s forwards;
+  }
+  .d-close .medaillon {
+    fill: #8d8f8a;
+    stroke: #000;
+    stroke-width: 4;
+  }
+  .d-grain {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle, rgba(255, 255, 255, 0.06) 1px, transparent 1.6px) 0 0 / 4px 4px,
+      radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.75) 100%);
+    mix-blend-mode: overlay;
+  }
+  .d-bandes i {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 12vh;
+    background: #000;
+    z-index: 2;
+  }
+  .d-bandes i:first-child { top: 0; transform: translateY(-100%); }
+  .d-bandes i:last-child { bottom: 0; transform: translateY(100%); }
+  html.doom-on[data-doom='d'] .d-bandes i {
+    animation: d-bande 0.5s cubic-bezier(0.3, 0, 0.2, 1) forwards;
+  }
+  @keyframes d-bande {
+    to { transform: none; }
+  }
+  .dv-d .d-sub {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(12vh + 1.4rem);
+    z-index: 3;
+    margin: 0;
+    text-align: center;
+    font: 500 clamp(1.1rem, 2.4vw, 1.7rem) var(--font-body, sans-serif);
+    color: #f3efe6;
+    text-shadow: 0 2px 6px #000, 0 0 2px #000;
+  }
+  .dv-d .d-sub span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+  }
+  .dv-d .d-sub b {
+    font: 900 1.25em var(--font-display);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #8ee05a;
+    text-shadow: 0 0 14px rgba(142, 224, 90, 0.7), 0 2px 4px #000;
+  }
+  html.doom-on[data-doom='d'] .d-sub .l1 { animation: in 0.25s 0.7s forwards, out 0.2s 2.3s forwards; }
+  html.doom-on[data-doom='d'] .d-sub .l2 { animation: in 0.25s 2.6s forwards; }
+  .dv-d .d-flash {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: radial-gradient(circle at 50% 45%, #f4ffe9, #8ee05a 40%, #2f6b34 80%);
+    opacity: 0;
+  }
+  html.doom-on[data-doom='d'] .d-flash {
+    animation: d-flash 0.7s 4s ease-out forwards;
+  }
+  @keyframes d-flash {
+    0% { opacity: 0; }
+    15% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  html.doom-on[data-doom='d'] .dv-d .d-scene,
+  html.doom-on[data-doom='d'] .dv-d .d-clip {
+    animation-fill-mode: forwards;
+  }
+  html.doom-on[data-doom='d'] .dv-d {
+    animation: d-secousse 0.4s 4s steps(6);
+  }
+  @keyframes d-secousse {
+    0%, 100% { transform: none; }
+    20% { transform: translate(-8px, 4px); }
+    40% { transform: translate(7px, -5px); }
+    60% { transform: translate(-5px, -3px); }
+    80% { transform: translate(4px, 5px); }
   }
 
   @media (max-width: 700px) {
