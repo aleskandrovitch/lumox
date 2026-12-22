@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
-    "build": "astro build && node scripts/nettoyer-pdf.mjs dist",
+    "build": "astro build && node scripts/nettoyer-pdf.mjs dist && node scripts/version-cle.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
@@ -20,6 +20,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/node": "^22.20.8",
+    "fflate": "^0.8.4",
     "pdf-lib": "^1.17.1",
     "typescript": "^6.0.3",
     "unpdf": "^3.1.0"

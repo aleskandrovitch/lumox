@@ -8,7 +8,7 @@ Site statique fait avec [Astro](https://astro.build), publié sur GitHub Pages :
 ```bash
 npm install
 npm run dev      # http://localhost:4321/lumox/
-npm run build    # génère dist/
+npm run build    # génère dist/ (site en ligne) et cle-usb/ (version clé USB)
 ```
 
 ## Où modifier quoi
@@ -73,6 +73,20 @@ Compétences se mettent à jour toutes seules ; une sous-compétence non couvert
 
 Le workflow `.github/workflows/deploy.yml` construit et publie le site à chaque push sur `main`.
 À faire une seule fois : *Settings → Pages → Build and deployment → Source : GitHub Actions*.
+
+## Version clé USB
+
+Une copie complète du site, PDF compris, qui s'ouvre par double-clic, sans internet ni installation : le secours pour le jour de l'oral.
+Elle est refaite à chaque publication à partir du même contenu, il n'y a rien à maintenir en double.
+
+1. Télécharger **https://aleskandrovitch.github.io/lumox/portfolio-cle-usb.zip** (ou lancer `npm run build` et prendre le dossier `cle-usb/`).
+2. Clic droit sur le `.zip`, « Extraire tout », puis copier le dossier extrait sur la clé.
+3. Sur la clé, double-cliquer sur `OUVRIR-LE-PORTFOLIO.html`.
+
+La clé ne se met pas à jour toute seule : refaire ces étapes après chaque changement du site, et une dernière fois avant l'oral.
+La date de génération est dans `LISEZ-MOI.txt`.
+
+`scripts/version-cle.mjs` fait la conversion et bloque la construction si un lien interne est cassé.
 
 ## Travailler avec Claude Code
 
