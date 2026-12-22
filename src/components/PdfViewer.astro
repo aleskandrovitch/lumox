@@ -30,9 +30,6 @@ const premier = documents[0];
       )}
       <div class="frame">
         <iframe src={`${premier.url}#view=FitH`} title={premier.titre} loading="lazy" />
-        <p class="mobile-note mono muted">
-          L’aperçu intégré n’est pas disponible sur tous les mobiles : utilisez « Ouvrir ».
-        </p>
       </div>
       <div class="toolbar">
         <span class="mono muted current">{premier.titre}</span>
@@ -130,11 +127,6 @@ const premier = documents[0];
     border: 0;
     background: #fff;
   }
-  .mobile-note {
-    display: none;
-    margin: 0;
-    padding: 0.75rem 1rem;
-  }
   .toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -144,12 +136,13 @@ const premier = documents[0];
     padding: 1rem 1.25rem;
     border-top: 1px solid var(--line);
   }
-  @media (max-width: 700px) {
-    iframe {
-      height: 60vh;
+  /* Les mobiles n'affichent que la 1re page d'un PDF intégré : on garde les boutons */
+  @media (max-width: 700px), (hover: none) and (pointer: coarse) {
+    .frame {
+      display: none;
     }
-    .mobile-note {
-      display: block;
+    .toolbar {
+      border-top: 0;
     }
   }
 </style>

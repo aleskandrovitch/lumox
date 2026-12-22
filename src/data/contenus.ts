@@ -1,7 +1,15 @@
 import type { MarkdownInstance } from 'astro';
 
+// Schéma d'architecture : une chaîne de machines, de gauche à droite.
+// `lien` décrit la flèche qui mène à la machine suivante.
+export interface Schema {
+  legende: string;
+  noeuds: { nom: string; role: string; services?: string[]; zone?: string; lien?: { texte: string; port?: string } }[];
+}
+
 export interface Realisation {
   titre: string;
+  court?: string; // nom court, pour l'accueil
   resume: string;
   contexte: 'Formation' | 'Alternance' | 'Personnel';
   periode: string;
@@ -9,6 +17,8 @@ export interface Realisation {
   outils: string[];
   exemple?: boolean;
   ordre?: number;
+  enBref?: { besoin: string; solution: string; resultat: string }; // une phrase chacun
+  schema?: Schema;
 }
 
 export interface Veille {

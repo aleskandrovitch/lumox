@@ -2,21 +2,23 @@
 import Base from '../layouts/Base.astro';
 import RealisationCard from '../components/RealisationCard.astro';
 import Win from '../components/Win.astro';
-import { profil, documents } from '../data/profil';
+import { profil } from '../data/profil';
 import { blocs } from '../data/competences';
 import { getRealisations } from '../data/contenus';
+import { projet } from '../data/parcours';
 import { url } from '../data/url';
-import { alternanceRenseignee } from '../data/alternance';
+import { alternance, alternanceRenseignee } from '../data/alternance';
 
 const realisations = getRealisations().slice(0, 3);
 
+// Les accès directs du jury : chaque case donne déjà l'essentiel.
 const acces = [
-  { href: 'synthese', titre: 'Tableau de synthèse', texte: 'Le document officiel qui relie chaque réalisation aux compétences.', cmd: 'synthese/' },
-  { href: 'realisations', titre: 'Réalisations professionnelles', texte: 'Les projets menés en formation et en entreprise, documentés.', cmd: 'realisations/' },
-  { href: 'veille', titre: 'Veille technologique', texte: 'Mon sujet de veille, ma méthode et mes synthèses.', cmd: 'veille/' },
-  alternanceRenseignee
-    ? { href: 'alternance', titre: 'Alternance', texte: 'L’entreprise, son système d’information, mes missions.', cmd: 'alternance/' }
-    : { href: 'competences', titre: 'Compétences', texte: 'Les compétences du bloc 1 et leur couverture par mes réalisations.', cmd: 'competences/' },
+  ...(alternanceRenseignee
+    ? [{ href: 'alternance', titre: 'Alternance', info: alternance.entreprise, texte: alternance.client && `Client : ${alternance.client}` }]
+    : []),
+  { href: 'realisations', titre: 'Réalisations', info: realisations[0]?.frontmatter.court ?? realisations[0]?.frontmatter.titre, texte: 'Besoin, solution et résultat en bref' },
+  { href: 'synthese', titre: 'Synthèse', info: 'Tableau des compétences', texte: 'Bloc 1, relié à mes réalisations' },
+  { href: 'veille', titre: 'Veille', info: 'IA et cybersécurité', texte: 'Mon sujet, ma méthode, mes sources' },
 ];
 ---
 
@@ -40,35 +42,34 @@ const acces = [
 
     <div class="wrap hero-grid">
       <div class="intro">
-        <pre class="boot crt" aria-hidden="true"><span>LUMOX/OS v2.7 — (c) {new Date().getFullYear()}</span>
-<span>MEM TEST ......... 640K OK</span>
-<span>NET  eth0 ........ <b class="glow">LINK UP</b></span>
-<span>LOAD portfolio.sys</span></pre>
-        <p class="eyebrow">portfolio · bts sio · option sisr</p>
+        <pre class="boot crt" aria-hidden="true"><span>LUMOX/OS v2.7 ... <b class="glow">LINK UP</b></span></pre>
         <h1>
           {profil.prenom}<span class="cursor" aria-hidden="true"></span><br />
           <span class="sub">Systèmes, réseaux <em>&amp;</em> cybersécurité.</span>
         </h1>
         <p class="lead">{profil.accroche}</p>
-        <div class="actions">
-          <a class="btn" href={url('realisations')}>Voir mes réalisations <span class="arrow">→</span></a>
-          <a class="btn ghost" href={url('synthese')}>Tableau de synthèse</a>
-        </div>
       </div>
 
       <Win as="aside" class="status" title="FICHE.SYS" meta="1/1" aria-label="Fiche résumé">
-        <div class="status-head mono">
-          <span class="led" aria-hidden="true"></span> status: <strong class="glow">en ligne</strong>
-        </div>
         <dl class="kv">
-          <dt>formation</dt><dd>BTS SIO — SISR, en alternance</dd>
+          <dt>formation</dt><dd>BTS SIO, option SISR</dd>
           <dt>promotion</dt><dd>{profil.promotion}</dd>
           <dt>établissement</dt><dd>{profil.ecole}</dd>
-          <dt>localisation</dt><dd>{profil.localisation}</dd>
-          <dt>statut</dt><dd>{profil.disponibilite}</dd>
+          {alternanceRenseignee && (<><dt>alternance</dt><dd>{alternance.entreprise}{alternance.client && `, pour ${alternance.client}`}</dd></>)}
+          {projet && (<><dt>projet</dt><dd>Me spécialiser en cybersécurité</dd></>)}
         </dl>
         <a class="mono status-link" href={url('contact')}>$ contact --cv <span aria-hidden="true">↗</span></a>
       </Win>
+
+      <nav class="acces" aria-label="Accès directs">
+        {acces.map((a) => (
+          <a class="card acces-item" href={url(a.href)}>
+            <h2>{a.titre} <span class="go" aria-hidden="true">→</span></h2>
+            <p class="info">{a.info}</p>
+            {a.texte && <p class="muted">{a.texte}</p>}
+          </a>
+        ))}
+      </nav>
     </div>
   </section>
 
@@ -76,28 +77,6 @@ const acces = [
     <div class="wrap">
       <div class="section-title">
         <span class="num">01</span>
-        <h2>Dossier d’examen</h2>
-        <p>Tout ce qu’il faut pour les épreuves du BTS SIO, au même endroit.</p>
-      </div>
-      <div class="grid acces">
-        {
-          acces.map((a) => (
-            <a class="card acces-item" href={url(a.href)}>
-              <span class="mono muted">{a.cmd}</span>
-              <h3>{a.titre}</h3>
-              <p class="muted">{a.texte}</p>
-              <span class="go" aria-hidden="true">→</span>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-title">
-        <span class="num">02</span>
         <h2>Réalisations récentes</h2>
         <p>Chaque réalisation est rattachée aux compétences du référentiel.</p>
       </div>
@@ -111,7 +90,7 @@ const acces = [
   <section class="section">
     <div class="wrap">
       <div class="section-title">
-        <span class="num">03</span>
+        <span class="num">02</span>
         <h2>Compétences du bloc 1</h2>
         <p>Les six compétences évaluées, couvertes par mes réalisations.</p>
       </div>
@@ -137,7 +116,7 @@ const acces = [
     position: relative;
     overflow: hidden;
     border-bottom: 1px solid var(--line);
-    background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 14%, transparent) 1px, transparent 0);
+    background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 8%, transparent) 1px, transparent 0);
     background-size: 26px 26px;
   }
   .floor {
@@ -211,12 +190,13 @@ const acces = [
     position: relative;
     display: grid;
     grid-template-columns: 1.4fr 1fr;
-    gap: clamp(2rem, 5vw, 4rem);
-    align-items: end;
-    padding-block: clamp(4rem, 11vw, 8rem) clamp(3rem, 7vw, 5rem);
+    gap: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 4vw, 3.5rem);
+    align-items: center;
+    padding-block: clamp(1.25rem, 3.5vw, 2.75rem) clamp(1.75rem, 4vw, 3rem);
   }
   h1 {
-    margin-top: 1.25rem;
+    font-size: clamp(2.6rem, 6vw, 4.5rem);
+    margin-bottom: 0.35em;
   }
   h1 .cursor {
     width: 0.42em;
@@ -225,7 +205,7 @@ const acces = [
     vertical-align: 0;
   }
   .boot {
-    margin: 0 0 1.75rem;
+    margin: 0 0 0.6rem;
     font-size: 1.15rem;
     line-height: 1.25;
     color: var(--muted);
@@ -237,9 +217,6 @@ const acces = [
     animation: bootline 0.01s forwards;
   }
   .boot span:nth-child(1) { animation-delay: 0.1s; }
-  .boot span:nth-child(2) { animation-delay: 0.45s; }
-  .boot span:nth-child(3) { animation-delay: 0.8s; }
-  .boot span:nth-child(4) { animation-delay: 1.1s; }
   .boot b {
     font-weight: 400;
   }
@@ -263,39 +240,14 @@ const acces = [
   .lead {
     font-size: 1.15rem;
     max-width: 52ch;
-    color: var(--muted);
-    margin-bottom: 2rem;
+    color: color-mix(in srgb, var(--ink) 80%, var(--bg));
+    margin-bottom: 0;
   }
   .status {
     background: color-mix(in srgb, var(--surface) 92%, transparent);
     backdrop-filter: blur(6px);
     box-shadow: var(--shadow);
     border-color: var(--ink);
-  }
-  .status-head {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding-bottom: 1rem;
-    margin-bottom: 1.1rem;
-    border-bottom: 1px dashed var(--line);
-    color: var(--muted);
-  }
-  .status-head strong {
-    color: var(--accent);
-    font-weight: 500;
-  }
-  .led {
-    width: 8px;
-    height: 8px;
-    background: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft), var(--glow);
-    animation: blink 2.4s ease-in-out infinite;
-  }
-  @keyframes blink {
-    50% {
-      opacity: 0.35;
-    }
   }
   .status .kv dd {
     font-size: 0.95rem;
@@ -307,15 +259,32 @@ const acces = [
     color: var(--accent);
   }
   .acces {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1rem;
   }
-  .acces-item h3 {
-    margin: 2.25rem 0 0.4rem;
+  .acces-item {
+    padding: 1.1rem 1.2rem;
+  }
+  .acces-item h2 {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.15rem;
+    margin: 0 0 0.6rem;
+  }
+  .acces-item .go {
+    position: static;
   }
   .acces-item p {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
+    line-height: 1.4;
     margin: 0;
-    padding-right: 1.5rem;
+  }
+  .acces-item .info {
+    color: var(--accent);
+    font-weight: 500;
+    font-size: 1rem;
   }
   .go {
     position: absolute;
@@ -373,7 +342,29 @@ const acces = [
   }
   @media (max-width: 860px) {
     .hero-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    /* Sur mobile, les accès directs passent avant la fiche */
+    .status {
+      order: 2;
+    }
+    .acces {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+    .acces-item {
+      padding: 0.8rem 0.85rem;
+    }
+    .acces-item h2 {
+      font-size: 1rem;
+      font-stretch: 100%;
+    }
+    .acces-item .muted {
+      display: none;
+    }
+    .lead {
+      font-size: 1rem;
+      line-height: 1.5;
     }
     .topo {
       width: 100%;

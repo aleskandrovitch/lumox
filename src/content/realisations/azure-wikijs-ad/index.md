@@ -1,11 +1,31 @@
 ---
 titre: "Wiki.js sur Azure avec authentification Active Directory"
+court: "Wiki.js sur Azure"
 resume: "Déploiement d'un wiki de documentation sur Microsoft Azure (PoC), accès réservé aux comptes de l'annuaire AD, droits par groupe et double authentification."
 contexte: "Formation"
 periode: "Décembre 2026"
 competences: ["C1.3", "C4.1", "C5.1", "C5.2"]
 outils: ["Microsoft Azure", "Rocky Linux 9", "Wiki.js", "MariaDB", "Redis", "Windows Server 2025", "AD DS", "LDAP", "SELinux"]
 ordre: 1
+enBref:
+  besoin: "Une documentation technique éparpillée (Google Drive, partage NFS, Teams, papier) et sans versionnage."
+  solution: "Un wiki Wiki.js hébergé sur Azure, où chacun se connecte avec son compte Active Directory."
+  resultat: "Un wiki opérationnel : connexion par compte AD, droits par groupe et double authentification."
+schema:
+  legende: "L’utilisateur ouvre le wiki, qui vérifie son compte auprès de l’annuaire."
+  noeuds:
+    - nom: "Utilisateur"
+      role: "navigateur web"
+      lien: { texte: "ouvre le wiki", port: "TCP 3000" }
+    - nom: "Serveur wiki"
+      role: "Rocky Linux 9"
+      services: ["Wiki.js", "MariaDB", "Redis"]
+      zone: "Microsoft Azure"
+      lien: { texte: "vérifie le compte", port: "LDAP 389" }
+    - nom: "Contrôleur de domaine"
+      role: "Windows Server 2025"
+      services: ["AD DS", "DNS"]
+      zone: "Microsoft Azure"
 ---
 
 ## Contexte
