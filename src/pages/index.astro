@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import RealisationCard from '../components/RealisationCard.astro';
 import Win from '../components/Win.astro';
 import { profil } from '../data/profil';
-import { blocs } from '../data/competences';
+import { blocs, couvre } from '../data/competences';
 import { getRealisations } from '../data/contenus';
 import { projet } from '../data/parcours';
 import { url } from '../data/url';
@@ -27,15 +27,21 @@ const caseRealisations =
     ? { info: `${toutes.length} projets`, texte: repartition }
     : { info: toutes[0]?.frontmatter.court ?? toutes[0]?.frontmatter.titre, texte: 'Besoin, solution et résultat en bref' };
 
-// Les accès directs du jury : chaque case donne déjà l'essentiel.
+// Les accès directs : chaque case donne déjà l'essentiel.
 const acces = [
+  { href: 'realisations', titre: 'Réalisations', ...caseRealisations },
+  { href: 'competences', titre: 'Compétences', info: `${blocs.length} domaines`, texte: 'Reliés aux projets qui les illustrent' },
   ...(alternanceRenseignee
     ? [{ href: 'alternance', titre: 'Alternance', info: alternance.entreprise, texte: alternance.client && `Client : ${alternance.client}` }]
     : []),
-  { href: 'realisations', titre: 'Réalisations', ...caseRealisations },
-  { href: 'synthese', titre: 'Synthèse', info: 'Tableau des compétences', texte: 'Bloc 1, relié à mes réalisations' },
   { href: 'veille', titre: 'Veille', info: 'IA et cybersécurité', texte: 'Mon sujet, ma méthode, mes sources' },
 ];
+
+// Les projets qui illustrent chaque domaine de compétences
+const domaines = blocs.map((b) => ({
+  ...b,
+  projets: toutes.filter((r) => couvre(r.frontmatter.competences, b.code)).map((r) => r.frontmatter.court ?? r.frontmatter.titre),
+}));
 ---
 
 <Base>
@@ -64,17 +70,20 @@ const acces = [
           <span class="sub">Systèmes, réseaux <em>&amp;</em> cybersécurité.</span>
         </h1>
         <p class="lead">{profil.accroche}</p>
+        <div class="actions">
+          <a class="btn" href={url('realisations')}>Voir mes réalisations <span class="arrow">→</span></a>
+          <a class="btn ghost" href={url('contact')}>Me contacter</a>
+        </div>
       </div>
 
       <Win as="aside" class="status" title="FICHE.SYS" meta="1/1" aria-label="Fiche résumé">
         <dl class="kv">
-          <dt>formation</dt><dd>BTS SIO, option SISR</dd>
+          <dt>formation</dt><dd>BTS SIO, systèmes et réseaux (SISR)</dd>
           <dt>promotion</dt><dd>{profil.promotion}</dd>
           <dt>établissement</dt><dd>{profil.ecole}</dd>
           {alternanceRenseignee && (<><dt>alternance</dt><dd>{alternance.entreprise}{alternance.client && `, pour ${alternance.client}`}</dd></>)}
           {projet && (<><dt>projet</dt><dd>Me spécialiser en cybersécurité</dd></>)}
         </dl>
-        <a class="mono status-link" href={url('contact')}>$ contact --cv <span aria-hidden="true">↗</span></a>
       </Win>
 
       <nav class="acces" aria-label="Accès directs">
@@ -94,7 +103,7 @@ const acces = [
       <div class="section-title">
         <span class="num">01</span>
         <h2>Réalisations récentes</h2>
-        <p>Chaque réalisation est rattachée aux compétences du référentiel.</p>
+        <p>Pour chaque projet : le besoin, ma solution et le résultat.</p>
       </div>
       <div class="grid grid-3">
         {realisations.map((r, i) => <RealisationCard slug={r.slug} data={r.frontmatter} index={i} pdfs={r.documents.length} />)}
@@ -107,16 +116,16 @@ const acces = [
     <div class="wrap">
       <div class="section-title">
         <span class="num">02</span>
-        <h2>Compétences du bloc 1</h2>
-        <p>Les six compétences évaluées, couvertes par mes réalisations.</p>
+        <h2>Compétences</h2>
+        <p>Les grands domaines du métier, et les projets où je les ai mis en pratique.</p>
       </div>
       <ol class="comp-list">
         {
-          blocs.map((b) => (
+          domaines.map((b) => (
             <li>
               <a href={url(`competences#${b.code}`)}>
-                <span class="mono code">{b.code}</span>
                 <span class="t">{b.titre}</span>
+                <span class="projets">{b.projets.slice(0, 2).join(', ')}{b.projets.length > 2 && ` et ${b.projets.length - 2} autres`}</span>
                 <span class="go" aria-hidden="true">→</span>
               </a>
             </li>
@@ -257,7 +266,7 @@ const acces = [
     font-size: 1.15rem;
     max-width: 52ch;
     color: color-mix(in srgb, var(--ink) 80%, var(--bg));
-    margin-bottom: 0;
+    margin-bottom: 1.25rem;
   }
   .status {
     background: color-mix(in srgb, var(--surface) 92%, transparent);
@@ -267,12 +276,6 @@ const acces = [
   }
   .status .kv dd {
     font-size: 0.95rem;
-  }
-  .status-link {
-    display: inline-block;
-    margin-top: 1.25rem;
-    text-decoration: none;
-    color: var(--accent);
   }
   .acces {
     grid-column: 1 / -1;
@@ -327,7 +330,8 @@ const acces = [
   .comp-list a {
     position: relative;
     display: grid;
-    grid-template-columns: 4rem 1fr;
+    grid-template-columns: 1fr auto;
+    gap: 0.2rem 1.5rem;
     align-items: baseline;
     padding: 1.15rem 2.5rem 1.15rem 0;
     border-bottom: 1px solid var(--line);
@@ -338,11 +342,9 @@ const acces = [
     color: var(--ink);
     padding-left: 0.6rem;
   }
-  .comp-list .code {
+  .comp-list .projets {
     color: var(--accent);
-    font-family: var(--font-crt);
-    font-size: 1.35rem;
-    text-shadow: var(--glow);
+    font-size: 0.95rem;
   }
   .comp-list .t {
     font-family: var(--font-display);
@@ -374,6 +376,13 @@ const acces = [
     .acces-item h2 {
       font-size: 1rem;
       font-stretch: 100%;
+    }
+    .comp-list a {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .actions .btn {
+      padding: 0.6rem 0.75rem;
+      font-size: 0.8rem;
     }
     .acces-item .muted {
       display: none;

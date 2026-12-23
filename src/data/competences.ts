@@ -141,8 +141,6 @@ export const toutesSousCompetences = blocs.flatMap((b) => b.details);
 export const couvre = (codes: string[], cible: string) =>
   codes.some((c) => c === cible || (!cible.includes('.') && c.startsWith(cible + '.')));
 
-export const blocsDe = (codes: string[]) => [...new Set(codes.map((c) => c.split('.')[0]))].sort();
-
 // Compétences techniques SISR — niveau sur 4 (notions, pratique guidée, autonomie, maîtrise).
 // Section masquée tant que la liste est vide. Exemple d'entrée :
 // { domaine: 'Systèmes', items: [{ nom: 'Windows Server / Active Directory', niveau: 3 }] }

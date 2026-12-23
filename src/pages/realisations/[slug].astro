@@ -46,10 +46,10 @@ const comps = blocs
       {d.schema && <SchemaReseau schema={d.schema} />}
       <div class="pied">
         <div>
-          <h2 class="label">Compétences du bloc 1</h2>
+          <h2 class="label">Compétences mises en œuvre</h2>
           <ul class="comp">
             {comps.flatMap((c) => (c.subs.length ? c.subs : [{ code: c.code, texte: c.titre }]).map((x) => (
-              <li><a href={url(`competences#${c.code}`)}><span class="mono">{x.code}</span><span>{x.texte}</span></a></li>
+              <li><a href={url(`competences#${c.code}`)}><span>{x.texte}</span> <span class="mono">{x.code}</span></a></li>
             )))}
           </ul>
         </div>
@@ -62,7 +62,7 @@ const comps = blocs
   </section>
 
   <section class="wrap creuser">
-    <h2>Pour creuser</h2>
+    <h2>Le projet en détail</h2>
     <details class="card" open={!d.enBref}>
       <summary>Étapes, tests et problèmes rencontrés</summary>
       <article class="prose"><Content /></article>
@@ -73,6 +73,11 @@ const comps = blocs
       </div>
     )}
   </section>
+
+  <div class="wrap actions suite">
+    <a class="btn ghost" href={url('realisations')}>Toutes mes réalisations</a>
+    <a class="btn ghost" href={url('contact')}>Me contacter</a>
+  </div>
 
   <nav class="wrap pager" aria-label="Autres réalisations">
     {prev ? <a class="card" href={url(`realisations/${prev.slug}`)}><span class="mono muted">← précédente</span><span>{prev.frontmatter.titre}</span></a> : <span />}
@@ -153,21 +158,34 @@ const comps = blocs
   .comp li + li {
     margin-top: 0.35rem;
   }
+  .comp li {
+    padding-left: 1.1rem;
+    position: relative;
+  }
+  .comp li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+  }
   .comp a {
-    display: grid;
-    grid-template-columns: 2.6rem 1fr;
     text-decoration: none;
   }
   .comp .mono {
-    color: var(--accent);
-    line-height: inherit;
-    padding-top: 0.1em;
+    color: var(--muted);
+    font-size: 0.75rem;
   }
   .creuser {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
     padding-block: 3rem;
+  }
+  .suite {
+    padding-bottom: 2rem;
   }
   .creuser > h2 {
     font-size: 1.5rem;

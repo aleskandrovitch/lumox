@@ -1,6 +1,5 @@
 ---
 import { url } from '../data/url';
-import { blocsDe } from '../data/competences';
 interface Props {
   slug: string;
   data: import('../data/contenus').Realisation;
@@ -19,8 +18,7 @@ const { slug, data, index, pdfs = 0 } = Astro.props;
   <p class="muted">{data.resume}</p>
   <div class="bottom">
     <ul class="tags">
-      {blocsDe(data.competences).map((c) => <li class="tag accent">{c}</li>)}
-      {data.outils.slice(0, 3).map((o) => <li class="tag">{o}</li>)}
+      {data.outils.slice(0, 4).map((o) => <li class="tag">{o}</li>)}
     </ul>
     <span class="flags">
       {pdfs > 0 && <span class="pdf mono">PDF×{pdfs}</span>}

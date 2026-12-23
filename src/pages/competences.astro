@@ -11,74 +11,20 @@ const rCode = (r: (typeof realisations)[number]) => `R${String(realisations.inde
 const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => couvre(r.frontmatter.competences, sc.code)));
 ---
 
-<Base title="Compétences" description="Compétences du référentiel BTS SIO et compétences techniques SISR.">
+<Base title="Compétences" description="Mes compétences en administration des systèmes et des réseaux, reliées à mes réalisations.">
   <PageHead
     eyebrow="~/competences"
     title="Compétences"
-    lead="Les compétences du bloc 1 du référentiel BTS SIO, reliées à mes réalisations."
+    lead="Support, déploiement et gestion de services informatiques : chaque compétence renvoie aux projets qui l’illustrent."
   />
 
   <section class="section">
     <div class="wrap">
       <div class="section-title">
         <span class="num">01</span>
-        <h2>Matrice réalisations × compétences</h2>
-        <p>Vue d’ensemble, au format du tableau de synthèse : pour chaque réalisation, le nombre de sous-compétences mobilisées par bloc.</p>
+        <h2>Mes domaines de compétences</h2>
+        <p>Touchez une compétence pour voir les réalisations où je l’ai mise en œuvre.</p>
       </div>
-      <div class="coverage">
-        <span class="crt glow big-n">{couvertes.length}/{toutesSousCompetences.length}</span>
-        <span class="mono muted">sous-compétences couvertes par au moins une réalisation</span>
-        <span class="bar" aria-hidden="true"><i style={`width:${(couvertes.length / toutesSousCompetences.length) * 100}%`} /></span>
-      </div>
-      <div class="table-scroll">
-        <table class="matrix">
-          <thead>
-            <tr>
-              <th scope="col">Réalisation</th>
-              {blocs.map((b) => <th scope="col" class="mono" title={b.titre}>{b.code}</th>)}
-            </tr>
-          </thead>
-          <tbody>
-            {
-              realisations.map((r) => (
-                <tr>
-                  <th scope="row">
-                    <a href={url(`realisations/${r.slug}`)}>{r.frontmatter.titre}</a>
-                  </th>
-                  {blocs.map((b) => (
-                    <td>
-                      {(() => {
-                        const n = b.details.filter((d) => couvre(r.frontmatter.competences, d.code)).length;
-                        const bloc = r.frontmatter.competences.includes(b.code);
-                        return n || bloc ? (
-                          <span class="yes" title={`${n}/${b.details.length} sous-compétences`}>
-                            ● <span class="mono n">{n ? `${n}/${b.details.length}` : ''}</span>
-                          </span>
-                        ) : (
-                          <span class="no" aria-label="non">·</span>
-                        );
-                      })()}
-                    </td>
-                  ))}
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-title">
-        <span class="num">02</span>
-        <h2>Bloc 1 — Support et mise à disposition de services informatiques</h2>
-        <p>Les compétences de la grille d’évaluation officielle, et les réalisations qui les mobilisent.</p>
-      </div>
-      <Win class="transversale" title="COMPETENCE_TRANSVERSALE">
-        <p>{transversale}</p>
-      </Win>
       <div class="grid grid-2">
         {
           blocs.map((b) => (
@@ -95,11 +41,7 @@ const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => 
                           <span class="mono sc">{d.code.split('.')[1]}</span>
                           <span class="t">{d.texte}</span>
                           <span class="refs">
-                            {liees.length ? (
-                              liees.map((r) => <span class="ref mono">{rCode(r)}</span>)
-                            ) : (
-                              <span class="mono todo">à couvrir</span>
-                            )}
+                            {liees.map((r) => <span class="ref mono">{rCode(r)}</span>)}
                           </span>
                         </summary>
                         <div class="linked">
@@ -140,6 +82,60 @@ const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => 
             </article>
           ))
         }
+      </div>
+      <Win class="transversale" title="COMPETENCE_TRANSVERSALE">
+        <p>{transversale}</p>
+      </Win>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title">
+        <span class="num">02</span>
+        <h2>Vue d’ensemble</h2>
+        <p>Pour chaque réalisation, le nombre de compétences du référentiel BTS SIO mises en œuvre par domaine.</p>
+      </div>
+      <div class="coverage">
+        <span class="crt glow big-n">{couvertes.length}/{toutesSousCompetences.length}</span>
+        <span class="mono muted">compétences du référentiel illustrées par une réalisation</span>
+        <span class="bar" aria-hidden="true"><i style={`width:${(couvertes.length / toutesSousCompetences.length) * 100}%`} /></span>
+      </div>
+      <div class="table-scroll">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th scope="col">Réalisation</th>
+              {blocs.map((b) => <th scope="col" class="mono" title={b.titre}>{b.code}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              realisations.map((r) => (
+                <tr>
+                  <th scope="row">
+                    <a href={url(`realisations/${r.slug}`)}>{r.frontmatter.titre}</a>
+                  </th>
+                  {blocs.map((b) => (
+                    <td>
+                      {(() => {
+                        const n = b.details.filter((d) => couvre(r.frontmatter.competences, d.code)).length;
+                        const bloc = r.frontmatter.competences.includes(b.code);
+                        return n || bloc ? (
+                          <span class="yes" title={`${n}/${b.details.length} sous-compétences`}>
+                            ● <span class="mono n">{n ? `${n}/${b.details.length}` : ''}</span>
+                          </span>
+                        ) : (
+                          <span class="no" aria-label="non">·</span>
+                        );
+                      })()}
+                    </td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -260,7 +256,7 @@ const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => 
     box-shadow: var(--glow);
   }
   .transversale {
-    margin-bottom: 1.25rem;
+    margin-top: 1.25rem;
   }
   .transversale p {
     margin: 0;
@@ -365,11 +361,6 @@ const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => 
     text-decoration: none;
   }
 
-  .todo {
-    font-size: 0.68rem;
-    color: var(--warn);
-    white-space: nowrap;
-  }
   .ind-d {
     margin-top: 0.75rem;
     padding-top: 0.75rem;
