@@ -21,7 +21,7 @@ const annee = new Date().getFullYear();
     </a>
   </nav>
   <div class="wrap foot">
-    <p class="mono muted">© {annee} {profil.prenom} · Portfolio BTS SIO SISR</p>
+    <p class="mono muted">© {annee} {profil.prenom} · Portfolio</p>
     <p class="crt muted ready">READY.<span class="cursor" aria-hidden="true"></span></p>
     <ul class="mono">
       <li><a href={profil.github} rel="me noopener">GitHub</a></li>
@@ -37,7 +37,10 @@ const annee = new Date().getFullYear();
     const t = e.target as HTMLElement;
     if (t.closest('input, textarea, select, [contenteditable]')) return;
     if (document.querySelector('dialog[open]')) return;
-    const lien = document.querySelector<HTMLAnchorElement>(`.fkeys a[data-key="${e.key}"]`);
+    // Sur un clavier français, la rangée du haut donne « & é " » sans Maj : on lit la touche physique.
+    const touche = /^Digit([1-8])$/.exec(e.code)?.[1] ?? e.key;
+    if (!/^[1-8]$/.test(touche)) return;
+    const lien = document.querySelector<HTMLAnchorElement>(`.fkeys a[data-key="${touche}"]`);
     if (lien) {
       e.preventDefault();
       lien.click();

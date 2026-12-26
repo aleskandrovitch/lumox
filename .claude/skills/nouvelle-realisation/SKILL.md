@@ -34,6 +34,14 @@ Prends `src/content/realisations/azure-wikijs-ad/` comme modèle de ton et de st
    periode: "Mois AAAA"
    competences: ["C1.3", "C4.1"]
    outils: ["…", "…"]
+   court: "…"              # nom court affiché sur l'accueil
+   enBref:                  # une phrase chacun : le jury a très peu de temps
+     besoin: "…"
+     solution: "…"
+     resultat: "…"
+   schema:                  # facultatif : chaîne de machines, voir azure-wikijs-ad
+     legende: "…"
+     noeuds: [{ nom: "…", role: "…", lien: { texte: "…", port: "TCP 443" } }, { nom: "…", role: "…", zone: "…" }]
    ordre: 2                 # position dans la liste ; regarde les réalisations existantes
    ---
    ```

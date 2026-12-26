@@ -27,17 +27,16 @@ const groupes = ['Alternance', 'Formation', 'Personnel']
     eyebrow="~/realisations"
     title="Réalisations professionnelles"
     lead="Projets menés en formation et en milieu professionnel, chacun documenté : contexte, objectifs, mise en œuvre, tests et documentation."
-  >
-    <div class="actions head-actions">
-      <a class="btn" href={url('synthese')}>Tableau de synthèse <span class="arrow">→</span></a>
-      <a class="btn ghost" href={url('competences')}>Voir la matrice des compétences</a>
-    </div>
-  </PageHead>
+  />
 
   <div class="wrap filterbar" data-filterbar>
     <span class="mono muted">compétence :</span>
     <button type="button" class="tag active" data-f="">toutes</button>
     {blocs.map((b) => <button type="button" class="tag" data-f={b.code} title={b.titre}>{b.code}</button>)}
+    <div class="actions head-actions">
+      <a class="btn ghost" href={url('competences')}>Compétences associées</a>
+      <a class="btn ghost" href={url('synthese')}>Tableau de synthèse</a>
+    </div>
     <p class="mono current" hidden>
       filtre <strong data-code></strong> — <span data-lib></span>
       <button type="button" class="clear" data-f="">[x] effacer</button>
@@ -117,7 +116,7 @@ const groupes = ['Alternance', 'Formation', 'Personnel']
     flex-wrap: wrap;
     align-items: center;
     gap: 0.4rem;
-    padding-top: 2rem;
+    padding-top: 1.25rem;
   }
   .filterbar button.tag {
     cursor: pointer;
@@ -164,6 +163,16 @@ const groupes = ['Alternance', 'Formation', 'Personnel']
     padding-block: 2rem;
   }
   .head-actions {
-    margin-top: 2rem;
+    margin-left: auto;
+  }
+  @media (max-width: 860px) {
+    .head-actions {
+      flex-basis: 100%;
+      margin: 0.6rem 0 0;
+    }
+    .head-actions .btn {
+      padding: 0.6rem 0.75rem;
+      font-size: 0.8rem;
+    }
   }
 </style>

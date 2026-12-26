@@ -33,7 +33,7 @@ const liens = [
           <p class="muted">Disponible sur demande.</p>
         )}
         <hr />
-        <p class="eyebrow">documents d’examen</p>
+        <p class="eyebrow">documents</p>
         <a class="doc" href={url('synthese')}>
           <span class="mono">PDF</span> Tableau de synthèse des réalisations professionnelles <span aria-hidden="true">↗</span>
         </a>
@@ -99,6 +99,13 @@ const liens = [
   }
   .contact li:last-child {
     border-bottom: 0;
+  }
+  /* Sur téléphone, le libellé passe au-dessus : l'e-mail tient sur une ligne */
+  @media (max-width: 560px) {
+    .contact li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.2rem;
+    }
   }
   .contact a {
     font-family: var(--font-display);

@@ -18,7 +18,7 @@ interface Props {
 
 const { title, description = profil.accroche } = Astro.props;
 const nomComplet = `${profil.prenom} ${profil.nom}`.replace(/\s*\[.*?\]/g, '').trim();
-const fullTitle = title ? `${title} · ${nomComplet} — Portfolio` : `${nomComplet} — Portfolio BTS SIO SISR`;
+const fullTitle = title ? `${title} · ${nomComplet} — Portfolio` : `${nomComplet} — Systèmes, réseaux et cybersécurité`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 

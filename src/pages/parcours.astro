@@ -16,7 +16,7 @@ import { parcours, projet } from '../data/parcours';
               <span class="mono when">{p.periode}</span>
               <div class="card">
                 <span class="mono kind">{p.type === 'formation' ? 'formation' : 'expérience'}</span>
-                <h3>{p.titre}</h3>
+                <h2>{p.titre}</h2>
                 {p.lieu && <p class="mono muted lieu">{p.lieu}</p>}
                 {p.texte && <p>{p.texte}</p>}
               </div>
@@ -95,7 +95,8 @@ import { parcours, projet } from '../data/parcours';
     font-size: 0.72rem;
     color: var(--accent);
   }
-  h3 {
+  h2 {
+    font-size: 1.3rem;
     margin: 0.4rem 0 0.25rem;
   }
   .lieu {

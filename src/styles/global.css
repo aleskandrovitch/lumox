@@ -11,11 +11,11 @@
   --ink: #16140f;
   --muted: #5f5a4e;
   --line: #cbc2ad;
-  --accent: #127a50;
+  --accent: #0e6c47;
   --accent-ink: #f6f2e8;
-  --accent-soft: rgba(18, 122, 80, 0.1);
-  --warn: #9a5b00;
-  --warn-soft: rgba(154, 91, 0, 0.1);
+  --accent-soft: rgba(14, 108, 71, 0.1);
+  --warn: #8c5200;
+  --warn-soft: rgba(140, 82, 0, 0.1);
   --glow: none;
   --shadow: 3px 3px 0 var(--ink);
 
@@ -78,17 +78,27 @@ main {
   flex: 1;
 }
 
-/* Balayage cathodique (mode sombre uniquement) */
+/* Balayage cathodique (mode sombre) : derrière le contenu, jamais sur les textes */
 :root[data-theme='dark'] body::after {
   content: '';
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 200;
+  z-index: -1;
   background:
-    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.22) 2px 3px),
+    repeating-linear-gradient(to bottom, transparent 0 2px, rgba(91, 227, 166, 0.035) 2px 3px),
     radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.45) 100%);
-  mix-blend-mode: multiply;
+}
+
+/* … et sur les grands titres, où il ne gêne pas la lecture */
+:root[data-theme='dark'] h1 {
+  background: repeating-linear-gradient(to bottom, var(--ink) 0 2px, color-mix(in srgb, var(--ink) 72%, var(--bg)) 2px 3px);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+:root[data-theme='dark'] h1 .sub {
+  -webkit-text-fill-color: currentColor;
 }
 
 .crt {
@@ -209,18 +219,24 @@ p {
 /* ── Tête de page ─────────────────────────── */
 
 .page-head {
-  padding-block: clamp(3.5rem, 9vw, 6.5rem) clamp(2rem, 5vw, 3rem);
+  padding-block: clamp(1.5rem, 3vw, 2.25rem) clamp(1.25rem, 2.5vw, 1.75rem);
   border-bottom: 1px solid var(--line);
   position: relative;
 }
 
 .page-head .eyebrow {
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.6rem;
+}
+
+/* Titres compacts : le contenu doit se voir dès le premier écran */
+.page-head h1 {
+  font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+  margin-bottom: 0.35em;
 }
 
 .page-head .lead {
-  max-width: 62ch;
-  font-size: 1.2rem;
+  max-width: 75ch;
+  font-size: 1.05rem;
   color: var(--muted);
   margin: 0;
 }
@@ -244,6 +260,10 @@ p {
 
 .section {
   padding-block: clamp(3rem, 7vw, 5rem);
+}
+
+.page-head + .section {
+  padding-top: clamp(1.5rem, 3vw, 2.25rem);
 }
 
 .section + .section {
