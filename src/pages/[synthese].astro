@@ -4,6 +4,11 @@ import PageHead from '../components/PageHead.astro';
 import PdfViewer from '../components/PdfViewer.astro';
 import { documents, documentsPresents } from '../data/profil';
 import { url } from '../data/url';
+
+// La page n'existe que si le tableau officiel est déposé dans public/docs/.
+export function getStaticPaths() {
+  return documentsPresents.tableauSynthese ? [{ params: { synthese: 'synthese' } }] : [];
+}
 ---
 
 <Base title="Tableau de synthèse" description="Tableau de synthèse des réalisations professionnelles — BTS SIO.">
@@ -17,14 +22,10 @@ import { url } from '../data/url';
     </div>
   </PageHead>
   <section class="wrap viewer">
-    {documentsPresents.tableauSynthese ? (
-      <PdfViewer
-        titre="SYNTHESE"
-        documents={[{ titre: 'Tableau de synthèse', fichier: 'tableau-de-synthese.pdf', url: url(documents.tableauSynthese) }]}
-      />
-    ) : (
-      <p class="mono muted">Le document officiel sera ajouté ici. En attendant, la page Compétences relie déjà chaque projet aux compétences.</p>
-    )}
+    <PdfViewer
+      titre="SYNTHESE"
+      documents={[{ titre: 'Tableau de synthèse', fichier: 'tableau-de-synthese.pdf', url: url(documents.tableauSynthese) }]}
+    />
   </section>
 </Base>
 

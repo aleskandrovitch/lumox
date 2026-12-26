@@ -1,6 +1,6 @@
 ---
 name: nouvelle-veille
-description: Ajoute une fiche de veille technologique au portfolio (sujet IA et cybersécurité) à partir d'un article, d'une vidéo ou d'un lien fourni par Alex.
+description: Ajoute une fiche de veille technologique au portfolio (sujet : les risques de sécurité liés à l’IA en entreprise) à partir d'un article, d'une vidéo ou d'un lien fourni par Alex.
 argument-hint: "[lien ou texte de l'article]"
 disable-model-invocation: true
 ---
@@ -30,7 +30,7 @@ Un fichier par information retenue : `src/content/veille/AAAA-MM-<mot-cle>.md` (
    source: "…"                 # nom du média ou de l'organisme
    lien: "https://…"
    pertinence: 2               # 1 utile, 2 importante, 3 essentielle
-   pourquoi: "Une phrase : ce que l'info apporte au sujet IA × cybersécurité."
+   pourquoi: "Une phrase : ce que l'info apporte au sujet IA en entreprise."
    tags: ["…", "…"]
    ---
    ```

@@ -1,10 +1,18 @@
 // Veille technologique — sujet, méthode (entonnoir) et critères.
 export const veille = {
-  sujet: 'L’intelligence artificielle et son impact sur la cybersécurité : nouvelles menaces, nouvelles défenses.',
+  sujet: 'L’IA en entreprise : quand l’outil devient une faille',
   problematique:
-    'L’IA profite-t-elle davantage aux attaquants ou aux défenseurs, et comment un administrateur systèmes et réseaux doit-il adapter ses pratiques ?',
+    'Quels risques l’IA fait-elle entrer dans l’entreprise, et comment un administrateur systèmes et réseaux peut-il les limiter ?',
+
+  // Les trois axes suivis
+  axes: [
+    { titre: 'Fuites de données', texte: 'Données confiées à une IA, outils utilisés sans autorisation.' },
+    { titre: 'Assistants piégés', texte: 'IA manipulées par des instructions cachées dans un document ou un message.' },
+    { titre: 'Attaques dopées à l’IA', texte: 'Deepfakes et hameçonnage plus crédibles, plus faciles à produire.' },
+  ],
+
   pourquoi:
-    'L’IA transforme les deux côtés de la sécurité : hameçonnage et logiciels malveillants générés automatiquement d’un côté, détection d’anomalies et automatisation de la réponse aux incidents de l’autre. C’est un enjeu direct pour un futur administrateur systèmes et réseaux.',
+    'Les outils d’IA entrent dans les entreprises, parfois sans l’accord du service informatique. Ils font gagner du temps, mais ils ouvrent aussi de nouvelles failles. Savoir les repérer et les encadrer est un enjeu direct pour un futur administrateur systèmes et réseaux.',
 
   // L'entonnoir : collecte → curation → publication
   collecte: {
@@ -14,7 +22,7 @@ export const veille = {
   curation: {
     texte: 'Je trie selon des critères précis, puis j’étiquette ce que je garde.',
     criteres: [
-      'Lien direct avec le sujet (IA × cybersécurité)',
+      'Lien direct avec l’un des trois axes',
       'Information récente, pas obsolète',
       'Auteur ou source reconnus et fiables',
       'Apport réel : fait nouveau, chiffre, retour d’expérience',

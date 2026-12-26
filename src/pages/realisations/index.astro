@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import RealisationCard from '../../components/RealisationCard.astro';
 import { getRealisations } from '../../data/contenus';
-import { documents } from '../../data/profil';
+import { documentsPresents } from '../../data/profil';
 import { url } from '../../data/url';
 import { blocs, toutesSousCompetences, couvre } from '../../data/competences';
 
@@ -35,7 +35,7 @@ const groupes = ['Alternance', 'Formation', 'Personnel']
     {blocs.map((b) => <button type="button" class="tag" data-f={b.code} title={b.titre}>{b.code}</button>)}
     <div class="actions head-actions">
       <a class="btn ghost" href={url('competences')}>Compétences associées</a>
-      <a class="btn ghost" href={url('synthese')}>Tableau de synthèse</a>
+      {documentsPresents.tableauSynthese && <a class="btn ghost" href={url('synthese')}>Tableau de synthèse</a>}
     </div>
     <p class="mono current" hidden>
       filtre <strong data-code></strong> — <span data-lib></span>
