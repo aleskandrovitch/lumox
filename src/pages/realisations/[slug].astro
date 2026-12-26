@@ -5,6 +5,7 @@ import { blocs, couvre } from '../../data/competences';
 import { url } from '../../data/url';
 import PdfViewer from '../../components/PdfViewer.astro';
 import Win from '../../components/Win.astro';
+import SchemaReseau from '../../components/SchemaReseau.astro';
 
 export function getStaticPaths() {
   const toutes = getRealisations();
@@ -16,6 +17,7 @@ export function getStaticPaths() {
 
 const { r, index, prev, next } = Astro.props;
 const d = r.frontmatter;
+const num = String(index + 1).padStart(2, '0');
 const Content = r.Content;
 const comps = blocs
   .map((b) => ({ ...b, subs: b.details.filter((x) => couvre(d.competences, x.code)) }))
@@ -23,62 +25,58 @@ const comps = blocs
 ---
 
 <Base title={d.titre} description={d.resume}>
-  <header class="page-head">
+  <header class:list={['page-head', d.enBref && 'court']}>
     <div class="wrap">
-      <p class="eyebrow"><a href={url('realisations')}>~/realisations</a> / R{String(index + 1).padStart(2, '0')}</p>
+      <p class="eyebrow"><a href={url('realisations')}>~/realisations</a> / R{num}</p>
       <h1 class="titre">{d.titre}</h1>
-      <p class="lead">{d.resume}</p>
+      {d.enBref ? <p class="mono muted infos">{d.contexte} · {d.periode}</p> : <p class="lead">{d.resume}</p>}
       {d.exemple && <p class="badge-exemple" style="margin-top:1.25rem">● fiche d’exemple à remplacer</p>}
     </div>
   </header>
 
-  {
-    r.documents.length > 0 && (
-      <section class="wrap docs" id="comptes-rendus">
-        <p class="eyebrow">comptes rendus</p>
-        <PdfViewer documents={r.documents} titre="COMPTES RENDUS" />
-      </section>
-    )
-  }
-
-  <div class="wrap body">
-    <aside class="meta">
-      <Win title={`R${String(index + 1).padStart(2, '0')}.INF`}>
-        <dl class="kv">
-          <dt>contexte</dt><dd>{d.contexte}</dd>
-          <dt>période</dt><dd>{d.periode}</dd>
+  <section class="wrap synthese" aria-label="En bref">
+    <Win class="bref" title={`R${num} · EN BREF`}>
+      {d.enBref && (
+        <dl class="trois">
+          <div><dt>Le besoin</dt><dd>{d.enBref.besoin}</dd></div>
+          <div><dt>Ma solution</dt><dd>{d.enBref.solution}</dd></div>
+          <div class="ok"><dt>Le résultat</dt><dd>{d.enBref.resultat}</dd></div>
         </dl>
-        <p class="mono label">compétences</p>
-        <ul class="comp">
-          {comps.map((c) => (
-            <li>
-              <a href={url(`competences#${c.code}`)}><span class="mono">{c.code}</span> {c.titre}</a>
-              {c.subs.length > 0 && (
-                <ul class="subs">
-                  {c.subs.map((x) => <li><span class="mono">{x.code}</span> {x.texte}</li>)}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ul>
-        <p class="mono label">outils</p>
-        <ul class="tags">{d.outils.map((o) => <li class="tag">{o}</li>)}</ul>
-        {r.documents.length > 0 && (
-          <>
-            <p class="mono label">documents</p>
-            <ul class="docs-list">
-              {r.documents.map((doc) => (
-                <li><a href={doc.url} target="_blank" rel="noopener"><span class="mono">PDF</span> {doc.titre}</a></li>
-              ))}
-            </ul>
-          </>
-        )}
-      </Win>
-    </aside>
+      )}
+      {d.schema && <SchemaReseau schema={d.schema} />}
+      <div class="pied">
+        <div>
+          <h2 class="label">Compétences mises en œuvre</h2>
+          <ul class="comp">
+            {comps.flatMap((c) => (c.subs.length ? c.subs : [{ code: c.code, texte: c.titre }]).map((x) => (
+              <li><a href={url(`competences#${c.code}`)}><span>{x.texte}</span> <span class="mono">{x.code}</span></a></li>
+            )))}
+          </ul>
+        </div>
+        <div>
+          <h2 class="label">Outils</h2>
+          <ul class="tags">{d.outils.map((o) => <li class="tag">{o}</li>)}</ul>
+        </div>
+      </div>
+    </Win>
+  </section>
 
-    <article class="prose">
-      <Content />
-    </article>
+  <section class="wrap creuser">
+    <h2>Le projet en détail</h2>
+    <details class="card" open={!d.enBref}>
+      <summary>Étapes, tests et problèmes rencontrés</summary>
+      <article class="prose"><Content /></article>
+    </details>
+    {r.documents.length > 0 && (
+      <div id="comptes-rendus">
+        <PdfViewer documents={r.documents} titre="COMPTE RENDU" />
+      </div>
+    )}
+  </section>
+
+  <div class="wrap actions suite">
+    <a class="btn ghost" href={url('realisations')}>Toutes mes réalisations</a>
+    <a class="btn ghost" href={url('contact')}>Me contacter</a>
   </div>
 
   <nav class="wrap pager" aria-label="Autres réalisations">
@@ -95,77 +93,116 @@ const comps = blocs
   .eyebrow a {
     text-decoration: none;
   }
-  .body {
-    display: grid;
-    grid-template-columns: 19rem 1fr;
-    gap: clamp(2rem, 5vw, 4rem);
-    padding-block: 3rem;
-    align-items: start;
+  .court {
+    padding-block: clamp(1.5rem, 3.5vw, 2.5rem) clamp(1.25rem, 2.5vw, 1.75rem);
   }
-  .meta :global(.win) {
-    position: sticky;
-    top: 90px;
+  .court .eyebrow {
+    margin-bottom: 0.75rem;
   }
-  .docs {
-    padding-top: 3rem;
+  .court .titre {
+    font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+    max-width: 30ch;
+    margin-bottom: 0.4em;
   }
-  .docs .eyebrow {
-    margin-bottom: 1rem;
-  }
-  .docs-list {
-    list-style: none;
-    padding: 0;
+  .infos {
     margin: 0;
-    font-size: 0.9rem;
   }
-  .docs-list li + li {
-    margin-top: 0.4rem;
+  .synthese {
+    padding-top: 1.5rem;
   }
-  .docs-list a {
-    text-decoration: none;
+  .synthese :global(.win) {
+    border-color: var(--ink);
+    box-shadow: var(--shadow);
   }
-  .docs-list .mono {
-    font-size: 0.65rem;
+  .trois {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 0 0 1.5rem;
+  }
+  .trois dt {
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-stretch: 115%;
+    margin-bottom: 0.3rem;
+  }
+  .trois dd {
+    margin: 0;
+    line-height: 1.5;
+  }
+  .trois .ok dt {
     color: var(--accent);
-    border: 1px solid currentColor;
-    border-radius: 3px;
-    padding: 0 0.25rem;
-    margin-right: 0.3rem;
+  }
+  .pied {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.5rem 2.5rem;
+    margin-top: 1.5rem;
   }
   .label {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-stretch: normal;
+    font-weight: 500;
+    letter-spacing: 0;
     color: var(--muted);
-    margin: 1.5rem 0 0.6rem;
-    font-size: 0.75rem;
+    margin: 0 0 0.6rem;
   }
   .comp {
     list-style: none;
     padding: 0;
     margin: 0;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
+    line-height: 1.45;
   }
   .comp li + li {
-    margin-top: 0.4rem;
+    margin-top: 0.35rem;
+  }
+  .comp li {
+    padding-left: 1.1rem;
+    position: relative;
+  }
+  .comp li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
   }
   .comp a {
     text-decoration: none;
   }
   .comp .mono {
-    color: var(--accent);
-    margin-right: 0.35rem;
+    color: var(--muted);
+    font-size: 0.75rem;
   }
-  .comp > li > a {
+  .creuser {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding-block: 3rem;
+  }
+  .suite {
+    padding-bottom: 2rem;
+  }
+  .creuser > h2 {
+    font-size: 1.5rem;
+    margin: 0;
+  }
+  summary {
+    cursor: pointer;
     font-weight: 500;
   }
-  .comp .subs {
-    list-style: none;
-    padding: 0 0 0 0.75rem;
-    margin: 0.35rem 0 0.6rem;
-    border-left: 1px solid var(--line);
-    font-size: 0.82rem;
-    color: var(--muted);
+  summary::marker {
+    color: var(--accent);
   }
-  .comp .subs li + li {
-    margin-top: 0.25rem;
+  details[open] summary {
+    margin-bottom: 1rem;
+  }
+  .prose > :global(h2:first-child) {
+    margin-top: 0;
   }
   .pager {
     display: grid;
@@ -189,12 +226,13 @@ const comps = blocs
     text-align: right;
   }
   @media (max-width: 860px) {
-    .body,
-    .pager {
-      grid-template-columns: 1fr;
+    .pager,
+    .pied,
+    .trois {
+      grid-template-columns: minmax(0, 1fr);
     }
-    .meta :global(.win) {
-      position: static;
+    .trois {
+      gap: 1rem;
     }
   }
 </style>

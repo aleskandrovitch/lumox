@@ -78,17 +78,27 @@ main {
   flex: 1;
 }
 
-/* Balayage cathodique (mode sombre uniquement) */
+/* Balayage cathodique (mode sombre) : derrière le contenu, jamais sur les textes */
 :root[data-theme='dark'] body::after {
   content: '';
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 200;
+  z-index: -1;
   background:
-    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.22) 2px 3px),
+    repeating-linear-gradient(to bottom, transparent 0 2px, rgba(91, 227, 166, 0.035) 2px 3px),
     radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.45) 100%);
-  mix-blend-mode: multiply;
+}
+
+/* … et sur les grands titres, où il ne gêne pas la lecture */
+:root[data-theme='dark'] h1 {
+  background: repeating-linear-gradient(to bottom, var(--ink) 0 2px, color-mix(in srgb, var(--ink) 72%, var(--bg)) 2px 3px);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+:root[data-theme='dark'] h1 .sub {
+  -webkit-text-fill-color: currentColor;
 }
 
 .crt {
