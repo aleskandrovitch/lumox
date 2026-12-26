@@ -42,7 +42,7 @@ auteurQualite: "chercheur en sécurité"   # réputation, fonction
 source: "Nom du média"
 lien: "https://…"
 pertinence: 3               # 1 utile, 2 importante, 3 essentielle
-pourquoi: "Ce que cette info apporte au sujet IA × cybersécurité."
+pourquoi: "Ce que cette info apporte au sujet IA en entreprise."
 tags: ["IA offensive", "hameçonnage"]
 ---
 

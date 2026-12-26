@@ -11,33 +11,41 @@ const liens = [
     : { label: 'linkedin', valeur: 'profil en cours de création', href: '' },
   { label: 'github', valeur: profil.github.replace(/^https?:\/\//, ''), href: profil.github },
 ].filter((l) => l.valeur);
+
+// Le CV et le tableau n'apparaissent qu'une fois déposés dans public/docs/.
+const avecDocuments = documentsPresents.cv || documentsPresents.tableauSynthese;
+const titre = documentsPresents.cv ? 'CV & contact' : 'Contact';
 ---
 
-<Base title="CV & contact" description="Télécharger mon CV et me contacter.">
-  <PageHead eyebrow="~/contact" title="CV & contact" lead="Pour une opportunité professionnelle ou simplement échanger sur un projet." />
+<Base title={titre} description={documentsPresents.cv ? 'Télécharger mon CV et me contacter.' : 'Me contacter.'}>
+  <PageHead eyebrow="~/contact" title={titre} lead="Pour une opportunité professionnelle ou simplement échanger sur un projet." />
 
   <section class="section">
     <div class="wrap grid grid-2">
-      <div class="card cv">
-        <p class="eyebrow">curriculum vitae</p>
-        <h2>Mon CV</h2>
-        {documentsPresents.cv ? (
-          <>
-            <p class="muted">Version PDF à jour, prête à imprimer.</p>
-            <div class="actions">
-              <a class="btn" href={url(documents.cv)} download>Télécharger le CV <span class="arrow">↓</span></a>
-              <a class="btn ghost" href={url(documents.cv)} target="_blank" rel="noopener">Ouvrir</a>
-            </div>
-          </>
-        ) : (
-          <p class="muted">Disponible sur demande.</p>
-        )}
-        <hr />
-        <p class="eyebrow">documents</p>
-        <a class="doc" href={url('synthese')}>
-          <span class="mono">PDF</span> Tableau de synthèse des réalisations professionnelles <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+      {avecDocuments && (
+        <div class="card cv">
+          {documentsPresents.cv && (
+            <>
+              <p class="eyebrow">curriculum vitae</p>
+              <h2>Mon CV</h2>
+              <p class="muted">Version PDF à jour, prête à imprimer.</p>
+              <div class="actions">
+                <a class="btn" href={url(documents.cv)} download>Télécharger le CV <span class="arrow">↓</span></a>
+                <a class="btn ghost" href={url(documents.cv)} target="_blank" rel="noopener">Ouvrir</a>
+              </div>
+            </>
+          )}
+          {documentsPresents.cv && documentsPresents.tableauSynthese && <hr />}
+          {documentsPresents.tableauSynthese && (
+            <>
+              <p class="eyebrow">documents</p>
+              <a class="doc" href={url('synthese')}>
+                <span class="mono">PDF</span> Tableau de synthèse des réalisations professionnelles <span aria-hidden="true">↗</span>
+              </a>
+            </>
+          )}
+        </div>
+      )}
 
       <div class="card">
         <p class="eyebrow">me contacter</p>

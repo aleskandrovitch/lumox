@@ -1,5 +1,5 @@
 ---
-import { profil, documents, navigation } from '../data/profil';
+import { profil, documentsPresents, navigation } from '../data/profil';
 import { url } from '../data/url';
 const annee = new Date().getFullYear();
 ---
@@ -15,10 +15,12 @@ const annee = new Date().getFullYear();
         </a>
       ))
     }
-    <a href={url('synthese')} data-key="8" aria-keyshortcuts="8">
-      <kbd>8</kbd>
-      <span>Synthèse</span>
-    </a>
+    {documentsPresents.tableauSynthese && (
+      <a href={url('synthese')} data-key="8" aria-keyshortcuts="8">
+        <kbd>8</kbd>
+        <span>Synthèse</span>
+      </a>
+    )}
   </nav>
   <div class="wrap foot">
     <p class="mono muted">© {annee} {profil.prenom} · Portfolio</p>

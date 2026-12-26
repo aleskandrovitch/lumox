@@ -42,5 +42,5 @@ export const navigation = [
   { href: 'realisations', label: 'Réalisations', cmd: 'realisations' },
   ...(alternanceRenseignee ? [{ href: 'alternance', label: 'Alternance', cmd: 'alternance' }] : []),
   { href: 'veille', label: 'Veille', cmd: 'veille' },
-  { href: 'contact', label: 'CV & contact', cmd: 'contact' },
+  { href: 'contact', label: documentsPresents.cv ? 'CV & contact' : 'Contact', cmd: 'contact' },
 ];
