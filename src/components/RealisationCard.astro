@@ -5,8 +5,9 @@ interface Props {
   data: import('../data/contenus').Realisation;
   index: number;
   pdfs?: number;
+  bref?: boolean; // affiche besoin, solution et résultat à la place du résumé
 }
-const { slug, data, index, pdfs = 0 } = Astro.props;
+const { slug, data, index, pdfs = 0, bref = false } = Astro.props;
 ---
 
 <a class="card rcard" href={url(`realisations/${slug}`)}>
@@ -15,7 +16,15 @@ const { slug, data, index, pdfs = 0 } = Astro.props;
     <span class="muted">{data.contexte} · {data.periode}</span>
   </div>
   <h3>{data.titre}</h3>
-  <p class="muted">{data.resume}</p>
+  {bref && data.enBref ? (
+    <dl class="trois">
+      <div><dt>Le besoin</dt><dd>{data.enBref.besoin}</dd></div>
+      <div><dt>Ma solution</dt><dd>{data.enBref.solution}</dd></div>
+      <div><dt>Le résultat</dt><dd>{data.enBref.resultat}</dd></div>
+    </dl>
+  ) : (
+    <p class="muted">{data.resume}</p>
+  )}
   <div class="bottom">
     <ul class="tags">
       {data.outils.slice(0, 4).map((o) => <li class="tag">{o}</li>)}
@@ -66,6 +75,34 @@ const { slug, data, index, pdfs = 0 } = Astro.props;
   p {
     font-size: 0.97rem;
     flex: 1;
+  }
+  /* Trois colonnes si la carte est large, sinon les unes sous les autres */
+  .rcard {
+    container-type: inline-size;
+  }
+  .trois {
+    display: grid;
+    gap: 0.9rem 1.75rem;
+    flex: 1;
+    align-content: start;
+    margin: 0.5rem 0 1.4rem;
+  }
+  @container (min-width: 44rem) {
+    .trois {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .trois dt {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+  .trois dd {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--muted);
   }
   .bottom {
     display: flex;
