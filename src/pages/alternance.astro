@@ -7,13 +7,21 @@ import { getRealisations } from '../data/contenus';
 import { url } from '../data/url';
 
 const enEntreprise = getRealisations().filter((r) => r.frontmatter.contexte === 'Alternance');
+
+// L'introduction n'annonce que ce qui est renseigné.
+const annonce = [a.infrastructure.length > 0 && 'son système d’information', a.missions.length > 0 && 'mes missions'].filter(Boolean);
+const intro = [
+  a.entreprise ? `Je prépare mon BTS en alternance chez ${a.entreprise}.` : 'Je prépare mon BTS en alternance.',
+  annonce.length > 0 && `Cette page présente ${annonce.join(' et ')}.`,
+]
+  .filter(Boolean)
+  .join(' ');
 ---
 
-<Base title="Alternance" description="Mon alternance : l’entreprise, son système d’information et mes missions.">
+<Base title="Alternance" description={intro}>
   <PageHead
-    eyebrow="~/alternance"
     title="Alternance"
-    lead="Je prépare mon BTS en alternance : l’entreprise, son système d’information et les missions qui me sont confiées."
+    lead={intro}
   />
 
   <section class="section">
@@ -85,12 +93,12 @@ const enEntreprise = getRealisations().filter((r) => r.frontmatter.contexte === 
   }
   .kv {
     grid-template-columns: 5.5rem 1fr;
-    font-size: 0.93rem;
+    font-size: var(--t-sm);
   }
   .label {
     color: var(--muted);
     margin: 1.25rem 0 0.5rem;
-    font-size: 0.75rem;
+    font-size: var(--t-xs);
   }
   @media (max-width: 860px) {
     .layout {

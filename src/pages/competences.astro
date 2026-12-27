@@ -13,7 +13,6 @@ const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => 
 
 <Base title="Compétences" description="Mes compétences en administration des systèmes et des réseaux, reliées à mes réalisations.">
   <PageHead
-    eyebrow="~/competences"
     title="Compétences"
     lead="Support, déploiement et gestion de services informatiques : chaque compétence renvoie aux projets qui l’illustrent."
   />
@@ -58,7 +57,7 @@ const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => 
                                 ))}
                               </ul>
                               <a class="mono all" href={url(`realisations#${d.code.replace('.', '-')}`)}>
-                                $ realisations --filtre {d.code} ↗
+                                Voir les réalisations liées à {d.code} →
                               </a>
                             </>
                           ) : (
@@ -70,7 +69,9 @@ const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => 
                   );
                 })}
               </ul>
-              <a class="mono all bloc-all" href={url(`realisations#${b.code}`)}>Voir les réalisations liées à {b.code} →</a>
+              {realisations.some((r) => couvre(r.frontmatter.competences, b.code)) && (
+                <a class="mono all bloc-all" href={url(`realisations#${b.code}`)}>Voir les réalisations liées à {b.code} →</a>
+              )}
               <details class="ind-d">
                 <summary class="mono">Indicateurs de performance ({b.indicateurs.length})</summary>
                 <ul class="ind">
@@ -229,7 +230,7 @@ const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => 
     margin: 0.5rem 0 1rem;
   }
   .n {
-    font-size: 0.7rem;
+    font-size: var(--t-xs);
     color: var(--muted);
   }
   .coverage {
@@ -261,13 +262,13 @@ const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => 
   .transversale p {
     margin: 0;
     font-family: var(--font-display);
-    font-size: 1.15rem;
+    font-size: var(--t-md);
   }
   .subs {
     list-style: none;
     padding: 0;
     margin: 0;
-    font-size: 0.93rem;
+    font-size: var(--t-sm);
   }
   .subs > li {
     border-top: 1px dashed var(--line);
@@ -295,7 +296,7 @@ const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => 
     font-size: 0;
   }
   .sub[open] summary .sc::before {
-    font-size: 0.8rem;
+    font-size: var(--t-xs);
   }
   .linked {
     margin: 0 0 0.75rem 2.2rem;
@@ -303,7 +304,7 @@ const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => 
     background: var(--bg);
     border: 1px solid var(--line);
     border-left: 2px solid var(--accent);
-    font-size: 0.88rem;
+    font-size: var(--t-sm);
   }
   .linked ul {
     list-style: none;
@@ -319,13 +320,13 @@ const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => 
   }
   .linked .mono {
     color: var(--accent);
-    font-size: 0.75rem;
+    font-size: var(--t-xs);
   }
   .linked p {
     margin: 0.15rem 0 0;
   }
   .all {
-    font-size: 0.75rem;
+    font-size: var(--t-xs);
     color: var(--accent);
     text-decoration: none;
   }
@@ -352,7 +353,7 @@ const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => 
     justify-content: flex-end;
   }
   .ref {
-    font-size: 0.68rem;
+    font-size: var(--t-xs);
     padding: 0.05rem 0.35rem;
     border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
     background: var(--accent-soft);
@@ -369,7 +370,7 @@ const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => 
   summary {
     cursor: pointer;
     color: var(--muted);
-    font-size: 0.78rem;
+    font-size: var(--t-xs);
   }
   summary:hover {
     color: var(--accent);
@@ -377,7 +378,7 @@ const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => 
   .ind {
     margin: 0.75rem 0 0;
     padding-left: 1.1rem;
-    font-size: 0.88rem;
+    font-size: var(--t-sm);
     color: var(--muted);
     list-style: square;
   }
@@ -399,7 +400,7 @@ const couvertes = toutesSousCompetences.filter((sc) => realisations.some((r) => 
     gap: 1rem;
     padding: 0.6rem 0;
     border-bottom: 1px solid var(--line);
-    font-size: 0.95rem;
+    font-size: var(--t-sm);
   }
   .levels li:last-child {
     border-bottom: 0;

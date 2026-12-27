@@ -20,26 +20,36 @@ const libelles = Object.fromEntries([
 const groupes = ['Alternance', 'Formation', 'Personnel']
   .map((ctx) => ({ ctx, items: realisations.filter((r) => r.frontmatter.contexte === ctx) }))
   .filter((g) => g.items.length);
+
+// L'introduction ne cite que les contextes où il y a vraiment un projet.
+const lieux = { Alternance: 'en entreprise', Formation: 'en formation', Personnel: 'à titre personnel' } as Record<string, string>;
+const intro = `Projets menés ${new Intl.ListFormat('fr').format(groupes.map((g) => lieux[g.ctx]))}, du besoin au résultat.`;
+// En dessous de quatre projets, le filtre ne sert à rien.
+// Les liens de la page Compétences (#C1…) filtrent quand même.
+const avecFiltre = realisations.length >= 4;
 ---
 
-<Base title="Réalisations" description="Réalisations professionnelles en formation et en alternance.">
+<Base title="Réalisations" description={intro}>
   <PageHead
-    eyebrow="~/realisations"
     title="Réalisations professionnelles"
-    lead="Projets menés en formation et en milieu professionnel, chacun documenté : contexte, objectifs, mise en œuvre, tests et documentation."
+    lead={intro}
   />
 
   <div class="wrap filterbar" data-filterbar>
-    <span class="mono muted">compétence :</span>
-    <button type="button" class="tag active" data-f="">toutes</button>
-    {blocs.map((b) => <button type="button" class="tag" data-f={b.code} title={b.titre}>{b.code}</button>)}
-    <div class="actions head-actions">
+    {avecFiltre && (
+      <>
+        <span class="mono muted">compétence :</span>
+        <button type="button" class="tag active" data-f="">toutes</button>
+        {blocs.map((b) => <button type="button" class="tag" data-f={b.code} title={b.titre}>{b.code}</button>)}
+      </>
+    )}
+    <div class:list={['actions', { 'head-actions': avecFiltre }]}>
       <a class="btn ghost" href={url('competences')}>Compétences associées</a>
       {documentsPresents.tableauSynthese && <a class="btn ghost" href={url('synthese')}>Tableau de synthèse</a>}
     </div>
     <p class="mono current" hidden>
-      filtre <strong data-code></strong> — <span data-lib></span>
-      <button type="button" class="clear" data-f="">[x] effacer</button>
+      filtre <strong data-code></strong> : <span data-lib></span>
+      <button type="button" class="clear" data-f="">effacer le filtre</button>
     </p>
   </div>
   <script is:inline type="application/json" id="libelles" set:html={JSON.stringify(libelles)} />
@@ -122,7 +132,7 @@ const groupes = ['Alternance', 'Formation', 'Personnel']
     cursor: pointer;
     font: inherit;
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: var(--t-xs);
   }
   .filterbar button.tag:hover {
     border-color: var(--accent);
@@ -139,7 +149,7 @@ const groupes = ['Alternance', 'Formation', 'Personnel']
     padding: 0.6rem 0.8rem;
     border-left: 2px solid var(--accent);
     background: var(--accent-soft);
-    font-size: 0.8rem;
+    font-size: var(--t-xs);
   }
   .current strong {
     color: var(--accent);
@@ -172,7 +182,7 @@ const groupes = ['Alternance', 'Formation', 'Personnel']
     }
     .head-actions .btn {
       padding: 0.6rem 0.75rem;
-      font-size: 0.8rem;
+      font-size: var(--t-xs);
     }
   }
 </style>

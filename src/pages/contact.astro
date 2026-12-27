@@ -18,7 +18,7 @@ const titre = documentsPresents.cv ? 'CV & contact' : 'Contact';
 ---
 
 <Base title={titre} description={documentsPresents.cv ? 'Télécharger mon CV et me contacter.' : 'Me contacter.'}>
-  <PageHead eyebrow="~/contact" title={titre} lead="Pour une opportunité professionnelle ou simplement échanger sur un projet." />
+  <PageHead title={titre} lead="Pour une opportunité professionnelle ou simplement échanger sur un projet." />
 
   <section class="section">
     <div class="wrap grid grid-2">
@@ -26,19 +26,17 @@ const titre = documentsPresents.cv ? 'CV & contact' : 'Contact';
         <div class="card cv">
           {documentsPresents.cv && (
             <>
-              <p class="eyebrow">curriculum vitae</p>
               <h2>Mon CV</h2>
               <p class="muted">Version PDF à jour, prête à imprimer.</p>
               <div class="actions">
                 <a class="btn" href={url(documents.cv)} download>Télécharger le CV <span class="arrow">↓</span></a>
-                <a class="btn ghost" href={url(documents.cv)} target="_blank" rel="noopener">Ouvrir</a>
+                <a class="btn ghost" href={url(documents.cv)} target="_blank" rel="noopener">Ouvrir le CV</a>
               </div>
             </>
           )}
           {documentsPresents.cv && documentsPresents.tableauSynthese && <hr />}
           {documentsPresents.tableauSynthese && (
             <>
-              <p class="eyebrow">documents</p>
               <a class="doc" href={url('synthese')}>
                 <span class="mono">PDF</span> Tableau de synthèse des réalisations professionnelles <span aria-hidden="true">↗</span>
               </a>
@@ -48,7 +46,6 @@ const titre = documentsPresents.cv ? 'CV & contact' : 'Contact';
       )}
 
       <div class="card">
-        <p class="eyebrow">me contacter</p>
         <ul class="contact">
           {
             liens.map((l) => (
@@ -70,7 +67,7 @@ const titre = documentsPresents.cv ? 'CV & contact' : 'Contact';
 
 <style>
   .cv h2 {
-    margin: 1rem 0 0.4rem;
+    margin: 0 0 0.4rem;
   }
   hr {
     border: 0;
@@ -89,12 +86,12 @@ const titre = documentsPresents.cv ? 'CV & contact' : 'Contact';
     border: 1px solid currentColor;
     border-radius: 5px;
     padding: 0 0.35rem;
-    font-size: 0.7rem;
+    font-size: var(--t-xs);
   }
   .contact {
     list-style: none;
     padding: 0;
-    margin: 1rem 0 0;
+    margin: 0;
   }
   .contact li {
     display: grid;
@@ -105,7 +102,11 @@ const titre = documentsPresents.cv ? 'CV & contact' : 'Contact';
     align-items: baseline;
     overflow-wrap: anywhere;
   }
+  .contact li:first-child {
+    padding-top: 0;
+  }
   .contact li:last-child {
+    padding-bottom: 0;
     border-bottom: 0;
   }
   /* Sur téléphone, le libellé passe au-dessus : l'e-mail tient sur une ligne */
@@ -117,7 +118,7 @@ const titre = documentsPresents.cv ? 'CV & contact' : 'Contact';
   }
   .contact a {
     font-family: var(--font-display);
-    font-size: 1.15rem;
+    font-size: var(--t-md);
     font-weight: 500;
     text-decoration: none;
   }

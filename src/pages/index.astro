@@ -64,7 +64,6 @@ const domaines = blocs.map((b) => ({
 
     <div class="wrap hero-grid">
       <div class="intro">
-        <pre class="boot crt" aria-hidden="true"><span>LUMOX/OS v2.7 ... <b class="glow">LINK UP</b></span></pre>
         <h1>
           {profil.prenom}<span class="cursor" aria-hidden="true"></span><br />
           <span class="sub">Systèmes, réseaux <em>&amp;</em> cybersécurité.</span>
@@ -232,27 +231,6 @@ const domaines = blocs.map((b) => ({
     margin-left: 0.06em;
     vertical-align: 0;
   }
-  .boot {
-    margin: 0 0 0.6rem;
-    font-size: 1.15rem;
-    line-height: 1.25;
-    color: var(--muted);
-    display: flex;
-    flex-direction: column;
-  }
-  .boot span {
-    opacity: 0;
-    animation: bootline 0.01s forwards;
-  }
-  .boot span:nth-child(1) { animation-delay: 0.1s; }
-  .boot b {
-    font-weight: 400;
-  }
-  @keyframes bootline {
-    to {
-      opacity: 1;
-    }
-  }
   .sub {
     display: inline-block;
     font-size: 0.5em;
@@ -266,7 +244,7 @@ const domaines = blocs.map((b) => ({
     color: var(--ink);
   }
   .lead {
-    font-size: 1.15rem;
+    font-size: var(--t-md);
     max-width: 52ch;
     color: color-mix(in srgb, var(--ink) 80%, var(--bg));
     margin-bottom: 1.25rem;
@@ -278,7 +256,7 @@ const domaines = blocs.map((b) => ({
     border-color: var(--ink);
   }
   .status .kv dd {
-    font-size: 0.95rem;
+    font-size: var(--t-sm);
   }
   .acces {
     grid-column: 1 / -1;
@@ -292,21 +270,21 @@ const domaines = blocs.map((b) => ({
   .acces-item h2 {
     display: flex;
     justify-content: space-between;
-    font-size: 1.15rem;
+    font-size: var(--t-md);
     margin: 0 0 0.6rem;
   }
   .acces-item .go {
     position: static;
   }
   .acces-item p {
-    font-size: 0.92rem;
+    font-size: var(--t-sm);
     line-height: 1.4;
     margin: 0;
   }
   .acces-item .info {
     color: var(--accent);
     font-weight: 500;
-    font-size: 1rem;
+    font-size: var(--t-md);
   }
   .go {
     position: absolute;
@@ -347,7 +325,7 @@ const domaines = blocs.map((b) => ({
   }
   .comp-list .projets {
     color: var(--accent);
-    font-size: 0.95rem;
+    font-size: var(--t-sm);
   }
   .comp-list .t {
     font-family: var(--font-display);
@@ -377,7 +355,7 @@ const domaines = blocs.map((b) => ({
       padding: 0.8rem 0.85rem;
     }
     .acces-item h2 {
-      font-size: 1rem;
+      font-size: var(--t-md);
       font-stretch: 100%;
     }
     .comp-list a {
@@ -385,13 +363,13 @@ const domaines = blocs.map((b) => ({
     }
     .actions .btn {
       padding: 0.6rem 0.75rem;
-      font-size: 0.8rem;
+      font-size: var(--t-xs);
     }
     .acces-item .muted {
       display: none;
     }
     .lead {
-      font-size: 1rem;
+      font-size: var(--t-md);
       line-height: 1.5;
     }
     .topo {
