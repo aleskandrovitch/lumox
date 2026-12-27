@@ -8,7 +8,7 @@ export const profil = {
   nom: 'Spisz',
   titre: 'Alternant BTS SIO — option SISR',
   accroche:
-    "Administration systèmes & réseaux, infrastructure et cybersécurité. Je conçois, je déploie et je documente des services informatiques fiables.",
+    "En alternance chez Econocom, je me forme à l’administration systèmes et réseaux, avec l’objectif de me spécialiser en cybersécurité.",
   localisation: 'Lille',
   disponibilite: 'En alternance',
   email: 's.alexandre02@hotmail.fr',

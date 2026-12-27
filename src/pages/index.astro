@@ -30,18 +30,18 @@ const caseRealisations =
 // Les accès directs : chaque case donne déjà l'essentiel.
 const acces = [
   { href: 'realisations', titre: 'Réalisations', ...caseRealisations },
-  { href: 'competences', titre: 'Compétences', info: `${blocs.length} domaines`, texte: 'Reliés aux projets qui les illustrent' },
+  { href: 'competences', titre: 'Compétences', info: `${blocs.length} domaines`, texte: 'Les grands domaines du métier' },
   ...(alternanceRenseignee
     ? [{ href: 'alternance', titre: 'Alternance', info: alternance.entreprise, texte: alternance.client && `Client : ${alternance.client}` }]
     : []),
   { href: 'veille', titre: 'Veille', info: 'L’IA en entreprise', texte: 'Quand l’outil devient une faille' },
 ];
 
-// Les projets qui illustrent chaque domaine de compétences
+// Les domaines illustrés par au moins un projet (les autres restent sur la page Compétences)
 const domaines = blocs.map((b) => ({
   ...b,
   projets: toutes.filter((r) => couvre(r.frontmatter.competences, b.code)).map((r) => r.frontmatter.court ?? r.frontmatter.titre),
-}));
+})).filter((b) => b.projets.length);
 ---
 
 <Base>
@@ -106,18 +106,19 @@ const domaines = blocs.map((b) => ({
         <p>Pour chaque projet : le besoin, ma solution et le résultat.</p>
       </div>
       <div class="grid grid-3">
-        {realisations.map((r, i) => <RealisationCard slug={r.slug} data={r.frontmatter} index={i} pdfs={r.documents.length} />)}
+        {realisations.map((r, i) => <RealisationCard slug={r.slug} data={r.frontmatter} index={i} pdfs={r.documents.length} bref />)}
       </div>
       <p class="more"><a class="btn ghost" href={url('realisations')}>Toutes les réalisations <span class="arrow">→</span></a></p>
     </div>
   </section>
 
+  {domaines.length > 0 && (
   <section class="section">
     <div class="wrap">
       <div class="section-title">
         <span class="num">02</span>
         <h2>Compétences</h2>
-        <p>Les grands domaines du métier, et les projets où je les ai mis en pratique.</p>
+        <p>Les domaines que j’ai déjà mis en pratique, et les projets concernés.</p>
       </div>
       <ol class="comp-list">
         {
@@ -132,8 +133,10 @@ const domaines = blocs.map((b) => ({
           ))
         }
       </ol>
+      <p class="more"><a class="btn ghost" href={url('competences')}>Toutes les compétences <span class="arrow">→</span></a></p>
     </div>
   </section>
+  )}
 </Base>
 
 <style>
