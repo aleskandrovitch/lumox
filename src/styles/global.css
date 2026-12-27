@@ -24,6 +24,13 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --font-crt: 'VT323', 'IBM Plex Mono', monospace;
 
+  /* Échelle des textes : cinq tailles, jamais moins de 13 px. Les grands titres gardent les leurs. */
+  --t-xs: 0.8125rem;
+  --t-sm: 0.9375rem;
+  --t-md: 1.0625rem;
+  --t-lg: 1.25rem;
+  --t-xl: 1.6rem;
+
   --radius: 6px;
   --radius-sm: 4px;
   --max: 1120px;
@@ -65,7 +72,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 1.0625rem;
+  font-size: var(--t-md);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -181,7 +188,7 @@ h2 {
 }
 
 h3 {
-  font-size: 1.3rem;
+  font-size: var(--t-lg);
   letter-spacing: -0.015em;
 }
 
@@ -199,7 +206,7 @@ p {
 
 .mono {
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: var(--t-xs);
   letter-spacing: 0.01em;
 }
 
@@ -236,7 +243,7 @@ p {
 
 .page-head .lead {
   max-width: 75ch;
-  font-size: 1.05rem;
+  font-size: var(--t-md);
   color: var(--muted);
   margin: 0;
 }
@@ -246,7 +253,7 @@ p {
   align-items: center;
   gap: 0.6rem;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: var(--t-xs);
   color: var(--muted);
   text-transform: lowercase;
 }
@@ -280,7 +287,7 @@ p {
 
 .section-title .num {
   font-family: var(--font-crt);
-  font-size: 1.5rem;
+  font-size: var(--t-xl);
   line-height: 1;
   color: var(--accent);
   text-shadow: var(--glow);
@@ -350,7 +357,7 @@ a.card:hover {
     repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 4px) center / 100% 9px no-repeat,
     var(--surface-2);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--t-xs);
   color: var(--muted);
 }
 
@@ -400,7 +407,7 @@ a.card:hover {
 
 .tag {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--t-xs);
   padding: 0.2rem 0.55rem;
   border: 1px solid var(--line);
   border-radius: 3px;
@@ -420,7 +427,7 @@ a.card:hover {
   align-items: center;
   gap: 0.35rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: var(--t-xs);
   color: var(--warn);
   background: var(--warn-soft);
   border-radius: 3px;
@@ -434,7 +441,7 @@ a.card:hover {
   align-items: center;
   gap: 0.55rem;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: var(--t-xs);
   padding: 0.7rem 1.1rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--ink);
@@ -500,7 +507,7 @@ a.card:hover {
 
 .kv dt {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: var(--t-xs);
   color: var(--muted);
   padding-top: 0.15rem;
 }
@@ -515,7 +522,7 @@ a.card:hover {
 }
 
 .prose h2 {
-  font-size: 1.6rem;
+  font-size: var(--t-xl);
   margin-top: 2.5rem;
 }
 
@@ -619,7 +626,7 @@ a.card:hover {
   width: 100%;
   border-collapse: collapse;
   margin: 1rem 0 1.5rem;
-  font-size: 0.92rem;
+  font-size: var(--t-sm);
   background: var(--surface);
   border: 1px solid var(--line);
   display: block;
@@ -637,7 +644,7 @@ a.card:hover {
 .prose thead th {
   background: var(--surface-2);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--t-xs);
   font-weight: 500;
   color: var(--muted);
 }

@@ -51,7 +51,7 @@ const { slug, data, index, pdfs = 0, bref = false } = Astro.props;
   .idx {
     color: var(--accent);
     font-family: var(--font-crt);
-    font-size: 1.2rem;
+    font-size: var(--t-lg);
     line-height: 1;
     text-shadow: var(--glow);
   }
@@ -62,7 +62,7 @@ const { slug, data, index, pdfs = 0, bref = false } = Astro.props;
     gap: 0.35rem;
   }
   .pdf {
-    font-size: 0.68rem;
+    font-size: var(--t-xs);
     color: var(--accent);
     border: 1px solid currentColor;
     border-radius: 3px;
@@ -73,7 +73,7 @@ const { slug, data, index, pdfs = 0, bref = false } = Astro.props;
     margin-bottom: 0.5rem;
   }
   p {
-    font-size: 0.97rem;
+    font-size: var(--t-sm);
     flex: 1;
   }
   /* Trois colonnes si la carte est large, sinon les unes sous les autres */
@@ -94,13 +94,13 @@ const { slug, data, index, pdfs = 0, bref = false } = Astro.props;
   }
   .trois dt {
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: var(--t-sm);
     color: var(--ink);
     margin-bottom: 0.2rem;
   }
   .trois dd {
     margin: 0;
-    font-size: 0.95rem;
+    font-size: var(--t-sm);
     line-height: 1.5;
     color: var(--muted);
   }

@@ -35,10 +35,10 @@ const premier = documents[0];
         <span class="mono muted current">{premier.titre}</span>
         <div class="actions">
           <a class="btn ghost open" href={premier.url} target="_blank" rel="noopener">
-            Ouvrir <span class="arrow">↗</span>
+            Ouvrir le PDF <span class="arrow">↗</span>
           </a>
           <a class="btn dl" href={premier.url} download={premier.fichier}>
-            Télécharger <span class="arrow">↓</span>
+            Télécharger le PDF <span class="arrow">↓</span>
           </a>
         </div>
       </div>
@@ -87,7 +87,7 @@ const premier = documents[0];
   }
   .tabs button {
     font: inherit;
-    font-size: 0.88rem;
+    font-size: var(--t-sm);
     color: var(--muted);
     background: none;
     border: 0;
