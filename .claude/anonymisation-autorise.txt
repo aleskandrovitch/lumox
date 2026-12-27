@@ -1,2 +1,10 @@
 # Valeurs que le contrôle d'anonymisation doit laisser passer, une par ligne.
 # Exemple : une adresse IP d'exemple que tu veux garder volontairement.
+# DNS public de Google, cité dans le compte rendu WSUS
+8.8.8.8
+# Mots courants après « mot de passe est / issus… » dans les comptes rendus (faux positifs)
+demandé
+autorisée
+désactivée
+systématiquement
+sus
