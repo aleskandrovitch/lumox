@@ -128,4 +128,15 @@ const annee = new Date().getFullYear();
   ul a:hover {
     color: var(--accent);
   }
+  /* Écrans tactiles : pas de clavier, donc pas de raccourcis, et des liens faciles à toucher */
+  @media (hover: none) and (pointer: coarse) {
+    .fkeys {
+      display: none;
+    }
+    ul a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
 </style>
